@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Paints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- First sectionn -->
+     <header class="header-wrapper" id="header">
+        <div class="main-navbar">
+
+            <a href="../index.html" class="brand-space">
+                <span class="text-logo"><span class="brand-highlight">Dove</span> Paints</span>
+            </a>
+
+            <div class="nav-and-actions-group">
+                <nav class="nav-navigation" id="navMenu">
+                    <a href="./about.html" class="nav-item">Company Overview</a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">
+                            Products <i class="fa-solid fa-chevron-down drop-icon"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="./product.html?type=interior" class="dropdown-link">Interior Paints</a>
+                            <a href="./product.html?type=exterior" class="dropdown-link">Exterior Paints</a>
+                            <a href="./product.html?type=wood" class="dropdown-link">Wood Coatings</a>
+                            <a href="./product.html?type=metal" class="dropdown-link">Metal Coatings</a>
+                            <a href="./product.html?type=waterproof" class="dropdown-link">Waterproofing</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./product.html?type=all" class="dropdown-link highlight-link">See All Products</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Color Tools <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./calculator.html" class="dropdown-link">Paint Calculator</a>
+                            <a href="./Tips.html" class="dropdown-link">Easy Painting Tips</a>
+                            <a href="./commonProblems.html" class="dropdown-link">Common Paint Problems</a>
+                            <a href="./colors.html" class="dropdown-link">Color overview</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Ideas <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./ideas.html?room=bedroom" class="dropdown-link">Bedroom Ideas</a>
+                            <a href="./ideas.html?room=living" class="dropdown-link">Living Room Ideas</a>
+                            <a href="./ideas.html?room=kitchen" class="dropdown-link">Kitchen Ideas</a>
+                            <a href="./ideas.html?room=bathroom" class="dropdown-link">Bathroom Ideas</a>
+                            <a href="./ideas.html?room=office" class="dropdown-link">Office Ideas</a>
+                            <a href="./ideas.html?room=exterior" class="dropdown-link">Exterior Home Ideas</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html" class="nav-item">Contact</a>
+                </nav>
+
+                <div class="utility-actions">
+                    <a href="#" class="action-pill" id="openConsultationBtn">Consultation</a>
+                    <button class="mobile-burger" id="burgerBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" id="menuOverlay"></div>
+
+    <!-- color -->
+    <section class="colors-overview-section" id="colors-overview">
+        <div class="colors-container">
+
+            <div class="colors-section-header">
+                <h2 class="colors-main-heading">Colors Overview</h2>
+                <p class="colors-sub-description">Find and explore the perfect colors for your space</p>
+            </div>
+
+            <div class="colors-search-wrapper">
+                <span class="search-input-icon">🔍</span>
+                <input type="text" id="colorSearchInput" class="colors-search-control"
+                    placeholder="Search colors (e.g. Blue, Off-White, Mint...)">
+            </div>
+
+            <div class="colors-category-grid" id="categoryTabsGroup">
+                <button class="category-card active-tab" data-target-family="blues">
+                    <span class="category-name">Blues</span>
+                    <span class="category-preview-bar gradient-blue"></span>
+                </button>
+                <button class="category-card" data-target-family="reds">
+                    <span class="category-name">Reds & Pinks</span>
+                    <span class="category-preview-bar gradient-red"></span>
+                </button>
+                <button class="category-card" data-target-family="greens">
+                    <span class="category-name">Greens</span>
+                    <span class="category-preview-bar gradient-green"></span>
+                </button>
+                <button class="category-card" data-target-family="yellows">
+                    <span class="category-name">Yellows & Oranges</span>
+                    <span class="category-preview-bar gradient-yellow"></span>
+                </button>
+                <button class="category-card" data-target-family="neutrals">
+                    <span class="category-name">Neutrals & Off-Whites</span>
+                    <span class="category-preview-bar gradient-neutral"></span>
+                </button>
+                <button class="category-card" data-target-family="darks">
+                    <span class="category-name">Dark Shades</span>
+                    <span class="category-preview-bar gradient-dark"></span>
+                </button>
+            </div>
+
+            <main class="swatches-showroom-area">
+                <p class="showroom-results-counter" id="swatchResultsCounter">Loading palette profiles...</p>
+
+                <div class="colors-swatches-grid" id="colorsSwatchesGrid">
+                </div>
+
+                <div class="swatches-empty-fallback" id="swatchesEmptyFallback">
+                    <span class="fallback-icon">✕</span>
+                    <h4>No Matching Shades Found</h4>
+                    <p>Try searching for another color name or select a different category tab.</p>
+                </div>
+            </main>
+
+        </div>
+
+        <div class="color-detail-drawer" id="colorDetailDrawer">
+            <div class="drawer-overlay" id="drawerOverlay"></div>
+            <div class="drawer-content-box">
+                <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close details panel">×</button>
+
+                <div class="drawer-visual-block" id="drawerColorVisual"></div>
+
+                <div class="drawer-textual-body">
+                    <h3 class="drawer-color-name" id="drawerColorName">Color Name</h3>
+                    <span class="drawer-color-hex" id="drawerColorHex">#000000</span>
+
+                    <hr class="drawer-divider">
+
+                    <div class="drawer-info-group">
+                        <h4>The Mood & Feeling</h4>
+                        <p id="drawerColorMood">Mood description text details go here.</p>
+                    </div>
+
+                    <div class="drawer-info-group">
+                        <h4>Suggested Use Room</h4>
+                        <p id="drawerColorUse">Recommended application areas go here.</p>
+                    </div>
+
+                    <div class="drawer-info-group">
+                        <h4>About This Shade</h4>
+                        <p id="drawerColorDesc">General description profile goes here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- color shades -->
+    <section class="color-shades-section" id="color-shades">
+        <div class="shades-container">
+
+            <div class="shades-section-header">
+                <h2 class="shades-main-heading">Color Shades</h2>
+                <p class="shades-sub-description">Explore different shades of each color family and find your perfect
+                    tone</p>
+            </div>
+
+            <div class="shades-search-wrapper">
+                <span class="shades-search-icon">🔍</span>
+                <input type="text" id="shadeSearchInput" class="shades-search-control"
+                    placeholder="Search shades... (e.g. Navy, Mint, Pastel)">
+            </div>
+
+            <div class="shades-tabs-row" id="shadesTabsRow">
+                <button class="shade-tab-btn active-shade-tab" data-family="blue">Blue Shades</button>
+                <button class="shade-tab-btn" data-family="red">Red Shades</button>
+                <button class="shade-tab-btn" data-family="green">Green Shades</button>
+                <button class="shade-tab-btn" data-family="yellow">Yellow Shades</button>
+                <button class="shade-tab-btn" data-family="neutral">Neutral Shades</button>
+                <button class="shade-tab-btn" data-family="dark">Dark Shades</button>
+            </div>
+
+            <div class="shades-display-showroom">
+                <p class="shades-results-count" id="shadesResultsCount">Loading shade gradients...</p>
+
+                <div class="shades-cards-grid" id="shadesCardsGrid">
+                </div>
+
+                <div class="shades-empty-view" id="shadesEmptyView">
+                    <p>No exact color shade found matching your search. Please check your spelling or try another color
+                        family tab.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="shade-detail-modal" id="shadeDetailModal">
+            <div class="shade-modal-overlay" id="shadeModalOverlay"></div>
+            <div class="shade-modal-container">
+                <button class="shade-modal-close" id="shadeModalCloseBtn" aria-label="Close modal window">✕</button>
+
+                <div class="shade-modal-preview-block" id="modalShadeColorBlock"></div>
+
+                <div class="shade-modal-content">
+                    <div class="shade-modal-header-line">
+                        <h3 class="shade-modal-title" id="modalShadeName">Shade Name</h3>
+                        <span class="shade-modal-hex-badge" id="modalShadeHex">#000000</span>
+                    </div>
+
+                    <hr class="shade-modal-divider">
+
+                    <div class="shade-modal-info-item">
+                        <h4>Tonality Level</h4>
+                        <p id="modalShadeTone">Soft / Medium / Dark</p>
+                    </div>
+
+                    <div class="shade-modal-info-item">
+                        <h4>The Feeling & Mood</h4>
+                        <p id="modalShadeMood">Mood explanation paragraph goes here.</p>
+                    </div>
+
+                    <div class="shade-modal-info-item">
+                        <h4>Best Recommended Spaces</h4>
+                        <p id="modalShadeUse">Best usage suggestions go here.</p>
+                    </div>
+
+                    <div class="shade-modal-info-item">
+                        <h4>About This Shade</h4>
+                        <p id="modalShadeDesc">General simple descriptive sentence about the tone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- colors combination -->
+    <section class="color-combinations-section" id="color-combinations">
+    <div class="combinations-container">
+
+        <div class="combos-section-header">
+            <h2 class="combos-main-heading">Color Combinations</h2>
+            <p class="combos-sub-description">Explore beautiful and ready-made color combinations for your walls</p>
+        </div>
+
+        <div class="combos-filter-bar" id="combosFilterBar">
+            <button class="combo-filter-btn active-filter" data-filter="all">All Themes</button>
+            <button class="combo-filter-btn" data-filter="interior">Interior Recommended</button>
+            <button class="combo-filter-btn" data-filter="exterior">Exterior Friendly</button>
+            <button class="combo-filter-btn" data-filter="modern">Modern</button>
+            <button class="combo-filter-btn" data-filter="classic">Classic</button>
+            <button class="combo-filter-btn" data-filter="bright">Bright & Warm</button>
+            <button class="combo-filter-btn" data-filter="dark">Deep & Dark</button>
+        </div>
+
+        <div class="combos-cards-grid" id="combosCardsGrid">
+            </div>
+
+        <div class="inspiration-gallery-wrapper">
+            <div class="gallery-section-header">
+                <h3 class="gallery-main-title">Real Room Inspiration</h3>
+                <p class="gallery-sub-description">See how our professional-grade coatings look when paired together in real living spaces.</p>
+            </div>
+
+            <div class="inspiration-images-grid">
+                <div class="gallery-image-card">
+                    <div class="gallery-img-frame">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" alt="Modern Blue Living Room with painting materials" class="gallery-actual-img" loading="lazy">
+                    </div>
+                    <div class="gallery-caption-box">
+                        <h4 class="gallery-img-caption">Modern Blue Living Room</h4>
+                        <span class="gallery-img-tag">Ocean Breeze Palette</span>
+                    </div>
+                </div>
+
+                <div class="gallery-image-card">
+                    <div class="gallery-img-frame">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800" alt="Warm Beige Minimalist Bedroom Interior with paint roller setups" class="gallery-actual-img" loading="lazy">
+                    </div>
+                    <div class="gallery-caption-box">
+                        <h4 class="gallery-img-caption">Warm Beige Interior</h4>
+                        <span class="gallery-img-tag">Nature Harmony Palette</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="combo-modal-view" id="comboModalView">
+        <div class="combo-modal-overlay" id="comboModalOverlay"></div>
+        <div class="combo-modal-body-box">
+            <button class="combo-modal-close-btn" id="comboModalCloseBtn" aria-label="Close modal window">×</button>
+
+            <div class="modal-palette-display-strip" id="modalPaletteDisplayStrip"></div>
+
+            <div class="modal-textual-content">
+                <div class="modal-header-row">
+                    <h3 class="modal-combo-title" id="modalComboTitle">Combination Name</h3>
+                    <span class="modal-combo-badge" id="modalComboBadge">Usage Tag</span>
+                </div>
+
+                <hr class="modal-divider">
+
+                <div class="modal-info-block">
+                    <h4>The Palette Mood</h4>
+                    <p id="modalComboMood">Mood description profile goes here.</p>
+                </div>
+
+                <div class="modal-info-block">
+                    <h4>Suggested Rooms for Use</h4>
+                    <p id="modalComboUse">Recommended applications go here.</p>
+                </div>
+
+                <div class="modal-info-block">
+                    <h4>How to Apply This Balance</h4>
+                    <p id="modalComboDesc">General paint breakdown tip statement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- footer section -->
+    <footer class="dove-footer">
+
+        <div class="footer-upper-deck">
+            <div class="footer-deck-inner">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Paint Calculator</a></li>
+                        <li><a href="#">Painting Technique</a></li>
+                        <li><a href="#">Common Paint Problems</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Services</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col advisory-col">
+                    <h3>Expert Support</h3>
+                    <div class="advisory-box">
+                        <span class="advisory-title">For Free Advisory</span>
+                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-lower-deck">
+            <div class="footer-deck-inner middle-layout-split">
+                <div class="brand-branding-block">
+                    <div class="logo-area">
+                        <img src="../images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
+                    </div>
+                    <p class="brand-desc">
+                        Established two centuries ago, growing to become one of the world's largest paints
+                        manufacturers. The legacy of Dove Paints in Pakistan runs as deep as the history of the country
+                        itself.
+                    </p>
+                </div>
+
+                <div class="brand-connect-block">
+                    <span class="connect-title">Follow Our Studio</span>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <div class="consult-modal-system" id="consultModalSystem">
+        <div class="consult-modal-overlay" id="consultModalOverlay"></div>
+
+        <div class="consult-modal-box">
+            <button class="consult-modal-close" id="closeConsultationBtn">✕</button>
+
+            <div class="consult-modal-header">
+                <h3 class="consult-modal-title">Book a Consultation</h3>
+                <p class="consult-modal-subtitle">Fill the form and our team will contact you soon</p>
+            </div>
+
+            <div class="consult-status-msg" id="consultStatusMsg"></div>
+
+            <form class="consult-form-element" id="consultationForm" novalidate>
+
+                <div class="consult-field-row">
+                    <label for="consultName">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="consultName" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultPhone">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="consultPhone" placeholder="e.g. 0300 1234567">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultEmail">Email Address <span class="optional-label">(Optional)</span></label>
+                        <input type="email" id="consultEmail" placeholder="e.g. name@example.com">
+                    </div>
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultCity">City <span class="required-star">*</span></label>
+                        <input type="text" id="consultCity" placeholder="e.g. Islamabad">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultService">Service Type <span class="required-star">*</span></label>
+                        <select id="consultService">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="interior">Interior Painting</option>
+                            <option value="exterior">Exterior Painting</option>
+                            <option value="waterproofing">Waterproofing</option>
+                            <option value="wood">Wood Coating</option>
+                            <option value="metal">Metal Coating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consult-field-row">
+                    <label for="consultMessage">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="consultMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                </div>
+
+                <button type="submit" class="consult-submit-btn">Send Request</button>
+            </form>
+
+            <div class="consult-modal-footer">
+                <p class="response-note">🕒 We usually respond within 24 hours</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script src="../consultForm.js"></script>
+<script src="./product.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // 1. Comprehensive Localized Colors Dataset Array (90 Shade Variations)
+        const masterColorsDatabase = [
+            // --- BLUES FAMILY ---
+            { name: "Sky Blue", hex: "#AED6F1", family: "blues", mood: "Calm, serene, and peaceful.", room: "Bedrooms and ceilings", desc: "A soft, light blue that opens up narrow spaces beautifully." },
+            { name: "Navy Blue", hex: "#1B4F72", family: "blues", mood: "Confident, powerful, and clean.", room: "Office accent walls and cabinets", desc: "A deep, formal classic blue that brings structural balance." },
+            { name: "Baby Blue", hex: "#EBF5FB", family: "blues", mood: "Soft, clean, and refreshing.", room: "Nursery rooms and laundry walls", desc: "An airy shade of blue with smooth off-white undertones." },
+            { name: "Royal Blue", hex: "#2471A3", family: "blues", mood: "Vibrant, energized, and bold.", room: "Living room accent points", desc: "A rich chromatic option that pairs perfectly with warm lighting." },
+            { name: "Ocean Breeze", hex: "#5499C7", family: "blues", mood: "Relaxing, aquatic, and stable.", room: "Bathrooms and entryways", desc: "A mid-tone blue reminiscent of refreshing beach environments." },
+            { name: "Ice Blue", hex: "#D6EAF8", family: "blues", mood: "Crisp, cold, and minimalist.", room: "Modern kitchens and dining areas", desc: "A clean blue tone that pairs elegantly with stainless steel." },
+            { name: "Midnight Sky", hex: "#154360", family: "blues", mood: "Mysterious, dark, and protective.", room: "Media rooms and study areas", desc: "An ultra-deep navy variant optimal for low-light cinematic rooms." },
+            { name: "Teal Crest", hex: "#117A65", family: "blues", mood: "Creative, natural, and rich.", room: "Creative workspaces and salons", desc: "A blue-green mix profile that functions beautifully with dark woodwork." },
+            { name: "Classic Denim", hex: "#2E4053", family: "blues", mood: "Grounded, casual, and safe.", room: "Teenager bedrooms and stairways", desc: "A comfortable grayed-blue that hides everyday dust stains effortlessly." },
+            { name: "Powder Mist", hex: "#E8F8F5", family: "blues", mood: "Ethereal, light, and clinical.", room: "Hospitals and spa bathrooms", desc: "A highly delicate pale tint displaying clean coolness." },
+            { name: "Cobalt Sheen", hex: "#1F618D", family: "blues", mood: "Artistic, focused, and expressive.", room: "Exterior front gates and borders", desc: "A striking sapphire look ideal for creating statement contrast doors." },
+            { name: "Arctic Glaze", hex: "#A9CCE3", family: "blues", mood: "Quiet, resting, and modern.", room: "Therapy spaces and small bedrooms", desc: "A muted powdery blue with soft slate under-tones." },
+            { name: "Slate Coast", hex: "#5D6D7E", family: "blues", mood: "Sophisticated, neutral, and balanced.", room: "Exterior facade walls", desc: "A weather-resistant blue-gray blend that hides outdoor weathering." },
+            { name: "Deep Sapphire", hex: "#0E3349", family: "blues", mood: "Luxurious, historical, and deep.", room: "Formal drawing rooms", desc: "An intense tone option providing deep canvas depth for framed art." },
+            { name: "Cerulean Glow", hex: "#3498DB", family: "blues", mood: "Happy, sunny, and open.", room: "School play areas and shop facades", desc: "A cheerful pure tone sky color that stays bright in natural lighting." },
+            { name: "Pristine Lake", hex: "#AED6F1", family: "blues", mood: "Fresh, quiet, and balanced.", room: "Family sitting rooms and hallways", desc: "A smooth, glassy blue with high reflectivity that maximizes daylight." },
+            { name: "Deep Indigo", hex: "#1A252C", family: "blues", mood: "Regal, serious, and deeply grounded.", room: "Library spaces and master bedroom accents", desc: "An ultra-dark midnight shade featuring rich purple undertones." },
+            { name: "Mist Wave", hex: "#E6F2F7", family: "blues", mood: "Soft, icy, and clean.", room: "Small bathrooms and laundry spaces", desc: "A crisp off-white carrying a delicate breath of refreshing blue." },
+            { name: "Pacific Surf", hex: "#2980B9", family: "blues", mood: "Vibrant, adventurous, and positive.", room: "Playrooms and accent entryways", desc: "A rich, saturated maritime blue that looks beautiful next to white trims." },
+            { name: "Aegean Sky", hex: "#41729F", family: "blues", mood: "Timeless, comforting, and stable.", room: "Kitchen island cabinets and dining areas", desc: "A balanced, heritage-style blue mixed with soft grey notes." },
+            { name: "Nordic Frost", hex: "#D4E6F1", family: "blues", mood: "Cool, modern, and spacious.", room: "Home offices and minimalist studios", desc: "A pale Scandinavian blue designed to make compact areas feel larger." },
+            { name: "Steel Horizon", hex: "#4A6572", family: "blues", mood: "Sophisticated, serious, and protective.", room: "Exterior siding and window shutters", desc: "A robust industrial blue-grey that naturally masks outdoor dust and dirt." },
+            { name: "Teal Twilight", hex: "#0E6251", family: "blues", mood: "Artistic, luxurious, and peaceful.", room: "Main bathroom walls and lounge spaces", desc: "A rich, velvety green-blue variant that complements golden or brass fixtures." },
+            { name: "Denim Wash", hex: "#34495E", family: "blues", mood: "Casual, comfortable, and reliable.", room: "Teenager rooms and mudrooms", desc: "A relaxed, smoky slate blue that effortlessly hides scuffs and daily wear." },
+            { name: "Glacier Breath", hex: "#F2F9FD", family: "blues", mood: "Pure, clinical, and wide open.", room: "Ceilings and therapy rooms", desc: "A bright white base with an extremely subtle cold blue drop." },
+            { name: "Saphire Charm", hex: "#1F618D", family: "blues", mood: "Confident, energetic, and sharp.", room: "Front entrance doors and feature pillars", desc: "A striking, punchy blue intended to create a luxury statement outline." },
+            { name: "Blue Slate", hex: "#7FB3D5", family: "blues", mood: "Quiet, calm, and friendly.", room: "Guest bedrooms and cozy nurseries", desc: "A highly approachable mid-tone pastel blue with a soft charcoal tint." },
+            { name: "Inkwell Black", hex: "#0B131A", family: "blues", mood: "Dramatic, absolute, and premium.", room: "Media centers and home cinemas", desc: "An elegant blackish-blue that eliminates light glare for great screen viewing." },
+            { name: "Capri Dream", hex: "#5DADE2", family: "blues", mood: "Cheerful, bright, and sunny.", room: "Swimming pool surrounds and dynamic patios", desc: "A bright, beautiful water blue that captures a sunny Mediterranean vibe." },
+            { name: "Shadow Coast", hex: "#212F3D", family: "blues", mood: "Structured, architectural, and clean.", room: "Exterior commercial facades and gates", desc: "A practical dark navy-grey designed to provide clean, striking lines." },
+            { name: "Opal Blue", hex: "#EBF5FB", family: "blues", mood: "Gentle, soothing, and premium.", room: "Master bathrooms and peaceful spa zones", desc: "A high-end, cloudy off-white that shifts elegantly under warm indoor lamps." },
+
+            // --- REDS & PINKS FAMILY ---
+            { name: "Crimson Velvet", hex: "#7B241C", family: "reds", mood: "Warm, passionate, and welcoming.", room: "Dining rooms and restaurants", desc: "A rich, deep brick red tone that stimulates appetite and social engagement." },
+            { name: "Blush Pink", hex: "#FADBD8", family: "reds", mood: "Romantic, gentle, and quiet.", room: "Master bedrooms and walk-in closets", desc: "A soft, subtle skin tone pink that works well as a delicate neutral." },
+            { name: "Rose Petal", hex: "#F5B7B1", family: "reds", mood: "Soft, youthful, and sweet.", room: "Girls bedrooms and boutique shops", desc: "A clean floral pink offering high reflectance and warmth." },
+            { name: "Scarlet Bold", hex: "#922B21", family: "reds", mood: "High-energy, direct, and loud.", room: "Commercial focal feature points", desc: "A highly visible red shade designed to attract attention to specific details." },
+            { name: "Burgundy Wine", hex: "#641E16", family: "reds", mood: "Elegant, mature, and traditional.", room: "Home library spaces and study rooms", desc: "A rich maroon tone that pairs naturally with leather furniture." },
+            { name: "Coral Sunset", hex: "#E67E22", family: "reds", mood: "Cheerful, warm, and inviting.", room: "Kitchen backsplashes and dynamic patios", desc: "A vibrant blend of reddish-orange elements that creates an energetic feel." },
+            { name: "Salmon Tint", hex: "#F1948A", family: "reds", mood: "Playful, friendly, and soft.", room: "Breakfast corners and creative studios", desc: "An optimistic pastel blend that softens sharp corner lighting shadows." },
+            { name: "Ruby Spark", hex: "#B03A2E", family: "reds", mood: "Festive, luxurious, and classical.", room: "Entryway highlight structures", desc: "A jewel-toned red option that works great for seasonal highlight points." },
+            { name: "Mauve Silk", hex: "#D98880", family: "reds", mood: "Muted, thoughtful, and historic.", room: "Guest rooms and hotel corridors", desc: "A dusty red-pink variant containing comforting gray undertones." },
+            { name: "Dusty Rose", hex: "#CD6155", family: "reds", mood: "Composed, earthy, and warm.", room: "Waiting lounges and sitting rooms", desc: "An organic clay-pink hybrid that keeps a space feeling cozy." },
+            { name: "Magenta Pop", hex: "#C0392B", family: "reds", mood: "Creative, unique, and confident.", room: "Modern cafe accents and feature walls", desc: "A rich, sharp berry red tone built for contemporary styling structures." },
+            { name: "Pale Peach", hex: "#FDEDEC", family: "reds", mood: "Comforting, warm, and bright.", room: "Hallway ceilings and small corridors", desc: "An ultra-soft tinted white featuring warming pink-orange glow elements." },
+            { name: "Brick Hearth", hex: "#943126", family: "reds", mood: "Rustic, vintage, and grounded.", room: "Fireplace wall systems and exteriors", desc: "A traditional earthy terracotta red tone that complements natural stone." },
+            { name: "Berry Crush", hex: "#9B59B6", family: "reds", mood: "Royal, whimsical, and deep.", room: "Kids activity zones and media centers", desc: "A playful reddish-purple shade that adds a creative splash of color." },
+            { name: "Cherry Glaze", hex: "#A6ACAF", family: "reds", mood: "Neutral, calm, and grounded.", room: "Hallways and family rooms", desc: "A highly balanced tone that shifts subtly under warm evening lighting." },
+            { name: "Vintage Maroon", hex: "#641E16", family: "reds", mood: "Historic, luxurious, and formal.", room: "Formal dining spaces and cellars", desc: "A deep, traditional berry red that evokes a sense of antique luxury." },
+            { name: "Powder Blush", hex: "#FADBD8", family: "reds", mood: "Soft, romantic, and welcoming.", room: "Walk-in closets and modern makeup rooms", desc: "A highly gentle skin-pink tone that functions beautifully as a warm neutral." },
+            { name: "Cotton Candy", hex: "#F5B7B1", family: "reds", mood: "Sweet, playful, and high-energy.", room: "Kids activity zones and boutique shops", desc: "A cheerful, highly visible pink that maximizes room warmth and brightness." },
+            { name: "Spicy Chili", hex: "#A93226", family: "reds", mood: "Bold, appetizing, and warm.", room: "Kitchen accent walls and restaurants", desc: "A vibrant, eye-catching fire red that stimulates conversation and energy." },
+            { name: "Plum Jam", hex: "#512E5F", family: "reds", mood: "Creative, mysterious, and cozy.", room: "Home theaters and evening lounges", desc: "A deeply saturated reddish-purple shade built for comfortable, dim spaces." },
+            { name: "Sunkissed Coral", hex: "#E67E22", family: "reds", mood: "Optimistic, friendly, and social.", room: "Breakfast bars and open courtyards", desc: "A rich mix of orange and red elements that brings an instant sunny feeling." },
+            { name: "Sweet Salmon", hex: "#F1948A", family: "reds", mood: "Inviting, cheerful, and soft.", room: "Creative workspaces and bakery interiors", desc: "An organic, comforting pink-orange pastel that softens harsh interior shadows." },
+            { name: "Garnet Glint", hex: "#922B21", family: "reds", mood: "Prestigious, confident, and warm.", room: "Main entrance foyers", desc: "A deep jewel-toned red designed to give visitors a bold, high-end greeting." },
+            { name: "Orchid Silk", hex: "#D7BDE2", family: "reds", mood: "Whimsical, relaxing, and artistic.", room: "Girls bedrooms and nail salons", desc: "A soft, clean lavender-pink blend that remains calm under cool lighting." },
+            { name: "Clay Pottery", hex: "#DC7633", family: "reds", mood: "Earthy, rustic, and grounded.", room: "Outdoor patios and garden walls", desc: "A classic terracotta orange-red tone that pairs naturally with green foliage." },
+            { name: "Wild Raspberry", hex: "#9B59B6", family: "reds", mood: "Expressive, youthful, and confident.", room: "Feature panels and commercial displays", desc: "A bright berry-purple shade meant for bold, modern decorative accents." },
+            { name: "Peach Fluff", hex: "#FDEDEC", family: "reds", mood: "Delicate, comforting, and bright.", room: "Low-light hallways and ceilings", desc: "An ultra-creamy off-white featuring a very faint, warming pink glow." },
+            { name: "Crimson Brick", hex: "#7B241C", family: "reds", mood: "Vintage, sturdy, and comforting.", room: "Fireplace backdrops and exterior accents", desc: "A traditional, earthy dark red that works wonderfully alongside natural wood." },
+            { name: "Desert Rose", hex: "#CD6155", family: "reds", mood: "Muted, thoughtful, and organic.", room: "Waiting lounges and hotel lobbies", desc: "A dusty mud-pink hybrid that provides excellent coverage and a cozy touch." },
+            { name: "Mulberry Dark", hex: "#4A121A", family: "reds", mood: "Intimate, high-end, and intense.", room: "Master bedroom feature walls", desc: "A luxurious wine black-red that creates a dramatic backdrop for art frames." },
+            { name: "Soft Carnation", hex: "#F2D7D5", family: "reds", mood: "Quiet, peaceful, and clean.", room: "Nursery rooms and wellness clinics", desc: "A clean, pastel pink mixed with ample white to keep it subtle and elegant." },
+            { name: "Copper Spice", hex: "#BA4A00", family: "reds", mood: "Rich, welcoming, and warm.", room: "Dining areas and café backdrops", desc: "A deep autumn orange-red that creates a warm, glowing vibe under yellow lamps." },
+
+            // --- GREENS FAMILY ---
+            { name: "Mint Fresh", hex: "#D4EFDF", family: "greens", mood: "Clean, hygienic, and cooling.", room: "Bathrooms and clinic spaces", desc: "A soft, pastel green that gives small rooms a clean, open feel." },
+            { name: "Olive Grove", hex: "#7D6608", family: "greens", mood: "Organic, grounded, and rustic.", room: "Living rooms and external trim profiles", desc: "An earthy, deep moss green variant that pairs perfectly with wooden furniture." },
+            { name: "Sage Leaf", hex: "#A9DFBF", family: "greens", mood: "Restful, thoughtful, and balanced.", room: "Study areas and reading corners", desc: "A soft grey-green option that reduces eye strain and enhances focus." },
+            { name: "Forest Canopy", hex: "#1E8449", family: "greens", mood: "Deep, natural, and rich.", room: "Feature walls and garden spaces", desc: "A true deep forest color that brings the fresh feel of nature indoors." },
+            { name: "Emerald Glint", hex: "#145A32", family: "greens", mood: "Luxurious, prestigious, and secure.", room: "Executive office spaces and lounges", desc: "A jewel-green shade that works best when paired with gold hardware trims." },
+            { name: "Lime Zing", hex: "#2ECC71", family: "greens", mood: "Energetic, youthful, and bright.", room: "Gyms, workout areas, and play areas", desc: "A high-visibility, refreshing green tone designed to maximize energy." },
+            { name: "Seafoam Dream", hex: "#E8F8F5", family: "greens", mood: "Calming, breezy, and clean.", room: "Spas, bathrooms, and main bedrooms", desc: "An ultra-soft watery green that creates a peaceful, relaxing environment." },
+            { name: "Jade Jewel", hex: "#16A085", family: "greens", mood: "Artistic, steady, and creative.", room: "Kitchen cabinets and shop interiors", desc: "A deep green-blue teal shade that gives a space a sophisticated look." },
+            { name: "Pistachio Soft", hex: "#ABEBC6", family: "greens", mood: "Gentle, light, and cheerful.", room: "Kitchen walls and dining nooks", desc: "A warm, light herbal green that pairs well with natural morning light." },
+            { name: "Army Drab", hex: "#196F3D", family: "greens", mood: "Disciplined, strong, and protective.", room: "Boundary walls and outer gate structures", desc: "A robust, weather-resistant green that holds up well against outdoor dust." },
+            { name: "Apple Tint", hex: "#58D68D", family: "greens", mood: "Fresh, bright, and active.", room: "Juice bars, cafes, and kids play areas", desc: "A clean, fruit-inspired tone that brings an open, positive feel to a room." },
+            { name: "Basil Green", hex: "#27AE60", family: "greens", mood: "Abundant, healthy, and organic.", room: "Balconies and courtyard feature zones", desc: "A beautiful mid-tone leaf green that blends naturally with plants." },
+            { name: "Pale Celery", hex: "#F1F9F6", family: "greens", mood: "Clean, light, and airy.", room: "Ceilings and open-plan living rooms", desc: "An off-white shade with a soft green hint to prevent a cold, clinical look." },
+            { name: "Pine Wood", hex: "#114B29", family: "greens", mood: "Traditional, sturdy, and classic.", room: "Main entrance structures and gates", desc: "An ultra-dark green tone that works well as a reliable choice for exterior metals." },
+            { name: "Fern Shade", hex: "#7FB3D5", family: "greens", mood: "Calm, natural, and soft.", room: "Bedrooms and living room spaces", desc: "A soft, relaxing green shade that brings a cozy, comfortable vibe to any space." },
+            { name: "Sage Garden", hex: "#A9DFBF", family: "greens", mood: "Thoughtful, studious, and balanced.", room: "Study areas and reading corners", desc: "A premium grey-green choice that reduces visual strain during long reading hours." },
+            { name: "Deep Moss", hex: "#196F3D", family: "greens", mood: "Organic, safe, and protective.", room: "Living rooms and external trim frames", desc: "An earthy, rich plant-green shade that brings the outdoors directly inside." },
+            { name: "Mint Foam", hex: "#D4EFDF", family: "greens", mood: "Hygienic, crisp, and cooling.", room: "Bathrooms and clinical spaces", desc: "A clear, pale herbal green that instantly feels clean and airy." },
+            { name: "Hunter Green", hex: "#145A32", family: "greens", mood: "Luxurious, historic, and prestigious.", room: "Executive rooms and home libraries", desc: "An ultra-deep forest tone that matches exceptionally well with leather seating." },
+            { name: "Lime Splash", hex: "#2ECC71", family: "greens", mood: "Energetic, young, and bright.", room: "Home gyms and children play centers", desc: "A high-octane, refreshing green formulated to maximize environmental energy." },
+            { name: "Quiet Seafoam", hex: "#E8F8F5", family: "greens", mood: "Breezy, tranquil, and relaxed.", room: "Spas and master bedroom suites", desc: "A watery, highly diluted green-white that offers high peace and relaxation." },
+            { name: "Earthy Olive", hex: "#7D6608", family: "greens", mood: "Grounded, rustic, and traditional.", room: "Exterior boundary pillars and porches", desc: "A classic mud-green variant that works beautifully next to stone tiling." },
+            { name: "Teal Forest", hex: "#117A65", family: "greens", mood: "Creative, focused, and steady.", room: "Kitchen cabinets and workspace backdrops", desc: "A sophisticated dark blue-green balance that provides an artistic look." },
+            { name: "Pistachio Cream", hex: "#ABEBC6", family: "greens", mood: "Gentle, happy, and light.", room: "Kitchen walls and sunrooms", desc: "A soft, light yellow-green pastel that captures morning sunlight beautifully." },
+            { name: "Jungle Shadow", hex: "#114B29", family: "greens", mood: "Strong, deep, and resilient.", room: "Outer metal gates and main doors", desc: "A weather-defying dark green that keeps an elegant, clean look outdoors." },
+            { name: "Green Apple", hex: "#58D68D", family: "greens", mood: "Fresh, active, and optimistic.", room: "Juice bars and vibrant dining nooks", desc: "A modern fruit-inspired shade that infuses small dark rooms with brightness." },
+            { name: "Herbal Basil", hex: "#27AE60", family: "greens", mood: "Abundant, natural, and clean.", room: "Balcony walls and interior plant areas", desc: "A standard mid-tone leaf green that acts as a natural backdrop for real indoor plants." },
+            { name: "Celery Tint", hex: "#F1F9F6", family: "greens", mood: "Airy, clean, and spacious.", room: "Open-concept living rooms and ceilings", desc: "A clever off-white carrying a tiny drop of green to prevent a cold look." },
+            { name: "Fern Leaf", hex: "#52BE80", family: "greens", mood: "Balanced, cheerful, and natural.", room: "Children bedrooms and common hallways", desc: "A cozy, comfortable medium green that gives off an approachable outdoor vibe." },
+            { name: "Emerald Charm", hex: "#0E6251", family: "greens", mood: "Regal, premium, and calm.", room: "Boutique backdrops and luxury lounges", desc: "A highly deep jewel green tone that makes metallic gold hardware items pop out." },
+            { name: "Alps Mist", hex: "#EAF2F8", family: "greens", mood: "Crisp, cold, and minimalist.", room: "Modern kitchens and corridors", desc: "A pale, frosty green-grey tint that creates a clean and sleek backdrop." },
+            { name: "Warm Khaki", hex: "#9A7D0A", family: "greens", mood: "Stable, historical, and sturdy.", room: "Garage walls and outdoor trim work", desc: "A dark mustard-green mix that masks dust and holds up perfectly outside." },
+
+            // --- YELLOWS & ORANGES FAMILY ---
+            { name: "Soft Mustard", hex: "#F9E79F", family: "yellows", mood: "Cozy, creative, and warm.", room: "Living rooms and entrance foyers", desc: "A rich, toned-down yellow that feels warm and inviting without being overly bright." },
+            { name: "Amber Glow", hex: "#F39C12", family: "yellows", mood: "Optimistic, friendly, and bright.", room: "Accent details and exterior porch structures", desc: "A warm golden-orange shade that recreates the cozy feel of late afternoon sunlight." },
+            { name: "Lemon Twist", hex: "#FFF9C4", family: "yellows", mood: "Sunny, bright, and happy.", room: "Dark rooms and kitchen spaces", desc: "A bright, light yellow designed to maximize available light in darker areas." },
+            { name: "Tangerine Burst", hex: "#E67E22", family: "yellows", mood: "Energetic, fun, and warm.", room: "Playrooms and modern kitchen accents", desc: "A bold, saturated orange tone that adds a lively, playful splash of color." },
+            { name: "Desert Sand", hex: "#F5CBA7", family: "yellows", mood: "Warm, neutral, and stable.", room: "Exterior front walls and long corridors", desc: "A comfortable peach-toned sand color that looks great under both sun and shade." },
+            { name: "Cream Honey", hex: "#FEF9E7", family: "yellows", mood: "Sweet, gentle, and comforting.", room: "All interior walls and dining areas", desc: "A soft, buttery off-white that adds a welcoming warmth to family living spaces." },
+            { name: "Gold Coins", hex: "#F4D03F", family: "yellows", mood: "Prosperous, high-end, and vibrant.", room: "Border lines and feature pillars", desc: "A rich, bright golden tone that creates a beautiful contrast against dark blues or blacks." },
+            { name: "Apricot Blush", hex: "#F8C471", family: "yellows", mood: "Friendly, soft, and warm.", room: "Boutiques, bakery shops, and dining rooms", desc: "A warm, muted orange pastel shade that keeps spaces feeling open and cozy." },
+            { name: "Saffron Spice", hex: "#D35400", family: "yellows", mood: "Exotic, rich, and warm.", room: "Kitchen areas and outdoor accent walls", desc: "A deep, earthy autumn orange that brings a rich, traditional feel to a room." },
+            { name: "Banana Cream", hex: "#FCF3CF", family: "yellows", mood: "Light, airy, and soft.", room: "Bedrooms, nurseries, and hallways", desc: "A delicate pastel yellow that adds a soft, subtle warmth without being distracting." },
+            { name: "Marigold", hex: "#F5B041", family: "yellows", mood: "Creative, warm, and natural.", room: "Studio spaces and casual dining corners", desc: "A warm, deep floral yellow that adds a rich, sunny feel to any room." },
+            { name: "Ginger Root", hex: "#E59866", family: "yellows", mood: "Earthy, honest, and grounded.", room: "Exterior boundary walls and porches", desc: "A rustic, natural orange-brown tone that blends perfectly with clay tiles." },
+            { name: "Ivory Silk", hex: "#FEF5E7", family: "yellows", mood: "Luxurious, calm, and rich.", room: "Formal drawing rooms and ceilings", desc: "A premium off-white shade featuring a soft golden undertone for a warm finish." },
+            { name: "Terracotta Clay", hex: "#DC7633", family: "yellows", mood: "Traditional, rustic, and warm.", room: "Courtyards and outdoor brickwork", desc: "A popular, time-tested orange-brown shade that mimics classic pottery." },
+            { name: "Solar Yellow", hex: "#F1C40F", family: "yellows", mood: "Highly energetic, bold, and happy.", room: "School environments and safety indicators", desc: "A bright, pure primary yellow intended to maximize light reflection." },
+            { name: "Honey Glaze", hex: "#F9E79F", family: "yellows", mood: "Cozy, artistic, and warm.", room: "Living room entries and main foyers", desc: "A relaxed, toned-down yellow that feels welcoming without causing eye strain." },
+            { name: "Vibrant Amber", hex: "#F39C12", family: "yellows", mood: "Bright, sunfilled, and energetic.", room: "Feature walls and porch highlight panels", desc: "A beautiful golden-orange tone that mimics the rich glow of setting sunlight." },
+            { name: "Pale Lemon", hex: "#FFF9C4", family: "yellows", mood: "Happy, light, and airy.", room: "Basement rooms and dark kitchen corners", desc: "A luminous light yellow crafted specifically to bounce low light around." },
+            { name: "Bright Tangerine", hex: "#E67E22", family: "yellows", mood: "Fun, youthful, and highly active.", room: "Playrooms and modern cafe pillars", desc: "A punchy, saturated orange shade that instantly draws eyes to decor points." },
+            { name: "Warm Sand", hex: "#F5CBA7", family: "yellows", mood: "Neutral, comforting, and steady.", room: "Exterior front walls and long corridors", desc: "A smooth peach-tinted tan shade that performs beautifully under direct sun." },
+            { name: "Sweet Cream", hex: "#FEF9E7", family: "yellows", mood: "Gentle, buttery, and clean.", room: "All interior walls and dining spaces", desc: "Our most comforting soft off-white. It wraps spaces in a cozy warmth." },
+            { name: "Pure Gold", hex: "#F4D03F", family: "yellows", mood: "Prosperous, high-end, and loud.", room: "Trim lines and design borders", desc: "A high-visibility gold color that pairs beautifully against dark grey tones." },
+            { name: "Muted Apricot", hex: "#F8C471", family: "yellows", mood: "Approachable, cozy, and soft.", room: "Boutiques and casual breakfast areas", desc: "A warm orange-pastel blend that creates a friendly and safe environment." },
+            { name: "Autumn Spice", hex: "#D35400", family: "yellows", mood: "Exotic, traditional, and rich.", room: "Kitchen islands and patio accents", desc: "A deep, organic clay orange that introduces historic charm to rooms." },
+            { name: "Banana Powder", hex: "#FCF3CF", family: "yellows", mood: "Soft, delicate, and subtle.", room: "Baby rooms and entry hallways", desc: "A powdery, pale yellow tint that gives warmth without feeling overwhelming." },
+            { name: "Marigold Petal", hex: "#F5B041", family: "yellows", mood: "Creative, natural, and smiling.", room: "Art studios and dining spaces", desc: "A rich, floral-influenced dark yellow that introduces sunny outdoor vibes." },
+            { name: "Ginger Paste", hex: "#E59866", family: "yellows", mood: "Earthy, rustic, and stable.", room: "Exterior boundary gates and pillars", desc: "A classic orange-brown tan shade that coordinates nicely with clay roof tiles." },
+            { name: "Premium Ivory", hex: "#FEF5E7", family: "yellows", mood: "Luxurious, calm, and expensive.", room: "Formal drawing rooms and ceilings", desc: "A classic off-white featuring soft golden undertones for an upscale finish." },
+            { name: "Terracotta Earth", hex: "#BA4A00", family: "yellows", mood: "Vintage, grounded, and inviting.", room: "Inner courtyards and brick pathways", desc: "A heavily requested rustic orange-brown shade that mimics old clay art." },
+            { name: "Solar Beam", hex: "#F1C40F", family: "yellows", mood: "High-power, bold, and energetic.", room: "School spaces and safety signage zones", desc: "A true, pure primary yellow intended to bounce back maximum light volumes." },
+            { name: "Custard Cream", hex: "#FDF2E9", family: "yellows", mood: "Light, peaceful, and warm.", room: "Elderly rooms and spacious lounges", desc: "An ultra-soft peach-tinted white that eliminates cold shadows effortlessly." },
+
+            // --- NEUTRALS & OFF-WHITES FAMILY ---
+            { name: "Classic Off-White", hex: "#F8F9FA", family: "neutrals", mood: "Clean, modern, and spacious.", room: "All interior spaces, living rooms, and ceilings", desc: "Our most popular neutral white. Brightens up rooms without looking sterile." },
+            { name: "Urban Slate", hex: "#BDC3C7", family: "neutrals", mood: "Balanced, quiet, and contemporary.", room: "Office spaces and accent walls", desc: "A clean, modern light gray that pairs beautifully with minimalist design styles." },
+            { name: "Almond Milk", hex: "#F4F6F6", family: "neutrals", mood: "Pure, peaceful, and clean.", room: "Bedrooms and compact bathroom areas", desc: "A soft, cold off-white with subtle grey undertones to help rooms feel spacious." },
+            { name: "Pebble Grey", hex: "#95A5A6", family: "neutrals", mood: "Grounded, neutral, and calm.", room: "Exterior accents and common pathways", desc: "A mid-tone gray that hides dust and scuffs well, making it ideal for busy spaces." },
+            { name: "Vanilla Cream", hex: "#FBEEE6", family: "neutrals", mood: "Warm, sweet, and comforting.", room: "Family sitting areas and bedrooms", desc: "A warm neutral off-white with soft cream undertones for a cozy atmosphere." },
+            { name: "Soft Taupe", hex: "#7F8C8D", family: "neutrals", mood: "Professional, steady, and elegant.", room: "Conference rooms and modern facades", desc: "A sophisticated dark grey-brown blend that creates a premium, grounding effect." },
+            { name: "Linen Fabric", hex: "#EAEDED", family: "neutrals", mood: "Airy, clean, and understated.", room: "Open-plan kitchens and studio walls", desc: "A crisp gray-white option that works well as a canvas for hanging framed wall art." },
+            { name: "Warm Greige", hex: "#D5DBDB", family: "neutrals", mood: "Adaptable, cozy, and modern.", room: "Main living rooms and guest hallways", desc: "A beautiful mix of grey and beige, offering the best features of both tones." },
+            { name: "Mushroom Beige", hex: "#E5E8E8", family: "neutrals", mood: "Organic, peaceful, and soft.", room: "Bedrooms and relaxing spa rooms", desc: "An earthy, light neutral shade that complements natural stone tile flooring." },
+            { name: "Oasis Sand", hex: "#F2F3F4", family: "neutrals", mood: "Quiet, relaxing, and bright.", room: "Corridors and shared public spaces", desc: "A highly versatile grey-beige white tint that works well across all lighting types." },
+            { name: "Charcoal Light", hex: "#707B7C", family: "neutrals", mood: "Serious, focused, and structural.", room: "Tv backdrops and feature panels", desc: "A deep grey option that makes colorful room details and artwork pop." },
+            { name: "Eggshell White", hex: "#FEF9E7", family: "neutrals", mood: "Classic, elegant, and warm.", room: "Traditional home interiors and trims", desc: "A time-tested warm off-white that creates a soft, inviting home environment." },
+            { name: "Smoke Tint", hex: "#ECEFF1", family: "neutrals", mood: "Cool, clean, and futuristic.", room: "Modern tech hubs and home offices", desc: "A very light grey with subtle blue undertones for a fresh, clean appearance." },
+            { name: "Glacier Grey", hex: "#CFD8DC", family: "neutrals", mood: "Quiet, steady, and calming.", room: "Restrooms and utility areas", desc: "A soft, medium-light blue-grey mix that helps keep areas feeling peaceful." },
+            { name: "Bone White", hex: "#F2F4F4", family: "neutrals", mood: "Simple, honest, and functional.", room: "Rental homes and industrial ceilings", desc: "A highly practical white shade designed to provide clean, dependable wall coverage." },
+            { name: "Studio Off-White", hex: "#F8F9FA", family: "neutrals", mood: "Clean, spacious, and modern.", room: "Entire interior spaces and ceilings", desc: "A heavily favored pure off-white that keeps rooms bright without feeling sterile." },
+            { name: "City Slate", hex: "#BDC3C7", family: "neutrals", mood: "Balanced, peaceful, and sleek.", room: "Office spaces and main backdrops", desc: "A clean, contemporary light grey that pairs perfectly with silver metal decors." },
+            { name: "Almond Powder", hex: "#F4F6F6", family: "neutrals", mood: "Pure, silent, and expanding.", room: "Tiny bedrooms and low-ceiling bathrooms", desc: "A cool, clean off-white using a tiny drop of grey to expand small spaces." },
+            { name: "River Pebble", hex: "#95A5A6", family: "neutrals", mood: "Grounded, stable, and calm.", room: "Busy pathways and exterior wall trims", desc: "A mid-tone industrial grey designed to block out daily dust marks." },
+            { name: "Vanilla Pod", hex: "#FBEEE6", family: "neutrals", mood: "Warm, sweet, and comforting.", room: "Living rooms and family spaces", desc: "A rich neutral white featuring subtle milk-cream notes for higher comfort." },
+            { name: "Urban Taupe", hex: "#7F8C8D", family: "neutrals", mood: "Professional, elegant, and heavy.", room: "Conference walls and building facades", desc: "A premium, deep grey-brown mix that anchors large open rooms beautifully." },
+            { name: "Clean Linen", hex: "#EAEDED", family: "neutrals", mood: "Airy, simple, and unblemished.", room: "Art walls and minimalist kitchens", desc: "A crisp, paper-sharp greyish white that accentuates hanging frame art." },
+            { name: "Modern Greige", hex: "#D5DBDB", family: "neutrals", mood: "Flexible, adaptable, and trendy.", room: "Main lounges and visitor hallways", desc: "The perfect mix of grey and beige, offering high flexibility for furniture color matching." },
+            { name: "Mushroom Cap", hex: "#E5E8E8", family: "neutrals", mood: "Organic, peaceful, and quiet.", room: "Bedrooms and master dressing areas", desc: "An earthy, light neutral tint that goes beautifully with marble stone floorings." },
+            { name: "Desert Oasis", hex: "#F2F3F4", family: "neutrals", mood: "Quiet, breezy, and flexible.", room: "Shared public corridors and steps", desc: "An all-purpose grey-beige white tint that holds its color across all light types." },
+            { name: "Light Charcoal", hex: "#707B7C", family: "neutrals", mood: "Serious, structural, and focused.", room: "TV backdrop panels and highlight pillars", desc: "A deep grey alternative that makes surrounding vivid paint colors jump out." },
+            { name: "Traditional Eggshell", hex: "#FEF9E7", family: "neutrals", mood: "Classic, premium, and homey.", room: "Traditional homes and wooden frames", desc: "A time-tested warm white variant that provides a soft, family-friendly finish." },
+            { name: "Cool Smoke", hex: "#ECEFF1", family: "neutrals", mood: "Sleek, futuristic, and clean.", room: "Tech workspaces and home offices", desc: "A very light grey utilizing blue undertones to communicate high cleanliness." },
+            { name: "Glacier Ridge", hex: "#CFD8DC", family: "neutrals", mood: "Steady, silent, and relaxing.", room: "Restrooms and utility areas", desc: "A soft, medium-light blue-grey mix that helps keep busy zones feeling peaceful." },
+            { name: "Raw Bone White", hex: "#F2F4F4", family: "neutrals", mood: "Simple, highly functional, and honest.", room: "Rental apartments and large ceilings", desc: "An economical, popular practical white that ensures easy and rapid wall re-coating." },
+            { name: "Pristine Chalk", hex: "#FFFFFF", family: "neutrals", mood: "Absolute, bright, and reflective.", room: "Ceilings and decorative trims", desc: "A pure, unmixed high-reflectance white designed to frame and pop adjacent colors." },
+            { name: "Warm Putty", hex: "#E5DCD3", family: "neutrals", mood: "Cozy, traditional, and welcoming.", room: "Guest bedrooms and country kitchens", desc: "A soft beige-grey mix that radiates gentle comfort under incandescent lighting." },
+
+            // --- DARK SHADES FAMILY ---
+            { name: "Pure Charcoal", hex: "#2C3E50", family: "darks", mood: "Sophisticated, bold, and modern.", room: "TV walls and premium exterior pillars", desc: "A very dark, upscale grey-blue tone that adds instant modern appeal to any space." },
+            { name: "Deep Chocolate", hex: "#4A235A", family: "darks", mood: "Luxurious, cozy, and warm.", room: "Master bedrooms and hotel lounges", desc: "A deep, brown-purple shade that creates an intimate, high-end feel in larger rooms." },
+            { name: "Midnight Onyx", hex: "#1C2833", family: "darks", mood: "Strong, grounding, and absolute.", room: "Metal window frames, gates, and accent items", desc: "A clean, dark charcoal finish that provides sharp contrast against bright white walls." },
+            { name: "Burnt Coffee", hex: "#5D4037", family: "darks", mood: "Earthy, rustic, and deep.", room: "Traditional studies and outdoor woodwork", desc: "A rich, dark wood-brown tone that looks great when used on accent structures." },
+            { name: "Forest Shadow", hex: "#145A32", family: "darks", mood: "Quiet, natural, and secure.", room: "Study rooms and rear courtyard walls", desc: "An ultra-deep green tone that mimics the cozy look of deep forest shade." },
+            { name: "Plum Dark", hex: "#512E5F", family: "darks", mood: "Creative, mysterious, and high-end.", room: "Dining room accents and home theaters", desc: "A rich eggplant purple shade designed to create an elegant, warm atmosphere." },
+            { name: "Slate Iron", hex: "#34495E", family: "darks", mood: "Industrial, clean, and reliable.", room: "Garage doors, metal gates, and trim work", desc: "A deep gray-blue built to withstand high traffic and look clean over time." },
+            { name: "Obsidian Black", hex: "#11161B", family: "darks", mood: "Dramatic, clear, and focused.", room: "Front entrance doors and structural rails", desc: "Our deepest, cleanest black shade, perfect for sharp trim lines and accents." },
+            { name: "Espresso Matte", hex: "#422A1E", family: "darks", mood: "Comforting, dark, and organic.", room: "Cafe backgrounds and warm accents", desc: "A dark brown shade with red undertones that pairs beautifully with warm lights." },
+            { name: "Navy Eclipse", hex: "#0B1D33", family: "darks", mood: "Deep, quiet, and peaceful.", room: "Bedrooms and ceiling panels", desc: "A deep black-blue mix that creates the peaceful feel of a clear night sky." },
+            { name: "Teal Night", hex: "#0E3A36", family: "darks", mood: "Artistic, moody, and deep.", room: "Bathroom feature walls and office rooms", desc: "A dark green-blue tone that brings a rich, cozy feel to personal spaces." },
+            { name: "Graphite Core", hex: "#212F3D", family: "darks", mood: "Modern, structured, and sleek.", room: "Exterior facades and commercial spaces", desc: "A practical dark grey option that works well for minimalist, modern designs." },
+            { name: "Burgundy Black", hex: "#4A121A", family: "darks", mood: "Intimate, warm, and rich.", room: "Fine dining zones and walk-in spaces", desc: "A deep red-black wine color that adds a luxurious, warm touch to a room." },
+            { name: "Bronze Metal", hex: "#3E2723", family: "darks", mood: "Vintage, stable, and strong.", room: "Exterior railings and historical gates", desc: "An ultra-dark brown with copper undertones, ideal for highlighting metalwork." },
+            { name: "Ash Shadow", hex: "#566573", family: "darks", mood: "Muted, calm, and neutral.", room: "Shared office spaces and outer corridors", desc: "A soft, deep grey that serves as a reliable backdrop for accent furniture." },
+            { name: "Bold Charcoal", hex: "#2C3E50", family: "darks", mood: "Upscale, architectural, and modern.", room: "TV backdrops and modern front pillars", desc: "A heavily chosen premium dark grey-blue that delivers modern elegance." },
+            { name: "Luxury Cacao", hex: "#4A235A", family: "darks", mood: "Deep, intimate, and expensive.", room: "Hotel suites and premium lounge walls", desc: "A rich brown-purple tone that makes large spaces feel cozy and snug." },
+            { name: "Onyx Eclipse", hex: "#1C2833", family: "darks", mood: "Absolute, anchoring, and strong.", room: "Metal frames, iron gates, and rail systems", desc: "A sleek, heavy charcoal finish that provides sharp contrast lines against white walls." },
+            { name: "Roasted Coffee", hex: "#5D4037", family: "darks", mood: "Earthy, rustic, and deeply warm.", room: "Study rooms and outside wood balconies", desc: "A rich wood-brown variant that complements outdoor deck flooring beautifully." },
+            { name: "Deep Canopy", hex: "#145A32", family: "darks", mood: "Secure, natural, and protective.", room: "Home library units and backyard fences", desc: "An ultra-dark forest tone that mimics dense woodland greenery." },
+            { name: "Night Plum", hex: "#512E5F", family: "darks", mood: "Creative, mysterious, and premium.", room: "Fine dining walls and mini home theaters", desc: "A deep eggplant-purple built to establish dark, romantic interior vibes." },
+            { name: "Iron Slate", hex: "#34495E", family: "darks", mood: "Industrial, clean, and durable.", room: "Garage doors and high-traffic exterior frames", desc: "A blue-toned dark charcoal formulated to handle high dust volumes outside." },
+            { name: "Pure Obsidian", hex: "#11161B", family: "darks", mood: "Dramatic, sharp, and absolute.", room: "Front entrance doors and main handrails", desc: "Our deepest, non-fading black paint choice. Perfect for striking contrast trim work." },
+            { name: "Matte Espresso", hex: "#422A1E", family: "darks", mood: "Comforting, dark, and organic.", room: "Coffee shop bars and warm restaurant nooks", desc: "A dark brown with subtle crimson bases that glows warmly under yellow lamps." },
+            { name: "Midnight Sky", hex: "#0B1D33", family: "darks", mood: "Peaceful, quiet, and cosmic.", room: "Bedroom ceilings and relaxing spaces", desc: "A dark black-blue blend that recreates the calm look of a clear night sky." },
+            { name: "Teal Twilight", hex: "#0E3A36", family: "darks", mood: "Moody, artistic, and rich.", room: "Powder rooms and unique office walls", desc: "A deep green-blue tint that adds mystery and artistic style to personal spaces." },
+            { name: "Core Graphite", hex: "#212F3D", family: "darks", mood: "Sleek, structural, and corporate.", room: "Commercial exterior walls and display centers", desc: "A highly practical dark grey option favored for minimalist urban architecture." },
+            { name: "Wine Burgundy", hex: "#4A121A", family: "darks", mood: "Luxurious, warm, and intimate.", room: "Formal dining rooms and walk-in bars", desc: "A deep, romantic black-red mix that brings high-end restaurant vibes home." },
+            { name: "Bronze Pillar", hex: "#3E2723", family: "darks", mood: "Vintage, strong, and enduring.", room: "Historical main gates and heavy fences", desc: "An ultra-dark brown with copper notes, perfect for restoring ironwork." },
+            { name: "Ash Shadow", hex: "#566573", family: "darks", mood: "Muted, calm, and highly neutral.", room: "Co-working spaces and long exterior lanes", desc: "A smooth, deep grey that serves as an excellent backdrop for colorful furniture." },
+            { name: "Storm Cloud", hex: "#2E4053", family: "darks", mood: "Intense, dramatic, and moody.", room: "Studio accent walls and game rooms", desc: "A heavy, dark slate blue-grey that evokes the calm right before an evening storm." },
+            { name: "Mahogany Bark", hex: "#2C1D11", family: "darks", mood: "Stately, organic, and historical.", room: "Main entrance wood frames and mantels", desc: "An ultra-deep chocolate brown that mimics premium aged hardwood trees." }
+        ];
+
+        // 2. DOM Elements Cache Bindings Registry
+        const colorsSwatchesGrid = document.getElementById("colorsSwatchesGrid");
+        const swatchResultsCounter = document.getElementById("swatchResultsCounter");
+        const swatchesEmptyFallback = document.getElementById("swatchesEmptyFallback");
+        const colorSearchInput = document.getElementById("colorSearchInput");
+        const categoryTabsGroup = document.getElementById("categoryTabsGroup");
+        const categoryButtons = document.querySelectorAll(".category-card");
+
+        // Drawer Panel Elements
+        const colorDetailDrawer = document.getElementById("colorDetailDrawer");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+        const drawerColorVisual = document.getElementById("drawerColorVisual");
+        const drawerColorName = document.getElementById("drawerColorName");
+        const drawerColorHex = document.getElementById("drawerColorHex");
+        const drawerColorMood = document.getElementById("drawerColorMood");
+        const drawerColorUse = document.getElementById("drawerColorUse");
+        const drawerColorDesc = document.getElementById("drawerColorDesc");
+
+        let activeSelectedFamily = "blues";
+
+        // 3. Main Data Pipeline Filtering & Render Function
+        function processColorsPipeline() {
+            const searchQueryValue = colorSearchInput.value.toLowerCase().trim();
+            let computedOutput = [];
+
+            if (searchQueryValue.length > 0) {
+                // Search query matches text across all categories
+                categoryButtons.forEach(btn => btn.classList.remove("active-tab"));
+                computedOutput = masterColorsDatabase.filter(color =>
+                    color.name.toLowerCase().includes(searchQueryValue) ||
+                    color.family.toLowerCase().includes(searchQueryValue)
+                );
+                swatchResultsCounter.textContent = `Found ${computedOutput.length} matching shades for "${colorSearchInput.value}"`;
+            } else {
+                // Filter purely by active category tab selection
+                const activeTabButton = document.querySelector(`.category-card[data-target-family="${activeSelectedFamily}"]`);
+                if (activeTabButton) activeTabButton.classList.add("active-tab");
+
+                computedOutput = masterColorsDatabase.filter(color => color.family === activeSelectedFamily);
+                swatchResultsCounter.textContent = `Displaying ${computedOutput.length} shades in this category`;
+            }
+
+            renderSwatchesGrid(computedOutput);
+        }
+
+        // 4. Grid Painter Renderer
+        function renderSwatchesGrid(datasetList) {
+            colorsSwatchesGrid.innerHTML = "";
+
+            if (datasetList.length === 0) {
+                swatchesEmptyFallback.style.display = "block";
+                return;
+            }
+
+            swatchesEmptyFallback.style.display = "none";
+
+            datasetList.forEach(colorItem => {
+                const swatchBoxNode = document.createElement("div");
+                swatchBoxNode.className = "color-swatch-box";
+                swatchBoxNode.innerHTML = `
+                <div class="swatch-color-block" style="background-color: ${colorItem.hex};"></div>
+                <div class="swatch-details">
+                    <h4 class="swatch-name">${colorItem.name}</h4>
+                    <span class="swatch-hex">${colorItem.hex}</span>
+                </div>
+            `;
+
+                // Interaction Hook: Click opens detail panel drawer
+                swatchBoxNode.addEventListener("click", () => revealColorDrawer(colorItem));
+                colorsSwatchesGrid.appendChild(swatchBoxNode);
+            });
+        }
+
+        // 5. Drawer Interactivity Controller Actions
+        function revealColorDrawer(colorItem) {
+            drawerColorVisual.style.backgroundColor = colorItem.hex;
+            drawerColorName.textContent = colorItem.name;
+            drawerColorHex.textContent = colorItem.hex;
+            drawerColorMood.textContent = colorItem.mood;
+            drawerColorUse.textContent = colorItem.room;
+            drawerColorDesc.textContent = colorItem.desc;
+
+            colorDetailDrawer.classList.add("drawer-visible");
+            document.body.style.overflow = "hidden"; // Locks main page scroll safely
+        }
+
+        function hideColorDrawer() {
+            colorDetailDrawer.classList.remove("drawer-visible");
+            document.body.style.overflow = ""; // Restores scroll cleanly
+        }
+
+        // 6. Form/Tab Input Listeners
+        categoryTabsGroup.addEventListener("click", (event) => {
+            const clickedCardButton = event.target.closest(".category-card");
+            if (!clickedCardButton) return;
+
+            colorSearchInput.value = ""; // Clears active searches when a tab is selected
+            categoryButtons.forEach(btn => btn.classList.remove("active-tab"));
+
+            activeSelectedFamily = clickedCardButton.getAttribute("data-target-family");
+            processColorsPipeline();
+        });
+
+        colorSearchInput.addEventListener("input", () => processColorsPipeline());
+        drawerCloseBtn.addEventListener("click", hideColorDrawer);
+        drawerOverlay.addEventListener("click", hideColorDrawer);
+
+        // Escape Key Drawer Dismissal Helper
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") hideColorDrawer();
+        });
+
+        // Run initial execution sequence load
+        processColorsPipeline();
+
+
+
+        // 1. Linearly Sorted 90 Shade Gradient Map Matrix Array
+        const shadesDatabase = [
+            // ====== BLUES GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Powder Ice", hex: "#F0F8FF", family: "blue", tone: "Soft", mood: "Fresh, airy, and crisp.", room: "Small bathrooms and ceilings", desc: "A tiny touch of blue hidden inside a clear ice white format." },
+            { name: "Baby Cloud", hex: "#D6EAF8", family: "blue", tone: "Soft", mood: "Peaceful, sweet, and quiet.", room: "Infant nursery rooms", desc: "A relaxing, highly reflective pastel blue that maximizes room light." },
+            { name: "Sky Breeze", hex: "#AED6F1", family: "blue", tone: "Soft", mood: "Open, natural, and calm.", room: "Kids bedrooms and play areas", desc: "Captures the casual feeling of a bright clear daytime atmosphere." },
+            { name: "Arctic Crest", hex: "#85C1E9", family: "blue", tone: "Soft", mood: "Cooling, modern, and light.", room: "Kitchen side tracks", desc: "A mid-level cool pastel blue with soft structural slate properties." },
+            { name: "Glacier Blue", hex: "#5DADE2", family: "blue", tone: "Medium", mood: "Optimistic, friendly, and refreshing.", room: "Family common spaces", desc: "A standard classic blue option that pairs well with white wood trims." },
+            { name: "Ocean Surf", hex: "#3498DB", family: "blue", tone: "Medium", mood: "Active, energetic, and happy.", room: "Creative workspaces and shops", desc: "A highly cheerful pure blue tone that maintains true color under sun." },
+            { name: "Cerulean Coast", hex: "#2E86C1", family: "blue", tone: "Medium", mood: "Steady, focused, and secure.", room: "Living room feature focal spots", desc: "A rich blue option providing beautiful character depth to shared zones." },
+            { name: "Mediterranean", hex: "#2874A6", family: "blue", tone: "Medium", mood: "Sophisticated, artistic, and balanced.", room: "Dining room boundaries", desc: "A deep coastal sea tone that complements vintage lighting fixtures." },
+            { name: "Royal Flag", hex: "#21618C", family: "blue", tone: "Medium", mood: "Proud, professional, and confident.", room: "Office main backdrops", desc: "An eye-catching, structured business blue that looks sharp and authoritative." },
+            { name: "Slate Marine", hex: "#1F618D", family: "blue", tone: "Dark", mood: "Grounded, historical, and safe.", room: "Stairways and structural entries", desc: "A grayed deep marine tone optimized to resist fingerprint smudges." },
+            { name: "Classic Navy", hex: "#1A5276", family: "blue", tone: "Dark", mood: "Timeless, clean, and commanding.", room: "Kitchen islands and outer front gates", desc: "A popular choice for adding contrast to modern minimalist properties." },
+            { name: "Deep Anchor", hex: "#154360", family: "blue", tone: "Dark", mood: "Protective, silent, and deep.", room: "Study nooks and library shelves", desc: "An architectural deep-sea tone that helps isolate focus points." },
+            { name: "Midnight Harbor", hex: "#113A54", family: "blue", tone: "Dark", mood: "Cosmopolitan, sleek, and mysterious.", room: "Cinema spaces and media backing boards", desc: "An ultra-deep blue choice that handles ambient screen reflections beautifully." },
+            { name: "Abyss Blue", hex: "#0E2F44", family: "blue", tone: "Dark", mood: "Intimate, rich, and grounding.", room: "Master bedroom backing systems", desc: "A velvety, dark luxury tone that gives art frames excellent depth." },
+            { name: "Ink Navy", hex: "#0A1D29", family: "blue", tone: "Dark", mood: "Absolute, powerful, and strong.", room: "Metal exterior accents and railings", desc: "Our lowest-value blue variant, functioning as an alternative to pure black." },
+            { name: "Diamond Frost", hex: "#EBF5FB", family: "blue", tone: "Soft", mood: "Luminous, crisp, and pure.", room: "Small dark hallways", desc: "An ultra-light blue tint with high light-reflective values." },
+            { name: "Breeze Whisper", hex: "#E1F5FE", family: "blue", tone: "Soft", mood: "Ethereal, light, and soothing.", room: "Ceilings and sunrooms", desc: "A delicate sky-facing tint that mimics an open clear morning." },
+            { name: "Morning Dewdrops", hex: "#E0F2F1", family: "blue", tone: "Soft", mood: "Revitalizing, clean, and calm.", room: "Spa spaces and walk-in showers", desc: "A pale aqua-blue with very soft wellness properties." },
+            { name: "Nordic Mist", hex: "#D4E6F1", family: "blue", tone: "Soft", mood: "Muted, chilly, and quiet.", room: "Home office accent framing", desc: "A soft Scandinavian blue-grey that keeps working spaces serene." },
+            { name: "Pacific Breeze", hex: "#85C1E9", family: "blue", tone: "Soft", mood: "Relaxed, tropical, and open.", room: "Coastal style lounge areas", desc: "A medium-light pastel blue that feels like coastal fresh air." },
+            { name: "Denim Soft", hex: "#7FB3D5", family: "blue", tone: "Medium", mood: "Casual, familiar, and comfortable.", room: "Teenage bedrooms", desc: "A mid-tone faded blue that pairs beautifully with leather and wood." },
+            { name: "Capri Wave", hex: "#5499C7", family: "blue", tone: "Medium", mood: "Vibrant, coastal, and spirited.", room: "Poolside walls and dynamic bathrooms", desc: "A rich Mediterranean accent blue that highlights water features." },
+            { name: "Cobalt Pulse", hex: "#2980B9", family: "blue", tone: "Medium", mood: "Electric, modern, and high-contrast.", room: "Creative tech studios", desc: "A vivid, punchy blue that acts as an eye-catching focal point." },
+            { name: "Cadet Blue", hex: "#34495E", family: "blue", tone: "Medium", mood: "Structured, military, and serious.", room: "Exterior garage frames", desc: "A deeply reliable blue with heavy charcoal influences." },
+            { name: "Deep Horizon", hex: "#2471A3", family: "blue", tone: "Medium", mood: "Expansive, steady, and profound.", room: "Main living room backing walls", desc: "A solid, balanced mid-dark blue with premium depth profiles." },
+            { name: "Stormy Atlantic", hex: "#2E4053", family: "blue", tone: "Dark", mood: "Moody, safe, and atmospheric.", room: "Media rooms and listening lounges", desc: "A heavily grayed-out deep blue engineered to absorb bright glare." },
+            { name: "Sapphire Crown", hex: "#1F4E79", family: "blue", tone: "Dark", mood: "Regal, premium, and sophisticated.", room: "Formal reception halls", desc: "A high-end luxury blue that works best with brushed gold fixtures." },
+            { name: "Nautical Deep", hex: "#1B4F72", family: "blue", tone: "Dark", mood: "Traditional, sturdy, and corporate.", room: "Executive office backdrops", desc: "A classic marine aesthetic offering immense professional grounding." },
+            { name: "Obsidian Navy", hex: "#1A252C", family: "blue", tone: "Dark", mood: "Mysterious, premium, and stark.", room: "Luxury storefront facades", desc: "An incredibly dark midnight variant that emphasizes architectural crispness." },
+            { name: "Bering Sea", hex: "#1C2833", family: "blue", tone: "Dark", mood: "Cold, strong, and protective.", room: "Exterior boundary pillars", desc: "A rugged, dark ocean tone designed to stand out against concrete." },
+            { name: "Steel Marine", hex: "#283747", family: "blue", tone: "Dark", mood: "Industrial, clean, and dense.", room: "Metal staircases and banisters", desc: "A blue-toned structural gray that resists visible weather staining." },
+            { name: "Aegean Dusk", hex: "#1F3A52", family: "blue", tone: "Dark", mood: "Artistic, romantic, and deep.", room: "Master bed headboard walls", desc: "A complex dark blue featuring rich, traditional green undertones." },
+            { name: "Baltic Chill", hex: "#112233", family: "blue", tone: "Dark", mood: "Absolute, minimal, and premium.", room: "Showroom display backgrounds", desc: "A clean, luxury dark shade that helps high-end merchandise pop." },
+            { name: "Deep Trench", hex: "#0B1620", family: "blue", tone: "Dark", mood: "Infinite, quiet, and grounded.", room: "Home cinemas", desc: "A deep velvety color that replaces standard black with premium warmth." },
+            { name: "Arctic Shadow", hex: "#05111A", family: "blue", tone: "Dark", mood: "Stark, structural, and definitive.", room: "Perimeter gates and window frames", desc: "The ultimate deep blue-black for crisp, minimalist contrast detailing." },
+
+
+            // ====== REDS GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Blush Tint", hex: "#FDEDEC", family: "red", tone: "Soft", mood: "Warm, gentle, and welcoming.", room: "Corridors and dark entry paths", desc: "An off-white base coat infused with a hint of red sunset glow elements." },
+            { name: "Rose Whisper", hex: "#FADBD8", family: "red", tone: "Soft", mood: "Romantic, quiet, and calming.", room: "Dressing spaces and powder rooms", desc: "A delicate pale pink that shifts gracefully under yellow evening lights." },
+            { name: "Soft Coral", hex: "#F5B7B1", family: "red", tone: "Soft", mood: "Friendly, cheerful, and light.", room: "Bakery settings and dining nooks", desc: "A soft, inviting pastel coral tone that coordinates nicely with warm woods." },
+            { name: "Peony Petal", hex: "#F1948A", family: "red", tone: "Soft", mood: "Playful, youthful, and optimistic.", room: "Kids activity rooms", desc: "A lively, light floral red that adds positive energy to spaces." },
+            { name: "Salmon Bold", hex: "#EC7063", family: "red", tone: "Medium", mood: "Social, warm, and active.", room: "Cafes and dynamic kitchen spots", desc: "A highly communicative, glowing red-orange shade built for interaction." },
+            { name: "Terracotta Glow", hex: "#E74C3C", family: "red", tone: "Medium", mood: "Energetic, clear, and bright.", room: "Focal architectural walls", desc: "A true mid-tone primary red engineered for striking visual accents." },
+            { name: "Tomato Crush", hex: "#CB4335", family: "red", tone: "Medium", mood: "Vibrant, creative, and hot.", room: "Restaurant feature installations", desc: "A passionate, eye-catching color choice that instantly grabs attention." },
+            { name: "Fiesta Red", hex: "#B03A2E", family: "red", tone: "Medium", mood: "Festive, artistic, and rich.", room: "Front entrance main doors", desc: "A classic look for entrance zones that makes properties feel highly welcoming." },
+            { name: "Dusty Brick", hex: "#943126", family: "red", tone: "Medium", mood: "Earthy, rustic, and cozy.", room: "Fireplace backdrops and exterior bricks", desc: "A traditional clay-red tone that blends naturally with masonry stonework." },
+            { name: "Crimson Silk", hex: "#7B241C", family: "Dark", tone: "Dark", mood: "Luxurious, mature, and traditional.", room: "Formal dining halls", desc: "A sophisticated dark red that pairs beautifully with dark wood paneling." },
+            { name: "Burgundy Wine", hex: "#641E16", family: "red", tone: "Dark", mood: "Prestigious, calm, and expensive.", room: "Wine cellars and lounge corners", desc: "A deep maroon shade that creates an intimate, refined atmosphere." },
+            { name: "Oxblood Rich", hex: "#511812", family: "red", tone: "Dark", mood: "Historical, steady, and secure.", room: "Executive libraries and offices", desc: "A time-tested, deep heritage color option for upscale environments." },
+            { name: "Mahogany Deep", hex: "#42120C", family: "red", tone: "Dark", mood: "Grounded, heavy, and protective.", room: "External accents and stable gates", desc: "A beautiful red-brown shade that mimics the richness of dark premium timber." },
+            { name: "Garnet Shadow", hex: "#340D08", family: "red", tone: "Dark", mood: "Intimate, cozy, and comforting.", room: "Low-light cinema rooms", desc: "An ultra-dark burgundy option that creates a cozy, enclosed feel." },
+            { name: "Night Crimson", hex: "#270805", family: "red", tone: "Dark", mood: "Dramatic, absolute, and bold.", room: "High-contrast metal trim elements", desc: "A dark red-black charcoal tone built to outline structural frames." },
+            { name: "Petal Soft", hex: "#FEF9F9", family: "red", tone: "Soft", mood: "Delicate, clean, and blushing.", room: "Master bedrooms", desc: "An ethereal off-white with just a single drop of romantic ruby dye." },
+            { name: "Cotton Candy", hex: "#FCE4D6", family: "red", tone: "Soft", mood: "Sweet, whimsical, and bright.", room: "Playrooms and creative studios", desc: "A light-hearted, joyful pastel pink that soft-diffuses morning light." },
+            { name: "Desert Rose", hex: "#E6B0AA", family: "red", tone: "Soft", mood: "Muted, elegant, and vintage.", room: "Boutique clothing displays", desc: "A dusted, mature pastel pink with historic architectural qualities." },
+            { name: "Sunset Clay", hex: "#D98880", family: "red", tone: "Soft", mood: "Warm, earth-driven, and restful.", room: "Yoga rooms and entryways", desc: "A beautiful soft terracotta tint that grounds light-filled spaces." },
+            { name: "Candy Flare", hex: "#CD6155", family: "red", tone: "Medium", mood: "Playful, vivid, and social.", room: "Ice cream parlors and youth zones", desc: "A lively raspberry-tinted red that balances saturation with warmth." },
+            { name: "Scarlet Blast", hex: "#C0392B", family: "red", tone: "Medium", mood: "Dynamic, fast, and authoritative.", room: "Sports fitness zones", desc: "A high-visibility primary red designed to inspire physical movement." },
+            { name: "Cinnabar Rich", hex: "#922B21", family: "red", tone: "Medium", mood: "Artistic, cultural, and warm.", room: "Accent structural columns", desc: "A deep mineral red that works beautifully alongside exposed bricks." },
+            { name: "Spiced Apple", hex: "#A93226", family: "red", tone: "Medium", mood: "Cozy, holiday-centric, and comforting.", room: "Kitchen cabinets", desc: "A delicious, deep fruit red that pairs exquisitely with brass accents." },
+            { name: "Chili Pepper", hex: "#9A1F14", family: "red", tone: "Medium", mood: "Exotic, hot, and expressive.", room: "Restaurant dining patios", desc: "A highly passionate accent color built to enhance energy levels." },
+            { name: "Velvet Plum", hex: "#78281F", family: "red", tone: "Dark", mood: "Regal, deep, and luxurious.", room: "Hotel VIP lounges", desc: "A complex dark red carrying majestic, deep purple structural undertones." },
+            { name: "Maroon Shield", hex: "#6E2C24", family: "red", tone: "Dark", mood: "Protective, historic, and classic.", room: "Main estate boundary gates", desc: "A traditional luxury maroon optimized to combat weather wear." },
+            { name: "Bordeaux Noir", hex: "#561A12", family: "red", tone: "Dark", mood: "Expensive, elite, and mysterious.", room: "Private walk-in closets", desc: "A premium wine tone that mimics French luxury aesthetic values." },
+            { name: "Burnt Ruby", hex: "#4C1C16", family: "red", tone: "Dark", mood: "Deeply comforting, vintage, and solid.", room: "Library reading fireplaces", desc: "A dark red with strong brown properties that projects security." },
+            { name: "Dark Currant", hex: "#3C130E", family: "red", tone: "Dark", mood: "Intimate, low-glare, and grounding.", room: "Premium media rooms", desc: "An ultra-deep berry tone that works wonderfully in shadow-heavy zones." },
+            { name: "Blackened Cherry", hex: "#2C0E0B", family: "red", tone: "Dark", mood: "Sleek, sharp, and dramatic.", room: "High-end product display boards", desc: "A spectacular dark red-black that delivers elite contrast parameters." },
+            { name: "Vintage Brick", hex: "#83271C", family: "red", tone: "Medium", mood: "Nostalgic, warm, and structured.", room: "Exterior accent trims", desc: "A beautiful mid-dark red that feels traditional yet cleanly modern." },
+            { name: "Rust Velvet", hex: "#6E1B11", family: "red", tone: "Dark", mood: "Earthy, sophisticated, and dark.", room: "Art studio main walls", desc: "A premium rich rust option designed to showcase bright white art canvases." },
+            { name: "Royal Sangria", hex: "#5B120A", family: "red", tone: "Dark", mood: "Festive, premium, and commanding.", room: "Dining room focal points", desc: "A deep red that radiates confidence and pairs with heavy drapery." },
+            { name: "Sable Maroon", hex: "#3D0A05", family: "red", tone: "Dark", mood: "Absolute, anchoring, and cozy.", room: "Bedroom backing units", desc: "A velvet dark maroon option that serves as a rich alternative to grey." },
+            { name: "Crimson Core", hex: "#1F0402", family: "red", tone: "Dark", mood: "Minimal, intense, and sharp.", room: "Window outlines and metal rails", desc: "Our lowest value red, appearing almost black until caught by direct light." },
+
+            // ====== GREENS GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Celery Mist", hex: "#E8F8F5", family: "green", tone: "Soft", mood: "Clean, pure, and clinical.", room: "Hospitals and spa bathrooms", desc: "A refreshing off-white variant containing cleansing mint micro-tones." },
+            { name: "Mint Foam", hex: "#D4EFDF", family: "green", tone: "Soft", mood: "Cooling, hygienic, and breezy.", room: "Bathrooms and wash bays", desc: "A crisp, pale green that coordinates perfectly with white ceramic tile." },
+            { name: "Sage Tint", hex: "#A9DFBF", family: "green", tone: "Soft", mood: "Restful, calm, and thoughtful.", room: "Study areas and reading nooks", desc: "A soft, quiet grey-green option designed to reduce eye fatigue." },
+            { name: "Fern Soft", hex: "#7DCEA0", family: "green", tone: "Soft", mood: "Natural, balanced, and fresh.", room: "Living room backdrops", desc: "A friendly, light leaf green that brings the fresh feel of the outdoors inside." },
+            { name: "Meadow Glow", hex: "#52BE80", family: "green", tone: "Medium", mood: "Optimistic, organic, and happy.", room: "Breakfast terraces and porches", desc: "A bright green shade that coordinates beautifully with natural sunlight." },
+            { name: "Basil Fresh", hex: "#2ECC71", family: "green", tone: "Medium", mood: "Energetic, youthful, and lively.", room: "Gyms and kids play areas", desc: "A highly vibrant, true mid-tone green that adds active energy to a space." },
+            { name: "Clover Green", hex: "#28B463", family: "green", tone: "Medium", mood: "Abundant, healthy, and growth-oriented.", room: "Courtyard feature pillars", desc: "A beautiful herbal green that blends naturally with house plants." },
+            { name: "Forest Shade", hex: "#239B56", family: "green", tone: "Medium", mood: "Stable, calm, and organic.", room: "Garden outhouse facades", desc: "A dependable mid-tone green that holds up well against outdoor dust." },
+            { name: "Jade Crest", hex: "#1D8348", family: "green", tone: "Medium", mood: "Artistic, steady, and composed.", room: "Kitchen cabinet frameworks", desc: "A clean, dark jade look that provides a beautiful finish for woodwork." },
+            { name: "Olive Grove", hex: "#186F3D", family: "green", tone: "Dark", mood: "Disciplined, protective, and secure.", room: "Outer security wall lines", desc: "A classic green option built to resist harsh outdoor weathering." },
+            { name: "Deep Emerald", hex: "#145A32", family: "green", tone: "Dark", mood: "Luxurious, prestigious, and secure.", room: "Corporate boardroom backdrops", desc: "A jewel-toned dark green that pairs beautifully with brushed gold accents." },
+            { name: "Hunter Green", hex: "#114B29", family: "green", tone: "Dark", mood: "Traditional, classic, and sturdy.", room: "Main gates and entrance steps", desc: "A heritage deep green that brings a premium feel to metal elements." },
+            { name: "Pine Shadow", hex: "#0E3E21", family: "green", tone: "Dark", mood: "Deep, protective, and grounding.", room: "Media centers and study nooks", desc: "An ultra-dark green tone that helps isolate focus points in quiet spaces." },
+            { name: "Jungle Night", hex: "#0B321A", family: "green", tone: "Dark", mood: "Intimate, mysterious, and rich.", room: "Boutique accent panels", desc: "A very rich green-black tone that creates a moody atmosphere." },
+            { name: "Moss Black", hex: "#082513", family: "green", tone: "Dark", mood: "Absolute, grounding, and strong.", room: "Exterior ironwork and railings", desc: "Our darkest green option, providing a softer look than flat black." },
+            { name: "Alabaster Mint", hex: "#E8F8F5", family: "green", tone: "Soft", mood: "Pristine, soft, and healing.", room: "Clinical treatment rooms", desc: "An ultra-light, crisp mint tone formulated to look airy and immaculate." },
+            { name: "Pistachio Soft", hex: "#D5F5E3", family: "green", tone: "Soft", mood: "Nutritious, warm, and inviting.", room: "Kitchen dinette areas", desc: "A slightly warm pastel green that complements light timber wood elements." },
+            { name: "Light Seafoam", hex: "#A2D9CE", family: "green", tone: "Soft", mood: "Breezy, youthful, and coastal.", room: "Pool change rooms", desc: "A balanced aqua-green that brings an immediate energetic water essence." },
+            { name: "Silver Sage", hex: "#73C6B6", family: "green", tone: "Soft", mood: "Sophisticated, serene, and modern.", room: "Modern office backdrops", desc: "A beautiful grey-green tint that pairs nicely with chrome and glass." },
+            { name: "Emerald Pulse", hex: "#48C9B0", family: "green", tone: "Medium", mood: "Vibrant, creative, and technological.", room: "Web studio feature spaces", desc: "A glowing, modern mint-emerald blend designed to maximize style impact." },
+            { name: "Tropical Aloe", hex: "#1ABC9C", family: "green", tone: "Medium", mood: "Refreshing, crisp, and vibrant.", room: "Juice bars and health clubs", desc: "A primary teal-green that feels organic, active, and thoroughly clean." },
+            { name: "Malachite Rich", hex: "#16A085", family: "green", tone: "Medium", mood: "Deeply artistic, unique, and elegant.", room: "Jewelry showroom trims", desc: "A rich mineral green that oozes luxury and high craftsmanship values." },
+            { name: "Verdana Medium", hex: "#27AE60", family: "green", tone: "Medium", mood: "Natural, safe, and balanced.", room: "School exterior walls", desc: "A universal friendly green optimized for structural and environmental harmony." },
+            { name: "Earthy Moss", hex: "#1E8449", family: "green", tone: "Medium", mood: "Grounded, traditional, and rustic.", room: "Golf club lounge rooms", desc: "A deep terrain green that captures the feeling of dense turf grass landscapes." },
+            { name: "Alpine Pine", hex: "#196F3D", family: "green", tone: "Dark", mood: "Majestic, steady, and protective.", room: "Exterior building facades", desc: "A mountain-inspired forest variant built to weather heavy sunlight." },
+            { name: "Spruce Core", hex: "#145A32", family: "green", tone: "Dark", mood: "Historic, professional, and dense.", room: "Law firm meeting chambers", desc: "A corporate heritage green that instantly projects trust and safety values." },
+            { name: "Dark Juniper", hex: "#114B29", family: "green", tone: "Dark", mood: "Enclosed, silent, and dramatic.", room: "Home library shelving networks", desc: "A dense dark green variant built to cradle collection books gracefully." },
+            { name: "Army Structural", hex: "#1B4D3E", family: "green", tone: "Dark", mood: "Disciplined, industrial, and heavy.", room: "Security gates and storage houses", desc: "A dense olive-toned military green optimized for industrial coatings." },
+            { name: "Deep Teal Black", hex: "#0D332B", family: "green", tone: "Dark", mood: "Exquisite, mysterious, and modern.", room: "High-end jewelry backdrops", desc: "A rich dark teal-black that handles pinpoint spotlighting perfectly." },
+            { name: "Eucalyptus Shadow", hex: "#09241E", family: "green", tone: "Dark", mood: "Velvety, peaceful, and grounding.", room: "Master bedrooms behind beds", desc: "A comforting black-green variant that works beautifully in low light." },
+            { name: "Basil Dark", hex: "#1F4E37", family: "green", tone: "Dark", mood: "Herbal, premium, and sophisticated.", room: "Restaurant kitchen walls", desc: "A clean, appetizing dark green that feels natural and organic." },
+            { name: "Imperial Jade", hex: "#0E3A20", family: "green", tone: "Dark", mood: "Prestigious, antique, and rich.", room: "Executive lounge focal spots", desc: "A traditional jade finish providing deep luxury character to spaces." },
+            { name: "Evergreen Velvet", hex: "#0B2E18", family: "green", tone: "Dark", mood: "Timeless, deep, and commanding.", room: "Front entrance wooden doors", desc: "An architectural green option that pairs perfectly with stone masonry." },
+            { name: "Abyss Mint", hex: "#072010", family: "green", tone: "Dark", mood: "Absolute, powerful, and clean.", room: "Exterior iron railings", desc: "A heavy black infused with green minerals to avoid clinical flat tones." },
+            { name: "Night Woods", hex: "#04140A", family: "green", tone: "Dark", mood: "Minimalist, structural, and quiet.", room: "Window framing segments", desc: "Our darkest forest green variant, operating as an elite frame contour." },
+
+
+            // ====== YELLOWS GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Honey Glaze", hex: "#FEF9E7", family: "yellow", tone: "Soft", mood: "Gentle, warm, and comforting.", room: "All interior common walls", desc: "A soft, creamy off-white that adds a welcoming warmth to family spaces." },
+            { name: "Banana Cream", hex: "#FCF3CF", family: "yellow", tone: "Soft", mood: "Light, airy, and cheerful.", room: "Hallways and darker entry paths", desc: "A delicate pastel yellow that brightens up spaces without being distracting." },
+            { name: "Lemon Twist", hex: "#F9E79F", family: "yellow", tone: "Soft", mood: "Sunny, bright, and happy.", room: "Dark rooms and kitchen spaces", desc: "A light yellow tone designed to maximize available light in darker areas." },
+            { name: "Mimosa Soft", hex: "#F7DC6F", family: "yellow", tone: "Soft", mood: "Friendly, warm, and inviting.", room: "Breakfast corners and dining areas", desc: "A pleasant, warm golden pastel shade that keeps spaces feeling cozy." },
+            { name: "Buttercup", hex: "#F1C40F", family: "yellow", tone: "Medium", mood: "Highly energetic, bold, and happy.", room: "School environments and play areas", desc: "A bright, pure yellow color intended to maximize light reflection." },
+            { name: "Solar Flare", hex: "#F4D03F", family: "yellow", tone: "Medium", mood: "Vibrant, creative, and active.", room: "Studio spaces and craft rooms", desc: "A lively, mid-tone yellow that brings a burst of creative energy." },
+            { name: "Marigold", hex: "#F5B041", family: "yellow", tone: "Medium", mood: "Creative, warm, and natural.", room: "Casual dining corners and kitchens", desc: "A warm, deep floral yellow that adds a rich, sunny feel to any room." },
+            { name: "Amber Glow", hex: "#F39C12", family: "yellow", tone: "Medium", mood: "Optimistic, friendly, and bright.", room: "Accent details and exterior porches", desc: "A golden-orange shade that recreates the cozy feel of late afternoon light." },
+            { name: "Desert Sand", hex: "#E59866", family: "yellow", tone: "Medium", mood: "Warm, neutral, and stable.", room: "Exterior front walls and long corridors", desc: "A comfortable peach-toned sand color that looks great under both sun and shade." },
+            { name: "Tangerine Burst", hex: "#E67E22", family: "yellow", tone: "Dark", mood: "Energetic, fun, and warm.", room: "Playrooms and kitchen accents", desc: "A bold, saturated orange tone that adds a lively, playful splash of color." },
+            { name: "Ginger Root", hex: "#D35400", family: "yellow", tone: "Dark", mood: "Earthy, honest, and grounded.", room: "Exterior boundary walls and patios", desc: "A rustic, natural orange-brown tone that blends perfectly with clay tiles." },
+            { name: "Terracotta Clay", hex: "#BA4A00", family: "yellow", tone: "Dark", mood: "Traditional, rustic, and warm.", room: "Courtyards and outdoor brickwork", desc: "A popular, time-tested orange-brown shade that mimics classic pottery." },
+            { name: "Saffron Spice", hex: "#A04000", family: "yellow", tone: "Dark", mood: "Exotic, rich, and warm.", room: "Kitchen areas and outdoor accent walls", desc: "A deep, earthy autumn orange that brings a rich, traditional feel to a room." },
+            { name: "Burnt Orange", hex: "#873600", family: "yellow", tone: "Dark", mood: "Cozy, creative, and warm.", room: "Living rooms and entrance foyers", desc: "A rich, toned-down orange-brown that feels warm and inviting." },
+            { name: "Espresso Matte", hex: "#6E2C00", family: "yellow", tone: "Dark", mood: "Comforting, dark, and organic.", room: "Cafe backgrounds and warm accents", desc: "A dark brown shade with red undertones that pairs beautifully with warm lights." },
+            { name: "Vanilla Pearl", hex: "#FEFDEE", family: "yellow", tone: "Soft", mood: "Opulent, creamy, and soft.", room: "Luxury living rooms", desc: "An expensive looking off-white variation layered with deep butter yellow undertones." },
+            { name: "Chiffon Silk", hex: "#FDF2E9", family: "yellow", tone: "Soft", mood: "Warm, delicate, and gentle.", room: "Infant bedrooms", desc: "A very peaceful peach-yellow blend that maximizes natural room warmth." },
+            { name: "Daffodil Tint", hex: "#F9E79F", family: "yellow", tone: "Soft", mood: "Cheerful, open, and springlike.", room: "Basement pathways", desc: "A light reflective yellow optimized to combat cold dark architectural zones." },
+            { name: "Flaxen Straw", hex: "#F7DC6F", family: "yellow", tone: "Soft", mood: "Muted, organic, and rustic.", room: "Cottage internal spaces", desc: "A toned-down pastel yellow that references natural dried wheat fabrics." },
+            { name: "Mustard Silk", hex: "#D4AC0D", family: "yellow", tone: "Medium", mood: "Artistic, intelligent, and vintage.", room: "Mid-century lounge zones", desc: "A stylish dark yellow tone that beautifully accents timber wood systems." },
+            { name: "Canary High", hex: "#F4D03F", family: "yellow", tone: "Medium", mood: "High-alert, active, and vibrant.", room: "Preschool main play areas", desc: "A pure electric yellow formulated to evoke high happiness indexes." },
+            { name: "Tuscan Sun", hex: "#D68910", family: "yellow", tone: "Medium", mood: "Traditional, classic, and welcoming.", room: "Kitchen dining backdrops", desc: "A gorgeous, deep gold-orange that introduces high Italian summer vibes." },
+            { name: "Mango Bold", hex: "#CA6F1E", family: "yellow", tone: "Medium", mood: "Tropical, social, and lively.", room: "Juice lounge counters", desc: "A rich, fruit-forward energetic orange-yellow built for conversation spaces." },
+            { name: "Autumn Copper", hex: "#BA4A00", family: "yellow", tone: "Dark", mood: "Earthy, solid, and historic.", room: "Patio fireplace units", desc: "A beautiful burnished copper tone that coordinates perfectly with raw stones." },
+            { name: "Bronze Ochre", hex: "#9A7D0A", family: "yellow", tone: "Dark", mood: "Heritage, dark, and scholarly.", room: "Lawyer reading corners", desc: "A unique dark golden-brown shade carrying incredible historic prestige." },
+            { name: "Cinnamon Glaze", hex: "#A04000", family: "yellow", tone: "Dark", mood: "Warm, delicious, and comforting.", room: "Coffee shop main bars", desc: "A sweet dark orange-brown that evokes baking scents and general warmth." },
+            { name: "Brandy Deep", hex: "#873600", family: "yellow", tone: "Dark", mood: "Expensive, mature, and grounding.", room: "Cigar lounges and studies", desc: "An upscale dark amber-brown variant that encloses spaces with luxury." },
+            { name: "Mahogany Clay", hex: "#7E5109", family: "yellow", tone: "Dark", mood: "Grounded, reliable, and rustic.", room: "Outer ranch fences", desc: "A specialized dark yellow-brown crafted to blend with trees and turf." },
+            { name: "Roasted Pecan", hex: "#6E2C00", family: "yellow", tone: "Dark", mood: "Rich, dense, and comforting.", room: "Restaurant cozy booths", desc: "A deep, satisfying nut-brown built to handle low mood lighting parameters." },
+            { name: "Dark Umber", hex: "#5E2F0D", family: "yellow", tone: "Dark", mood: "Absolute, anchoring, and primal.", room: "Exterior iron railings", desc: "Our deepest soil yellow-brown variant, optimized as a black alternative." },
+            { name: "Citrus Punch", hex: "#F39C12", family: "yellow", tone: "Medium", mood: "Energetic, youthful, and glowing.", room: "Fitness centers and gyms", desc: "A high-visibility gold-orange that screams high production and energy." },
+            { name: "Topaz Rich", hex: "#D68910", family: "yellow", tone: "Medium", mood: "Luxurious, mineral, and heavy.", room: "Hotel corridor features", desc: "A dark yellow with intense gemstone depth configurations." },
+            { name: "Sienna Earth", hex: "#A04000", family: "yellow", tone: "Dark", mood: "Traditional, grounding, and rustic.", room: "Courtyard accent pathways", desc: "A classic Mediterranean paint choice providing timeless architectural character." },
+            { name: "Cocoa Matte", hex: "#784212", family: "yellow", tone: "Dark", mood: "Organic, warm, and secure.", room: "Bakery display backgrounds", desc: "A beautiful chocolate brown variant layered with sweet gold microtones." },
+            { name: "Espresso Core", hex: "#4D2200", family: "yellow", tone: "Dark", mood: "Stark, luxury, and minimal.", room: "Modern store gate trims", desc: "A dark brown-black option that cleanly outlines building glass sheets." },
+
+            // ====== NEUTRALS GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Classic Off-White", hex: "#F8F9FA", family: "neutral", tone: "Soft", mood: "Clean, modern, and spacious.", room: "All interior spaces and ceilings", desc: "Our most popular neutral white. Brightens up rooms without looking sterile." },
+            { name: "Almond Milk", hex: "#F4F6F6", family: "neutral", tone: "Soft", mood: "Pure, peaceful, and clean.", room: "Bedrooms and compact bathroom areas", desc: "A soft, cold off-white with subtle grey undertones to help rooms feel spacious." },
+            { name: "Linen Fabric", hex: "#EAEDED", family: "neutral", tone: "Soft", mood: "Airy, clean, and understated.", room: "Open-plan kitchens and studio walls", desc: "A crisp gray-white option that works well as a canvas for wall art." },
+            { name: "Oasis Sand", hex: "#F2F3F4", family: "neutral", tone: "Soft", mood: "Quiet, relaxing, and bright.", room: "Corridors and shared public spaces", desc: "A highly versatile grey-beige white tint that works well across all lighting types." },
+            { name: "Mushroom Beige", hex: "#E5E8E8", family: "neutral", tone: "Soft", mood: "Organic, peaceful, and soft.", room: "Bedrooms and relaxing spa rooms", desc: "An earthy, light neutral shade that complements stone tile flooring." },
+            { name: "Warm Greige", hex: "#D5DBDB", family: "neutral", tone: "Medium", mood: "Adaptable, cozy, and modern.", room: "Main living rooms and guest hallways", desc: "A beautiful mix of grey and beige, offering the best features of both tones." },
+            { name: "Urban Slate", hex: "#BDC3C7", family: "neutral", tone: "Medium", mood: "Balanced, quiet, and contemporary.", room: "Office spaces and accent walls", desc: "A clean, modern light gray that pairs beautifully with minimalist design styles." },
+            { name: "Pebble Grey", hex: "#95A5A6", family: "neutral", tone: "Medium", mood: "Grounded, neutral, and calm.", room: "Exterior accents and common pathways", desc: "A mid-tone gray that hides dust and scuffs well, making it ideal for busy spaces." },
+            { name: "Soft Taupe", hex: "#7F8C8D", family: "neutral", tone: "Medium", mood: "Professional, steady, and elegant.", room: "Conference rooms and modern facades", desc: "A sophisticated dark grey-brown blend that creates a premium, grounding effect." },
+            { name: "Charcoal Light", hex: "#707B7C", family: "neutral", tone: "Dark", mood: "Serious, focused, and structural.", room: "Tv backdrops and feature panels", desc: "A deep grey option that makes colorful room details and artwork pop." },
+            { name: "Smoke Tint", hex: "#626567", family: "neutral", tone: "Dark", mood: "Cool, clean, and futuristic.", room: "Modern tech hubs and home offices", desc: "A very light grey with subtle blue undertones for a fresh, clean appearance." },
+            { name: "Glacier Grey", hex: "#4D5656", family: "neutral", tone: "Dark", mood: "Quiet, steady, and calming.", room: "Restrooms and utility areas", desc: "A soft, medium-light blue-grey mix that helps keep areas feeling peaceful." },
+            { name: "Iron Ore", hex: "#424949", family: "neutral", tone: "Dark", mood: "Strong, grounding, and absolute.", room: "Metal window frames and gates", desc: "A clean, dark charcoal finish that provides sharp contrast against bright white walls." },
+            { name: "Graphite Core", hex: "#34495E", family: "neutral", tone: "Dark", mood: "Modern, structured, and sleek.", room: "Exterior facades and commercial spaces", desc: "A practical dark grey option that works well for minimalist, modern designs." },
+            { name: "Slate Industrial", hex: "#2C3E50", family: "neutral", tone: "Dark", mood: "Sophisticated, bold, and modern.", room: "TV walls and premium exterior pillars", desc: "A very dark, upscale grey-blue tone that adds instant modern appeal to any space." },
+            { name: "Pure Silk White", hex: "#FDFEFE", family: "neutral", tone: "Soft", mood: "Immaculate, elite, and infinite.", room: "Art gallery display loops", desc: "A high-end pure white optimized to eliminate muddy yellowish casts." },
+            { name: "Chalkboard Base", hex: "#F2F4F4", family: "neutral", tone: "Soft", mood: "Clean, structural, and quiet.", room: "Open plan ceilings", desc: "A utility off-white made to maximize room breathing metrics smoothly." },
+            { name: "Platinum Dust", hex: "#E5E7E9", family: "neutral", tone: "Soft", mood: "Futuristic, metallic, and clean.", room: "High-tech workspace setups", desc: "An ultra-premium light grey mimicking anodized aluminum sheets." },
+            { name: "Bone China", hex: "#F4F6F7", family: "neutral", tone: "Soft", mood: "Timeless, comforting, and clean.", room: "Dining room main setups", desc: "A gentle historical neutral that flatters ceramic table arrangements." },
+            { name: "Silver Chalice", hex: "#D6DBDF", family: "neutral", tone: "Medium", mood: "Balanced, peaceful, and clean.", room: "Corporate hall paths", desc: "A mid-level clean corporate grey that pairs flawlessly with glass windows." },
+            { name: "Steel Horizon", hex: "#AEB6BF", family: "neutral", tone: "Medium", mood: "Industrial, steady, and solid.", room: "Garage internal walls", desc: "A functional, highly dependable technical grey with high durability scores." },
+            { name: "Pebble Shore", hex: "#A6ACAF", family: "neutral", tone: "Medium", mood: "Natural, gravel-driven, and calm.", room: "Exterior landscaping trims", desc: "A mid-tone earth grey built to blend seamlessly into outer concrete yards." },
+            { name: "Taupe Essence", hex: "#99A3A4", family: "neutral", tone: "Medium", mood: "Professional, earthy, and warm.", room: "Office reception frameworks", desc: "A dark beige-grey mix that eliminates cold clinical corporate elements." },
+            { name: "Nickel Plate", hex: "#7FB3D5", family: "neutral", tone: "Medium", mood: "Polished, industrial, and sleek.", room: "Modern kitchen backsplashes", desc: "A clean metallic grey with subtle blue undertones for high-end aesthetic value." },
+            { name: "Basalt Rock", hex: "#7F8C8D", family: "neutral", tone: "Medium", mood: "Grounded, ancestral, and heavy.", room: "Library feature zones", desc: "A rock-solid grey paint that anchors light timber flooring systems." },
+            { name: "Asphalt Dark", hex: "#717D7E", family: "neutral", tone: "Dark", mood: "Serious, technical, and sharp.", room: "Tech laboratory spaces", desc: "A dark industrial gray optimized to reduce screen reflection pollution." },
+            { name: "Anvil Core", hex: "#616A6B", family: "neutral", tone: "Dark", mood: "Heavy, structural, and definitive.", room: "Metal stair casings", desc: "A protective dark grey designed specifically for structural heavy-duty irons." },
+            { name: "Pewter Shield", hex: "#566573", family: "neutral", tone: "Dark", mood: "Commanding, historical, and solid.", room: "Executive entryway frames", desc: "An antique-looking dark industrial gray carrying classic premium status." },
+            { name: "Charcoal Slate", hex: "#4D5656", family: "neutral", tone: "Dark", mood: "Sleek, cosmopolitan, and modern.", room: "Luxury lounge TV boards", desc: "A velvety deep grey built to make vibrant neon artwork pop cleanly." },
+            { name: "Carbon Core", hex: "#424949", family: "neutral", tone: "Dark", mood: "Absolute, structured, and minimal.", room: "Storefront structural rails", desc: "A dark charcoal choice providing fantastic contrast alongside clean concrete blocks." },
+            { name: "Warm Khaki", hex: "#D0ECE7", family: "neutral", tone: "Soft", mood: "Relaxing, soft, and organic.", room: "Spas and therapy spaces", desc: "A soothing sandy neutral with a hint of warm green undertones." },
+            { name: "Desert Greige", hex: "#E5E7E9", family: "neutral", tone: "Soft", mood: "Earthy, minimal, and adaptable.", room: "Hotel open lobbies", desc: "A flexible canvas tone that matches with both cold metals and warm woods." },
+            { name: "Industrial Concrete", hex: "#95A5A6", family: "neutral", tone: "Medium", mood: "Raw, minimalist, and brutalist.", room: "Modern art studios", desc: "Captures the clean, understated feeling of polished architectural concrete." },
+            { name: "Volcanic Ash", hex: "#5D6D7E", family: "neutral", tone: "Dark", mood: "Atmospheric, cozy, and deep.", room: "Home theaters", desc: "A rich dark gray carrying highly balanced blue-tint micro-properties." },
+            { name: "Cast Iron", hex: "#2E4053", family: "neutral", tone: "Dark", mood: "Stark, historic, and protective.", room: "Main gates and structural steel", desc: "Our heaviest structural gray, mimicking old English estate ironworks." },
+
+            // ====== DARK SHADES GRADIENT SEQUENCE (Light to Dark) ======
+
+
+            // ====== DARK SHADES GRADIENT SEQUENCE (Light to Dark) ======
+            { name: "Ash Shadow", hex: "#566573", family: "dark", tone: "Soft", mood: "Muted, calm, and neutral.", room: "Shared office spaces and outer corridors", desc: "A soft, deep grey that serves as a reliable backdrop for accent furniture." },
+            { name: "Slate Iron", hex: "#34495E", family: "dark", tone: "Soft", mood: "Industrial, clean, and reliable.", room: "Garage doors and trim work", desc: "A deep gray-blue built to withstand high traffic and look clean over time." },
+            { name: "Pure Charcoal", hex: "#2C3E50", family: "dark", tone: "Soft", mood: "Sophisticated, bold, and modern.", room: "TV walls and premium exterior pillars", desc: "A very dark, upscale grey-blue tone that adds instant modern appeal to any space." },
+            { name: "Graphite Core", hex: "#212F3D", family: "dark", tone: "Soft", mood: "Modern, structured, and sleek.", room: "Exterior facades and commercial spaces", desc: "A practical dark grey option that works well for minimalist, modern designs." },
+            { name: "Midnight Onyx", hex: "#1C2833", family: "dark", tone: "Medium", mood: "Strong, grounding, and absolute.", room: "Metal window frames, gates, and accent items", desc: "A clean, dark charcoal finish that provides sharp contrast against bright white walls." },
+            { name: "Navy Eclipse", hex: "#0B1D33", family: "dark", tone: "Medium", mood: "Deep, quiet, and peaceful.", room: "Bedrooms and ceiling panels", desc: "A deep black-blue mix that creates the peaceful feel of a clear night sky." },
+            { name: "Teal Night", hex: "#0E3A36", family: "dark", tone: "Medium", mood: "Artistic, moody, and deep.", room: "Bathroom feature walls and office rooms", desc: "A dark green-blue tone that brings a rich, cozy feel to personal spaces." },
+            { name: "Forest Shadow", hex: "#145A32", family: "dark", tone: "Medium", mood: "Quiet, natural, and secure.", room: "Study rooms and rear courtyard walls", desc: "An ultra-deep green tone that mimics the cozy look of deep forest shade." },
+            { name: "Deep Chocolate", hex: "#4A235A", family: "dark", tone: "Medium", mood: "Luxurious, cozy, and warm.", room: "Master bedrooms and hotel lounges", desc: "A deep, brown-purple shade that creates an intimate, high-end feel in larger rooms." },
+            { name: "Plum Dark", hex: "#512E5F", family: "dark", tone: "Dark", mood: "Creative, mysterious, and high-end.", room: "Dining room accents and home theaters", desc: "A rich eggplant purple shade designed to create an elegant, warm atmosphere." },
+            { name: "Burgundy Black", hex: "#4A121A", family: "dark", tone: "Dark", mood: "Intimate, warm, and rich.", room: "Fine dining zones and walk-in spaces", desc: "A deep red-black wine color that adds a luxurious, warm touch to a room." },
+            { name: "Burnt Coffee", hex: "#5D4037", family: "dark", tone: "Dark", mood: "Earthy, rustic, and deep.", room: "Traditional studies and outdoor woodwork", desc: "A rich, dark wood-brown tone that looks great when used on accent structures." },
+            { name: "Espresso Matte", hex: "#422A1E", family: "dark", tone: "Dark", mood: "Comforting, dark, and organic.", room: "Cafe backgrounds and warm accents", desc: "A dark brown shade with red undertones that pairs beautifully with warm lights." },
+            { name: "Bronze Metal", hex: "#3E2723", family: "dark", tone: "Dark", mood: "Vintage, stable, and strong.", room: "Exterior railings and historical gates", desc: "An ultra-dark brown with copper undertones, ideal for highlighting metalwork." },
+            { name: "Obsidian Black", hex: "#11161B", family: "dark", tone: "Dark", mood: "Dramatic, clear, and focused.", room: "Front entrance doors and structural rails", desc: "Our deepest, cleanest black shade, perfect for sharp trim lines and accents." },
+            { name: "Deep Indigo", hex: "#1F1M3D", family: "dark", tone: "Soft", mood: "Cosmopolitan, velvety, and deep.", room: "Art gallery arches", desc: "A beautiful, rich violet-black that brings out depth parameters inside shadows." },
+            { name: "Blackberry Foam", hex: "#2E112D", family: "dark", tone: "Soft", mood: "Creative, cozy, and expensive.", room: "Luxury powder rooms", desc: "A deep dark berry tint that functions as a highly dramatic lifestyle canvas." },
+            { name: "Blackened Teal", hex: "#062326", family: "dark", tone: "Medium", mood: "Sleek, marine-centric, and premium.", room: "Pool building feature spots", desc: "A dark blue-green variant matching wonderfully with gold light filters." },
+            { name: "Rustic Obsidian", hex: "#211D1C", family: "dark", tone: "Medium", mood: "Earthy, smoked, and grounded.", room: "Masonry accent linings", desc: "A charcoal black containing faint warm mud elements for raw organic feel." },
+            { name: "Shadow Maroon", hex: "#2C0C11", family: "dark", tone: "Medium", mood: "Intimate, romantic, and bold.", room: "Master bed backdrops", desc: "A deep dark red-purple that acts as a cozy cocoon layout option." },
+            { name: "Industrial Carbon", hex: "#17202A", family: "dark", tone: "Medium", mood: "Technical, absolute, and pristine.", room: "Automotive showroom floors", desc: "A pure technical dark charcoal built for high sleekness factors." },
+            { name: "Black Forest", hex: "#0B2512", family: "dark", tone: "Medium", mood: "Organic, anchoring, and calm.", room: "Rear garden pillars", desc: "A dark woodland green-black that integrates seamlessly with perimeter greenery." },
+            { name: "Espresso Midnight", hex: "#1B1412", family: "dark", tone: "Dark", mood: "Rich, dense, and comforting.", room: "High-end cigar lounges", desc: "A coffee-bean dark black-brown that delivers immense psychological safety." },
+            { name: "Royal Purple Dusk", hex: "#281728", family: "dark", tone: "Dark", mood: "Prestigious, royal, and majestic.", room: "Theater stage backdrops", desc: "A dark purple-black that radiates elite status under spotlight rays." },
+            { name: "Dark Petroleum", hex: "#0E1C22", family: "dark", tone: "Dark", mood: "Modern, structured, and sleek.", room: "Tech startup main facades", desc: "A complex dark teal-black configured for ultra-modern luxury structures." },
+            { name: "Pitch Velvet", hex: "#110D12", family: "dark", tone: "Dark", mood: "Absolute, infinite, and premium.", room: "Premium custom home theaters", desc: "A pure carbon black tuned to absorb light reflections completely." },
+            { name: "Raisin Shadow", hex: "#221115", family: "dark", tone: "Dark", mood: "Moody, artistic, and deep.", room: "Boutique wine display tracks", desc: "An exotic dark brown-purple that highlights luxury glass bottle profiles." },
+            { name: "Dark Walnut", hex: "#271C19", family: "dark", tone: "Dark", mood: "Grounded, historical, and heavy.", room: "Executive office panel borders", desc: "An elite timber-born dark brown built to represent permanence." },
+            { name: "Deep Ironwood", hex: "#1C1C1C", family: "dark", tone: "Dark", mood: "Minimalist, crisp, and clean.", room: "Metal glass frames", desc: "A clean architectural black built specifically to trim large glass sheets." },
+            { name: "Inkjet Core", hex: "#0D1114", family: "dark", tone: "Dark", mood: "Stark, authoritative, and strong.", room: "Commercial brand facades", desc: "Our cleanest dark blue-black that feels distinctly premium and minimal." },
+            { name: "Charcoal Shadow", hex: "#212F3C", family: "dark", tone: "Soft", mood: "Balanced, quiet, and contemporary.", room: "Studio background spaces", desc: "A deep slate gray variant designed to showcase furniture geometry cleanly." },
+            { name: "Oil Slate", hex: "#1B2631", family: "dark", tone: "Medium", mood: "Sleek, futuristic, and absolute.", room: "Modern garage backings", desc: "A dark grey with industrial blue properties optimized to stay clean." },
+            { name: "Eggplant Velvet", hex: "#421C42", family: "dark", tone: "Dark", mood: "Exquisite, luxurious, and bold.", room: "VIP restaurant alcoves", desc: "A majestic dark purple variant that matches with velvet upholstery." },
+            { name: "Mahogany Night", hex: "#2E110D", family: "dark", tone: "Dark", mood: "Heavy, timber-rich, and comforting.", room: "Staircase main posts", desc: "A deep brown-red black that delivers a beautiful classic heritage finish." },
+            { name: "Alpine Forest Night", hex: "#092212", family: "dark", tone: "Dark", mood: "Organic, infinite, and safe.", room: "Outdoor security structures", desc: "A deep green-black variant built to mask outdoor dirt accumulation." },
+            { name: "Absolute Void", hex: "#080A0C", family: "dark", tone: "Dark", mood: "Stark, futuristic, and ultimate.", room: "Premium window frames and trims", desc: "The deepest possible black value with zero warmth, built for pure luxury contrast lines." }
+        ];
+
+
+
+        // 2. DOM Elements Cache Registry Bindings
+        const shadesCardsGrid = document.getElementById("shadesCardsGrid");
+        const shadesResultsCount = document.getElementById("shadesResultsCount");
+        const shadesEmptyView = document.getElementById("shadesEmptyView");
+        const shadeSearchInput = document.getElementById("shadeSearchInput");
+        const shadesTabsRow = document.getElementById("shadesTabsRow");
+        const shadeTabButtons = document.querySelectorAll(".shade-tab-btn");
+
+        // Modal elements
+        const shadeDetailModal = document.getElementById("shadeDetailModal");
+        const shadeModalOverlay = document.getElementById("shadeModalOverlay");
+        const shadeModalCloseBtn = document.getElementById("shadeModalCloseBtn");
+
+        const modalShadeColorBlock = document.getElementById("modalShadeColorBlock");
+        const modalShadeName = document.getElementById("modalShadeName");
+        const modalShadeHex = document.getElementById("modalShadeHex");
+        const modalShadeTone = document.getElementById("modalShadeTone");
+        const modalShadeMood = document.getElementById("modalShadeMood");
+        const modalShadeUse = document.getElementById("modalShadeUse");
+        const modalShadeDesc = document.getElementById("modalShadeDesc");
+
+        let currentActiveFamilyFilter = "blue";
+
+        // 3. Core Filter & Render Processing Pipeline
+        function processShadesEngine() {
+            const queryStr = shadeSearchInput.value.toLowerCase().trim();
+            let finalRenderSet = [];
+
+            if (queryStr.length > 0) {
+                // Global search overrides tab selection filters
+                shadeTabButtons.forEach(btn => btn.classList.remove("active-shade-tab"));
+
+                finalRenderSet = shadesDatabase.filter(shade =>
+                    shade.name.toLowerCase().includes(queryStr) ||
+                    shade.tone.toLowerCase().includes(queryStr) ||
+                    shade.hex.toLowerCase().includes(queryStr)
+                );
+                shadesResultsCount.textContent = `Found ${finalRenderSet.length} gradations matching "${shadeSearchInput.value}"`;
+            } else {
+                // Standard execution tracks active family tab filter view
+                const activeTargetTab = document.querySelector(`.shade-tab-btn[data-family="${currentActiveFamilyFilter}"]`);
+                if (activeTargetTab) activeTargetTab.classList.add("active-shade-tab");
+
+                finalRenderSet = shadesDatabase.filter(shade => shade.family === currentActiveFamilyFilter);
+                shadesResultsCount.textContent = `Showing ${finalRenderSet.length} variations (ordered light to deep dark)`;
+            }
+
+            renderShadesMatrix(finalRenderSet);
+        }
+
+        // 4. Matrix UI Grid Builder
+        function renderShadesMatrix(dataset) {
+            shadesCardsGrid.innerHTML = "";
+
+            if (dataset.length === 0) {
+                shadesEmptyView.style.display = "block";
+                return;
+            }
+
+            shadesEmptyView.style.display = "none";
+
+            dataset.forEach(shadeItem => {
+                const cardNode = document.createElement("div");
+                cardNode.className = "shade-card";
+                cardNode.innerHTML = `
+                <div class="shade-box-preview" style="background-color: ${shadeItem.hex};"></div>
+                <div class="shade-meta-footer">
+                    <div class="shade-title-row">
+                        <span class="shade-name-label">${shadeItem.name}</span>
+                        <span class="shade-tone-badge">${shadeItem.tone}</span>
+                    </div>
+                    <span class="shade-hex-code">${shadeItem.hex}</span>
+                </div>
+            `;
+
+                // Wire interaction click to reveal detailed pop-up module view
+                cardNode.addEventListener("click", () => showShadeModal(shadeItem));
+                shadesCardsGrid.appendChild(cardNode);
+            });
+        }
+
+        // 5. Modal Display State Actions
+        function showShadeModal(shadeItem) {
+            modalShadeColorBlock.style.backgroundColor = shadeItem.hex;
+            modalShadeName.textContent = shadeItem.name;
+            modalShadeHex.textContent = shadeItem.hex;
+            modalShadeTone.textContent = `${shadeItem.tone} Gradation Level`;
+            modalShadeMood.textContent = shadeItem.mood;
+            modalShadeUse.textContent = shadeItem.room;
+            modalShadeDesc.textContent = shadeItem.desc;
+
+            shadeDetailModal.classList.add("modal-visible");
+            document.body.style.overflow = "hidden"; // Prevent page background shifting loops
+        }
+
+        function dismissShadeModal() {
+            shadeDetailModal.classList.remove("modal-visible");
+            document.body.style.overflow = ""; // Re-enable normal window scrolling controls
+        }
+
+        // 6. Interactive Event Listener Hookups
+        shadesTabsRow.addEventListener("click", (e) => {
+            const clickedTab = e.target.closest(".shade-tab-btn");
+            if (!clickedTab) return;
+
+            shadeSearchInput.value = ""; // Clear active search values when changing color families
+            shadeTabButtons.forEach(btn => btn.classList.remove("active-shade-tab"));
+
+            currentActiveFamilyFilter = clickedTab.getAttribute("data-family");
+            processShadesEngine();
+        });
+
+        shadeSearchInput.addEventListener("input", () => processShadesEngine());
+        shadeModalCloseBtn.addEventListener("click", dismissShadeModal);
+        shadeModalOverlay.addEventListener("click", dismissShadeModal);
+
+        // Escape Key Modal Dismissal
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") dismissShadeModal();
+        });
+
+        // Run baseline initial engine execution loop load
+        processShadesEngine();
+
+        // 1. Immutable 20 Pack Ready-Made Rich Combination Database
+        const combinationsDatabase = [
+            // Blue Group
+            { id: 1, name: "Ocean Breeze", colors: ["#1B4F72", "#AED6F1", "#F8F9FA"], hexes: ["#1B4F72", "#AED6F1", "#F8F9FA"], tags: ["interior", "modern"], mood: "Calm, airy, and deeply stable.", room: "Living rooms and master bedrooms", desc: "A classic combo. Use the Navy Blue as an accent wall backdrop behind your sofa, Sky Blue on side tracks, and Classic Off-White on the ceiling matrix." },
+            { id: 2, name: "Royal Elegance", colors: ["#154360", "#F4D03F", "#FFFFFF"], hexes: ["#154360", "#F4D03F", "#FFFFFF"], tags: ["interior", "classic"], mood: "Prestigious, luxurious, and bold.", room: "Formal drawing rooms and entrance arches", desc: "Deep Midnight Blue creates an expensive canvas look. Highlight structural wall pillars or trim moldings with Gold Coins yellow, keeping core borders Pure White." },
+            { id: 21, name: "Midnight Horizon", colors: ["#0B192C", "#1F316F", "#F9F9F9"], hexes: ["#0B192C", "#1F316F", "#F9F9F9"], tags: ["interior", "dark", "modern"], mood: "Deep, celestial, and ultra-premium.", room: "Master bedroom headboards and home theaters", desc: "A luxury dark gradient. Use Deep Midnight on the primary wall, Slate Blue on adjacent walls, and Alabaster White for a crisp, high-contrast trim." },
+            { id: 22, name: "Nordic Fjord", colors: ["#2C3E50", "#A8DADC", "#F1FAEE"], hexes: ["#2C3E50", "#A8DADC", "#F1FAEE"], tags: ["interior", "modern"], mood: "Cool, Scandinavian, and serene.", room: "Open-plan kitchens and minimalist living rooms", desc: "Deep Fjord Blue anchors lower kitchen cabinetry, Ice Blue handles the backsplash tile grid, and Off-White keeps the upper space feeling weightless." },
+            { id: 23, name: "Aegean Dream", colors: ["#1A5276", "#5DADE2", "#EBF5FB"], hexes: ["#1A5276", "#5DADE2", "#EBF5FB"], tags: ["interior", "bright"], mood: "Mediterranean, refreshing, and sunny.", room: "Sunrooms, breakfast nooks, and kids bathrooms", desc: "Brings the Greek coast indoors. Aegean Blue defines structural focal points, Sky Mist handles the main walls, and Crisp Ice reflects natural incoming light." },
+            { id: 24, name: "Smoky Sapphire", colors: ["#212F3D", "#566573", "#D5DBDB"], hexes: ["#212F3D", "#566573", "#D5DBDB"], tags: ["interior", "modern", "dark"], mood: "Industrial, corporate, and tailored.", room: "Executive offices and high-end conference rooms", desc: "Dark Charcoal Sapphire anchors the focal wall behind the desk. Mid-tone Slate handles structural columns, and Platinum Grey ensures the room stays bright." },
+            { id: 25, name: "Pacific Surf", colors: ["#117A65", "#73C6B6", "#F2F4F4"], hexes: ["#117A65", "#73C6B6", "#F2F4F4"], tags: ["interior", "bright", "modern"], mood: "Rejuvenating, coastal, and crisp.", room: "Spa bathrooms and wellness clinics", desc: "Deep Teal anchors water-facing accent zones. Seafoam Mint keeps surrounding walls feeling hygienic and fresh, while Soft Chalk balances the ceiling matrix." },
+            { id: 26, name: "Denim & Linen", colors: ["#2E4053", "#85929E", "#FDFEFE"], hexes: ["#2E4053", "#85929E", "#FDFEFE"], tags: ["interior", "classic"], mood: "Casual, timeless, and approachable.", room: "Boys bedrooms and informal dens", desc: "Classic Denim Blue acts as a rugged backdrop. Heather Grey handles side alcoves, and Pure Linen White provides clean frame borders to break up dark areas." },
+            { id: 27, name: "Electric Indigo", colors: ["#1B263B", "#415A77", "#E0E1DD"], hexes: ["#1B263B", "#415A77", "#E0E1DD"], tags: ["interior", "modern"], mood: "Tech-focused, sleek, and deep.", room: "Gaming rooms and tech workspaces", desc: "Deep Indigo absorbs stray light behind monitor arrays. Steel Blue catches ambient LED strips perfectly, and Cyber Grey balances the door structures." },
+            { id: 28, name: "Vintage Turquoise", colors: ["#0E6251", "#A2D9CE", "#FEF9E7"], hexes: ["#0E6251", "#A2D9CE", "#FEF9E7"], tags: ["interior", "classic"], mood: "Nostalgic, sophisticated, and rich.", room: "Art studios and historical dining halls", desc: "Deep Turquoise provides a gallery-weight background. Pale Celadon covers secondary walls, and Warm Vanilla Cream adds a vintage glow under warm lighting." },
+            { id: 29, name: "Arctic Mist", colors: ["#34495E", "#E5E8E8", "#FFFFFF"], hexes: ["#34495E", "#E5E8E8", "#FFFFFF"], tags: ["exterior", "modern"], mood: "Chilled, balanced, and sharp.", room: "Modern villa facades and garage structures", desc: "Dark Slate accents the main structural pillars. Polar Grey coats the expansive flat surfaces, and Brilliant White defines clean geometric fascia boards." },
+            { id: 30, name: "Cobalt Sovereign", colors: ["#1F3A60", "#F39C12", "#FBFCFC"], hexes: ["#1F3A60", "#F39C12", "#FBFCFC"], tags: ["interior", "modern"], mood: "Regal, vibrant, and energetic.", room: "Creative agency lobbies and startup offices", desc: "Rich Cobalt Blue establishes immediate brand authority. Bold Marigold Yellow runs as sharp, thin geometric accent lines, grounded by a clean White canvas." },
+            { id: 31, name: "Glacial Ice", colors: ["#21618C", "#D6EAF8", "#F4F6F7"], hexes: ["#21618C", "#D6EAF8", "#F4F6F7"], tags: ["interior", "bright"], mood: "Airy, clean, and open.", room: "Small apartments and laundry rooms", desc: "Deep Glacial Blue highlights recessed wall niches. Soft Ice Blue stretches across primary walls to push space outward, paired with a clean Silver ceiling." },
+            { id: 32, name: "Stormy Coast", colors: ["#2C3E50", "#7F8C8D", "#ECEFF1"], hexes: ["#2C3E50", "#7F8C8D", "#ECEFF1"], tags: ["exterior", "modern", "dark"], mood: "Weather-resistant, solid, and architectural.", room: "Commercial plazas and coastal properties", desc: "Storm Blue masks high-wear ground foundations. Industrial Grey sweeps across long exterior spans, and Pearl White borders windows sharply." },
+            { id: 33, name: "Cyan Minimal", colors: ["#117864", "#A3E4D7", "#F8F9F9"], hexes: ["#117864", "#A3E4D7", "#F8F9F9"], tags: ["interior", "modern"], mood: "Clinical, neat, and highly modern.", room: "Dental clinics and digital labs", desc: "Rich Cyan handles focal check-in backdrops. Light Mint Tint softens long interior corridors, and Surgical White keeps lighting bounce maximized." },
+            { id: 34, name: "Biscay Depths", colors: ["#1B4F72", "#5499C7", "#EAEDED"], hexes: ["#1B4F72", "#5499C7", "#EAEDED"], tags: ["interior", "classic"], mood: "Stately, formal, and trustworthy.", room: "Law firm offices and formal study rooms", desc: "Biscay Blue creates a heavy, premium feel on bookshelves. Soft Sky Grey eases mid-wall transitions, and Light Linen lines the baseboard structures." },
+            { id: 35, name: "Oasis Teal", colors: ["#0B5345", "#76D7C4", "#F4F6F6"], hexes: ["#0B5345", "#76D7C4", "#F4F6F6"], tags: ["interior", "bright"], mood: "Luxurious, botanical, and upscale.", room: "Boutique hotel powder rooms and lounges", desc: "Deep Oasis Greenish-Teal offers a rich jewel-tone mood. Pale Seafoam handles side panels, while Warm Alabaster keeps corners from looking shadowed." },
+
+            // Green Group
+            { id: 3, name: "Nature Harmony", colors: ["#1E8449", "#F5CBA7", "#7D6608"], hexes: ["#1E8449", "#F5CBA7", "#7D6608"], tags: ["exterior", "classic"], mood: "Organic, cozy, and highly natural.", room: "Courtyards, front porches, and facades", desc: "Blends external boundary spaces into garden settings. Forest Green links with foliage, Desert Sand softens vast walls, and Olive coats structural foundations." },
+            { id: 4, name: "Sage Sanctuary", colors: ["#A9DFBF", "#EAEDED", "#7F8C8D"], hexes: ["#A9DFBF", "#EAEDED", "#7F8C8D"], tags: ["interior", "modern"], mood: "Restful, minimalist, and peaceful.", room: "Home offices, study rooms, and bathrooms", desc: "Excellent layout combination to reduce work stress. Sage Leaf handles focal visuals, Linen sets up side spaces, and Soft Taupe adds stability to doors." },
+            { id: 36, name: "Olive Grove", colors: ["#4D5656", "#D5F5E3", "#FFFFFF"], hexes: ["#4D5656", "#D5F5E3", "#FFFFFF"], tags: ["interior", "classic"], mood: "Earth-born, grounded, and peaceful.", room: "Guest bedrooms and reading nooks", desc: "Deep Muted Olive frames window viewscapes beautifully. Pistachio Cream fills out expansive flat wall surfaces, and Chalk White cleans up the ceiling." },
+            { id: 37, name: "Emerald Palace", colors: ["#0E3A2F", "#F4D03F", "#FDFEFE"], hexes: ["#0E3A2F", "#F4D03F", "#FDFEFE"], tags: ["interior", "classic", "dark"], mood: "Opulent, historic, and high-end.", room: "Fine dining rooms and jewelry boutique stores", desc: "Deep Palace Emerald simulates heavy velvet walls. High-luster Gold lines profile moldings and trim tracks, balanced by sharp Pure White borders." },
+            { id: 38, name: "Eucalyptus Calm", colors: ["#A2D9CE", "#E5E8E8", "#7F8C8D"], hexes: ["#A2D9CE", "#E5E8E8", "#7F8C8D"], tags: ["interior", "modern"], mood: "Organic, spa-like, and meditative.", room: "Yoga studios, bathrooms, and nurseries", desc: "Eucalyptus Sage sets a calm, heart-rate-lowering visual base. Soft Fog Grey runs across side spaces, and Matte Charcoal emphasizes structural hardware." },
+            { id: 39, name: "Mossy Rock", colors: ["#196F3D", "#935116", "#FBEEE6"], hexes: ["#196F3D", "#935116", "#FBEEE6"], tags: ["exterior", "classic"], mood: "Craftsman, rustic, and woodland.", room: "Mountain cabins, boundary pillars, and porches", desc: "Forest Moss Green anchors external elements into landscaping. Chestnut Brown covers structural timber columns, and Warm Biscuit bridges the gaps." },
+            { id: 40, name: "Minted Luxury", colors: ["#7DCEA0", "#F2F4F4", "#2C3E50"], hexes: ["#7DCEA0", "#F2F4F4", "#2C3E50"], tags: ["interior", "modern", "bright"], mood: "Upscale, fresh, and high-contrast.", room: "Modern pastry shops and trendy walk-in closets", desc: "Crisp Mint Green adds a fashionable pop to display zones. Ultra-clean Silver-Grey washes primary wall surfaces, and Navy lines frame the outer glass." },
+            { id: 41, name: "Jade Sanctuary", colors: ["#117A65", "#D1F2EB", "#FFFFFF"], hexes: ["#117A65", "#D1F2EB", "#FFFFFF"], tags: ["interior", "bright"], mood: "Balanced, healing, and expansive.", room: "Physical therapy rooms and master baths", desc: "Deep Jade Green handles water-focal splashing surfaces. Pale Celadon Mist opens up narrow corridors, and Crisp White optimizes ambient ceiling light bounce." },
+            { id: 42, name: "Alpine Fir", colors: ["#145A32", "#78281F", "#F4F6F6"], hexes: ["#145A32", "#78281F", "#F4F6F6"], tags: ["interior", "classic", "dark"], mood: "Stately, warm, and traditional.", room: "Gentlemen lounges and historical libraries", desc: "Deep Alpine Fir covers library wall arrays. Dark Mahogany Red treats structural wood elements and mantels, balanced by crisp Light Ivory stone." },
+            { id: 43, name: "Urban Khaki", colors: ["#5D6D7E", "#AEB6BF", "#EBEDEF"], hexes: ["#5D6D7E", "#AEB6BF", "#EBEDEF"], tags: ["exterior", "modern"], mood: "Utilitarian, clean, and industrial.", room: "Modern warehouse offices and house facades", desc: "Industrial Khaki-Blue shields exposed base masonry. Muted Grey covers large exterior panel surfaces, and Crisp Light Grey tracks windows cleanly." },
+            { id: 44, name: "Fern Cottage", colors: ["#27AE60", "#EDBB99", "#FDEDEC"], hexes: ["#27AE60", "#EDBB99", "#FDEDEC"], tags: ["exterior", "classic", "bright"], mood: "Whimsical, inviting, and cheerful.", room: "Charming suburban homes and preschool entries", desc: "Vibrant Fern Green accents main entry doors and shutters. Soft Terracotta highlights brick accents, and Soft Peach covers expansive exterior plaster." },
+            { id: 45, name: "Juniper Shadow", colors: ["#1E8449", "#2E4053", "#F2F4F4"], hexes: ["#1E8449", "#2E4053", "#F2F4F4"], tags: ["interior", "dark"], mood: "Architectural, serious, and botanical.", room: "Design agency studios and modern lofts", desc: "Rich Juniper Green treats primary brainstorming surfaces. Deep Iron Grey anchors window frames and beams, while Light Concrete balances structural columns." },
+            { id: 46, name: "Celadon Breeze", colors: ["#A3E4D7", "#EBF5FB", "#FFFFFF"], hexes: ["#A3E4D7", "#EBF5FB", "#FFFFFF"], tags: ["interior", "bright"], mood: "Soft, watery, and weightless.", room: "Newborn nurseries and compact en-suites", desc: "Whispering Celadon Green cools down rooms receiving harsh afternoon sun. Soft Sky Mist fills side layouts, and Pure White maximizes vertical scale perception." },
+            { id: 47, name: "Hunter Heritage", colors: ["#1E8449", "#F4D03F", "#11161B"], hexes: ["#1E8449", "#F4D03F", "#11161B"], tags: ["interior", "classic", "dark"], mood: "Aristocratic, moody, and prestigious.", room: "Booker lounges and upscale pool rooms", desc: "Classic Hunter Green grounds the main wall panel matrix. Deep Gold lines accent internal detailing, while Satin Onyx frames entry doors heavily." },
+            { id: 48, name: "Sage & Ochre", colors: ["#52BE80", "#DC7633", "#FBEEE6"], hexes: ["#52BE80", "#DC7633", "#FBEEE6"], tags: ["interior", "classic"], mood: "Mid-century modern, artistic, and warm.", room: "Eclectic living rooms and trendy cafes", desc: "Muted Sage Green handles conversational wall spaces. Burnt Ochre accents geometric alcoves or pottery shelves, backed by clean Almond White." },
+            { id: 49, name: "Verdant Matrix", colors: ["#145A32", "#ABEBC6", "#2C3E50"], hexes: ["#145A32", "#ABEBC6", "#2C3E50"], tags: ["interior", "modern", "dark"], mood: "Striking, digital, and structural.", room: "Coding bootcamps and streaming setups", desc: "Deep Forest Green minimizes screen glares on primary walls. Light Mint lines create glowing modern visual accents, and Deep Navy grounds structural frames." },
+            { id: 50, name: "Pistachio Velvet", colors: ["#58D68D", "#F5EEF8", "#4A235A"], hexes: ["#58D68D", "#F5EEF8", "#4A235A"], tags: ["interior", "bright"], mood: "High-fashion, playful, and expressive.", room: "Cosmetic retail shops and creative studios", desc: "Vibrant Pistachio Green commands focal product backdrops. Soft Lavender-White handles wide side walls, while Deep Plum adds high-end retail contrast." },
+
+            // ==========================================
+
+            // Black / Dark Luxury Group
+            { id: 5, name: "Modern Charcoal", colors: ["#1C2833", "#F4D03F", "#F8F9FA"], hexes: ["#1C2833", "#F4D03F", "#F8F9FA"], tags: ["interior", "modern", "dark"], mood: "Sleek, sharp, and high-contrast.", room: "TV walls, media halls, and modern kitchens", desc: "Place Midnight Onyx black behind display screens to absorb reflections. Splash small Gold trims on shelves, and frame everything cleanly with Off-White borders." },
+            { id: 6, name: "Velvet Obsidian", colors: ["#11161B", "#707B7C", "#ECEFF1"], hexes: ["#11161B", "#707B7C", "#ECEFF1"], tags: ["interior", "dark"], mood: "Serious, architectural, and mysterious.", room: "Boutique stores and modern luxury bedrooms", desc: "An absolute dark setup statement. Obsidian Black anchors the headboard zone, Charcoal Light softens mid-walls, and Smoke Tint white prevents dark crowding." },
+            { id: 51, name: "Obsidian Royalty", colors: ["#17202A", "#85929E", "#F4D03F"], hexes: ["#17202A", "#85929E", "#F4D03F"], tags: ["interior", "dark", "modern"], mood: "Exclusive, dramatic, and high-end.", room: "Luxury hotel penthouses and VIP lounges", desc: "True Obsidian Black absorbs ambient light across the media wall. Steel Grey handles structural pillars, and Brushed Gold details catch warm spot lighting." },
+            { id: 52, name: "Industrial Concrete", colors: ["#2C3E50", "#BDC3C7", "#7F8C8D"], hexes: ["#2C3E50", "#BDC3C7", "#7F8C8D"], tags: ["interior", "modern"], mood: "Brutalist, raw, and highly modern.", room: "Loft apartments and architectural firms", desc: "Deep Iron Slate handles high-contrast window matrices. Raw Concrete Grey blankets expansive flat walls, and Mid-Grey structures doors and support beams." },
+            { id: 53, name: "Gothic Velvet", colors: ["#1B2631", "#78281F", "#EAEDED"], hexes: ["#1B2631", "#78281F", "#EAEDED"], tags: ["interior", "dark", "classic"], mood: "Mysterious, heavy, and dramatic.", room: "Private wine cellars and theatrical stages", desc: "Deep Charcoal-Blue creates a heavy, intimate enclosure. Deep Burgundy coats primary tasting alcoves, while Ice White details prevent complete visual blackout." },
+            { id: 54, name: "Stealth Onyx", colors: ["#11161B", "#212F3D", "#F8F9FA"], hexes: ["#11161B", "#212F3D", "#F8F9FA"], tags: ["interior", "dark", "modern"], mood: "Minimalist, sleek, and high-contrast.", room: "High-end product showrooms and modern dens", desc: "Satin Onyx Black creates a pure background canvas. Matte Graphite treats secondary intersecting profiles, and Ultra-White provides razor-sharp borders." },
+            { id: 55, name: "Espresso Noir", colors: ["#1A1105", "#D35400", "#F9E79F"], hexes: ["#1A1105", "#D35400", "#F9E79F"], tags: ["interior", "dark", "classic"], mood: "Rich, aromatic, and comforting.", room: "High-end coffee lounges and cigar bars", desc: "Deep Espresso Black-Brown covers main gathering spaces. Rich Amber Orange highlights glowing fire backdrops, and Soft Mustard accents display shelves." },
+            { id: 56, name: "Carbon Minimalist", colors: ["#2E4053", "#34495E", "#FFFFFF"], hexes: ["#2E4053", "#34495E", "#FFFFFF"], tags: ["interior", "modern", "dark"], mood: "Sophisticated, seamless, and clean.", room: "Tech executive home offices and media walls", desc: "Deep Carbon Grey masks cable systems behind major display tracks. Secondary Slate handles পার্শ্ব structures, and Crisp White borders isolate dark spaces." },
+            { id: 57, name: "Shadowed Bronze", colors: ["#1C2833", "#B9770E", "#F2F4F4"], hexes: ["#1C2833", "#B9770E", "#F2F4F4"], tags: ["exterior", "modern", "dark"], mood: "Prestigious, robust, and architectural.", room: "Main residential gates and corporate facades", desc: "Weather-resistant Midnight Onyx acts as the core structural wrap. Aged Bronze highlights metallic laser-cut gates, and Concrete White fills side columns." },
+            { id: 58, name: "Monochrome Luxury", colors: ["#0E1111", "#888888", "#FFFFFF"], hexes: ["#0E1111", "#888888", "#FFFFFF"], tags: ["interior", "modern", "dark"], mood: "Timeless, artistic, and gallery-grade.", room: "Modern art galleries and minimalist luxury halls", desc: "Absolute Pitch Black forms a dramatic canvas on primary feature walls. Neutral Mid-Grey handles hardware and accent transitions, while Pure White floods side rooms." },
+            { id: 59, name: "Smoky Quartz", colors: ["#283747", "#AEB6BF", "#FADBD8"], hexes: ["#283747", "#AEB6BF", "#FADBD8"], tags: ["interior", "modern"], mood: "Chic, urban, and quietly expensive.", room: "Boutique fashion stores and modern vanity rooms", desc: "Smoky Slate-Grey defines structural ceiling drops and column runs. Light Steel Grey covers wide areas, and Pale Blush Pink adds a high-end softness." },
+            { id: 60, name: "Eclipse Umbra", colors: ["#1C2833", "#2C3E50", "#E5E8E8"], hexes: ["#1C2833", "#2C3E50", "#E5E8E8"], tags: ["interior", "dark"], mood: "Subterranean, solid, and deep.", room: "Basement game rooms and recording booths", desc: "Dark Eclipse Grey deadens lighting glares across projection areas. Deep Ocean Blue stabilizes side wall sections, and Light Silver manages baseboards." },
+            { id: 61, name: "Copper Foundry", colors: ["#212F3D", "#BA4A00", "#F4F6F6"], hexes: ["#212F3D", "#BA4A00", "#F4F6F6"], tags: ["interior", "modern", "dark"], mood: "Industrial, raw, and high-energy.", room: "Microbreweries and modern kitchen backdrops", desc: "Sleek Iron-Blue anchors industrial shelving setups. Industrial Hammered Copper coats key accent sheets, while Raw Stone White handles surrounding walls." },
+            { id: 62, name: "Brutalist Shadow", colors: ["#1B2631", "#5D6D7E", "#D5DBDB"], hexes: ["#1B2631", "#5D6D7E", "#D5DBDB"], tags: ["exterior", "modern", "dark"], mood: "Impenetrable, sharp, and structured.", room: "Modern boundary walls and commercial entryways", desc: "Deep Coal Black grounds the lowermost foundation. Muted Slate handles wide perimeter panels, and Hard Grey outlines structural caps." },
+            { id: 63, name: "Velvet Truffle", colors: ["#2C1B18", "#A04000", "#FBEEE6"], hexes: ["#2C1B18", "#A04000", "#FBEEE6"], tags: ["interior", "dark", "classic"], mood: "Indulgent, mature, and comforting.", room: "Master bedrooms and luxury hotel lobbies", desc: "Dark Truffle-Brown blankets walls in a cozy, dark-mode envelopment. Burnt Terracotta adds artistic focal geometry, and Sweet Cream provides clean relief." },
+            { id: 64, name: "Petroleum Dark", colors: ["#1F2A38", "#4A607A", "#F0F3F4"], hexes: ["#1F2A38", "#4A607A", "#F0F3F4"], tags: ["interior", "dark", "modern"], mood: "Intellectual, calming, and clean.", room: "Tech startup labs and home libraries", desc: "Deep Petroleum Teal-Black anchors long whiteboard or display setups. Muted Petrol Grey details intermediate structures, and Pearl Mist opens upper tracks." },
+            { id: 65, name: "Satin Cyber", colors: ["#11161B", "#626567", "#E5E7E9"], hexes: ["#11161B", "#626567", "#E5E7E9"], tags: ["interior", "modern", "dark"], mood: "Sleek, automotive, and fast.", room: "High-end car garages and tech workshops", desc: "Satin Black masks utility tracks and hardware arrays. Metallic Silver handles primary workshop wall segments, and Clean Grey handles floor boundaries." },
+
+            // Red / Terracotta Group
+            { id: 7, name: "Crimson Hearth", colors: ["#7B241C", "#FBEEE6", "#BDC3C7"], hexes: ["#7B241C", "#FBEEE6", "#BDC3C7"], tags: ["interior", "classic"], mood: "Warm, passionate, and welcoming.", room: "Dining halls and hotel lobbies", desc: "Crimson Velvet drives social energy and warmth on main dining rows. Balance this heavy hue with comforting Vanilla Cream sides and clean Urban Slate grey trims." },
+            { id: 8, name: "Tuscan Sun", colors: ["#DC7633", "#FEF5E7", "#5D4037"], hexes: ["#DC7633", "#FEF5E7", "#5D4037"], tags: ["exterior", "classic", "bright"], mood: "Rustic, sunny, and traditional.", room: "Outer villa walls and veranda spaces", desc: "Recreates historic warm earth vibes. Terracotta Clay covers main structures beautifully, Ivory Silk balances under window shades, and Burnt Coffee frames windows." },
+            { id: 66, name: "Crimson Monarch", colors: ["#641E16", "#D4AC0D", "#FDFEFE"], hexes: ["#641E16", "#D4AC0D", "#FDFEFE"], tags: ["interior", "classic", "dark"], mood: "Stately, historical, and dramatic.", room: "Formal dining spaces and luxury hotel suites", desc: "Deep Monarch Crimson provides a rich canvas for classic paintings. Vintage Brass Yellow highlights frame borders, and Pure White balances ceilings." },
+            { id: 67, name: "Tuscan Vineyard", colors: ["#78281F", "#E59866", "#FDEDEC"], hexes: ["#78281F", "#E59866", "#FDEDEC"], tags: ["exterior", "classic"], mood: "Warm, traditional, and rustic.", room: "Country house facades and courtyard lines", desc: "Rich Wine Burgundy shields structural arch paths. Terracotta Clay wraps primary exterior planes, and Soft Peach Cream lines underhang structures." },
+            { id: 68, name: "Paprika Spice", colors: ["#922B21", "#F5B041", "#FEF9E7"], hexes: ["#922B21", "#F5B041", "#FEF9E7"], tags: ["interior", "bright"], mood: "Appetizing, social, and lively.", room: "Restaurant dining halls and home kitchens", desc: "Vibrant Paprika Red increases social warmth across seating lines. Warm Ochre highlights display alcoves, and Creamy Vanilla softens lighting glare." },
+            { id: 69, name: "Desert Rose", colors: ["#C0392B", "#E6B0AA", "#F2F4F4"], hexes: ["#C0392B", "#E6B0AA", "#F2F4F4"], tags: ["interior", "modern"], mood: "Fashion-forward, soft, and balanced.", room: "Boutique fitting rooms and creative studios", desc: "Bold Rose Red creates an energetic focus wall behind display mirrors. Dusty Rose softens surrounding walls, and Platinum White finishes structural edges." },
+            { id: 70, name: "Burnt Clay", colors: ["#A04000", "#EDBB99", "#FFFFFF"], hexes: ["#A04000", "#EDBB99", "#FFFFFF"], tags: ["exterior", "classic", "bright"], mood: "Earthy, honest, and warm.", room: "Terraces, planter boxes, and villa walls", desc: "Burnt Clay Earth Orange offers reliable dirt resistance on base walls. Soft Sandstone handles primary walls, and Pure White defines window trims." },
+            { id: 71, name: "Ruby Opulence", colors: ["#7B241C", "#1C2833", "#FBFCFC"], hexes: ["#7B241C", "#1C2833", "#FBFCFC"], tags: ["interior", "dark", "classic"], mood: "Intimate, high-end, and private.", room: "Luxury walk-in cigar lounges and VIP clubs", desc: "Deep Ruby Velvet wraps walls for an intimate, expensive mood. Shadow Onyx highlights door panels and frame lines, while Clean White breaks up the weight." },
+            { id: 72, name: "Marrakesh Warmth", colors: ["#D35400", "#F5CBA7", "#7E5109"], hexes: ["#D35400", "#F5CBA7", "#7E5109"], tags: ["interior", "classic"], mood: "Exotic, cozy, and highly inviting.", room: "Moroccan-themed lounges and entryway arches", desc: "Rich Marrakesh Orange captures statement geometry across main entries. Soft Apricot handles vast side layouts, and Deep Umber grounds structural lines." },
+            { id: 73, name: "Sangria Lounge", colors: ["#5B1414", "#A93226", "#F2F3F4"], hexes: ["#5B1414", "#A93226", "#F2F3F4"], tags: ["interior", "dark"], mood: "Seductive, mature, and upscale.", room: "Cocktail bars and modern dining feature walls", desc: "Deep Maroon Sangria minimizes perimeter glare. Bright Brick Red adds pop focus to bar backdrops, and Soft Silver-White cleans up structural paths." },
+            { id: 74, name: "Coral Clay", colors: ["#E59866", "#F9E79F", "#FFFFFF"], hexes: ["#E59866", "#F9E79F", "#FFFFFF"], tags: ["interior", "bright"], mood: "Cheerful, youthful, and sunny.", room: "Daycare play zones and creative offices", desc: "Soft Coral Clay drives optimistic energy across activity tracks. Pastel Mustard yellow handles storage zones, and Pure White keeps the ceiling airy." },
+            { id: 75, name: "Sienna Pathway", colors: ["#6E2C00", "#DC7633", "#FBEEE6"], hexes: ["#6E2C00", "#DC7633", "#FBEEE6"], tags: ["exterior", "classic"], mood: "Grounded, historical, and heavy.", room: "Driveway borders, main gates, and front porches", desc: "Deep Sienna Brown masks dust marks near driving surfaces. Terracotta Orange transitions upward into main structures, lightened by Warm Vanilla lines." },
+            { id: 76, name: "Merlot Elegance", colors: ["#7B241C", "#BDC3C7", "#FFFFFF"], hexes: ["#7B241C", "#BDC3C7", "#FFFFFF"], tags: ["interior", "modern"], mood: "Chic, corporate, and polished.", room: "Creative agency reception walls and showrooms", desc: "Deep Merlot Crimson drives premium visual punch behind front desks. Polished Slate Grey treats peripheral corridors, backed by clean White paths." },
+            { id: 77, name: "Adobe Sunset", colors: ["#BA4A00", "#F7DC6F", "#FEF9E7"], hexes: ["#BA4A00", "#F7DC6F", "#FEF9E7"], tags: ["interior", "bright", "classic"], mood: "Vibrant, historic, and creative.", room: "Artistic kitchen settings and casual cafes", desc: "Adobe Terracotta coats primary cooking backdrops. Golden Maize Yellow highlights open shelving niches, while Warm Linen softens corner areas." },
+            { id: 78, name: "Rosewood Manor", colors: ["#641E16", "#AEB6BF", "#F2F4F4"], hexes: ["#641E16", "#AEB6BF", "#F2F4F4"], tags: ["interior", "classic"], mood: "Sophisticated, formal, and heavy.", room: "Executive boardrooms and corporate libraries", desc: "Rich Rosewood Burgundy anchors deep corporate authority on feature backdrops. Muted Nickel Grey details long corridors, and Off-White lines the trim tracks." },
+            { id: 79, name: "Fiesta Red", colors: ["#CB4335", "#F4D03F", "#FFFFFF"], hexes: ["#CB4335", "#F4D03F", "#FFFFFF"], tags: ["interior", "bright"], mood: "High-energy, playful, and motivational.", room: "Fitness centers and primary school lobbies", desc: "High-octane Fiesta Red drives activity across focal fitness zones. Sunny Yellow highlights storage tracking systems, while Pure White maximizes illumination." },
+            { id: 80, name: "Ginger Earth", colors: ["#D35400", "#7F8C8D", "#FBFCFC"], hexes: ["#D35400", "#7F8C8D", "#FBFCFC"], tags: ["exterior", "modern"], mood: "Striking, practical, and crisp.", room: "Modern garage fronts and industrial offices", desc: "Ginger Rust Orange brings an artistic pop to modern industrial metal panels. Deep Charcoal handles structural tracks, and Crisp Pearl White surfaces main spans." },
+
+            // Yellow / Warm Group
+            { id: 9, name: "Autumn Amber", colors: ["#F39C12", "#FFFFFF", "#5D4037"], hexes: ["#F39C12", "#FFFFFF", "#5D4037"], tags: ["interior", "bright"], mood: "Optimistic, friendly, and cozy.", room: "Playrooms, creative studios, and kitchens", desc: "Amber Glow sparks creative joy. Keep secondary structural faces balanced with clean Pure White, and run rich dark brown line setups across windows." },
+            { id: 10, name: "Morning Cream", colors: ["#F9E79F", "#FEF9E7", "#95A5A6"], hexes: ["#F9E79F", "#FEF9E7", "#95A5A6"], tags: ["interior", "bright"], mood: "Cheerful, gentle, and softly bright.", room: "Breakfast corners and darker hallways", desc: "Soft Mustard yellow pulls light into dark spaces. Pair with Cream Honey for a soft glow, and ground baseboards with Pebble Grey to resist dust marks." },
+            { id: 81, name: "Golden Sovereign", colors: ["#D4AC0D", "#1C2833", "#F2F4F4"], hexes: ["#D4AC0D", "#1C2833", "#F2F4F4"], tags: ["interior", "modern"], mood: "Prestigious, sharp, and confident.", room: "High-end real estate lobbies and watch boutiques", desc: "Rich Imperial Gold commands immediate focal premium value. Dark Onyx frames geometric displays sharply, and Bright Concrete Grey handles outer walls." },
+            { id: 82, name: " Tuscan Honey", colors: ["#F1C40F", "#FDFEFE", "#7F8C8D"], hexes: ["#F1C40F", "#FDFEFE", "#7F8C8D"], tags: ["interior", "bright"], mood: "Sunny, joyful, and clean.", room: "Breakfast rooms and high-ceiling kitchens", desc: "Vibrant Honey Yellow captures natural morning light beautifully. Pure White maximizes overall room bounce, while Soft Taupe tracks baseboards cleanly." },
+            { id: 83, name: "Amber Glow", colors: ["#E67E22", "#4D5656", "#F2F4F4"], hexes: ["#E67E22", "#4D5656", "#F2F4F4"], tags: ["interior", "modern"], mood: "Creative, industrial, and friendly.", room: "Architecture co-working spaces and studio entries", desc: "Vibrant Amber Orange drives collaborative focus across design tables. Deep Slate Grey anchors infrastructure and conduits, while Chalk White cleans the ceiling." },
+            { id: 84, name: "Morning Maize", colors: ["#F7DC6F", "#FEF9E7", "#95A5A6"], hexes: ["#F7DC6F", "#FEF9E7", "#95A5A6"], tags: ["interior", "bright"], mood: "Welcoming, soft, and optimizing.", room: "Dark windowless hallways and stairwells", desc: "Maize Yellow draws simulated sunshine into narrow interior pathways. Soft Creamy Honey handles side elements, and Dust Grey treats high-contact base areas." },
+            { id: 85, name: "Sahara Sand", colors: ["#E59866", "#FNDBD8", "#FFFFFF"], hexes: ["#E59866", "#FADBD8", "#FFFFFF"], tags: ["exterior", "classic", "bright"], mood: "Warm, soft, and weather-proof.", room: "Mediterranean villa facades and patio tracks", desc: "Sahara Clay Orange treats main architectural body projections. Soft Sandy Peach covers wide window profiles, and Pure White runs across overhead shades." },
+            { id: 86, name: "Saffron Spice", colors: ["#CA6F1E", "#F9E79F", "#FFFFFF"], hexes: ["#CA6F1E", "#F9E79F", "#FFFFFF"], tags: ["interior", "classic"], mood: "Cultural, rich, and comforting.", room: "Ethnic restaurant layouts and home entryways", desc: "Deep Saffron Orange treats primary greeting spaces for immediate cultural warmth. Soft Ochre Yellow covers structural column paths, backed by clean White." },
+            { id: 87, name: "Vanilla Custard", colors: ["#F9E79F", "#FBEEE6", "#5D4037"], hexes: ["#F9E79F", "#FBEEE6", "#5D4037"], tags: ["interior", "bright", "classic"], mood: "Cozy, delicious, and creamy.", room: "Bakeries, pastry tracks, and traditional kitchens", desc: "Custard Yellow drives soft culinary energy. Warm Vanilla Cream keeps surrounding walls looking soft and inviting, while Espresso Brown trims door frames." },
+            { id: 88, name: "Ochre Studio", colors: ["#B9770E", "#EAEDED", "#2C3E50"], hexes: ["#B9770E", "#EAEDED", "#2C3E50"], tags: ["interior", "modern"], mood: "Artistic, retro-modern, and smart.", room: "Design studio backdrops and creative offices", desc: "Deep Ochre Gold creates an artistic, mid-century backdrop for monitors. Light Studio Grey handles wide layouts, and Steel Blue manages cabinet systems." },
+            { id: 89, name: "Desert Sunrise", colors: ["#EDBB99", "#FDEDEC", "#7B241C"], hexes: ["#EDBB99", "#FDEDEC", "#7B241C"], tags: ["interior", "bright"], mood: "Delicate, warm, and romantic.", room: "Main bedroom suites and premium dressing spaces", desc: "Soft Apricot Clay coats main structures for a warm, skin-tone-flattering glow. Pale Peach balances side spans, while Deep Maroon outlines custom shelving." },
+            { id: 90, name: "Marigold Punch", colors: ["#F39C12", "#11161B", "#FFFFFF"], hexes: ["#F39C12", "#11161B", "#FFFFFF"], tags: ["interior", "modern", "bright"], mood: "Impactful, high-octane, and modern.", room: "Fitness gym reception areas and crossfit boxes", desc: "High-vis Marigold Orange anchors core brand messaging zones. Matte Onyx Black breaks up areas for heavy modern contrast, while Pure White maximizes illumination." },
+            { id: 91, name: "Bronze Harvest", colors: ["#9A7D0A", "#F5CBA7", "#FFFFFF"], hexes: ["#9A7D0A", "#F5CBA7", "#FFFFFF"], tags: ["exterior", "classic"], mood: "Stately, harvest-born, and solid.", room: "Suburban house facades and main entrance pillars", desc: "Deep Bronze Gold covers main architectural pillars for an expensive look. Soft Sandstone handles primary walls, while Pure White outlines windows." },
+            { id: 92, name: "Muted Mustard", colors: ["#D4AC0D", "#5D6D7E", "#F2F4F4"], hexes: ["#D4AC0D", "#5D6D7E", "#F2F4F4"], tags: ["interior", "modern"], mood: "Urban, quirky, and focused.", room: "Modern study halls and youth creative hubs", desc: "Muted Mustard handles structural accent blocks without over-brightening. Urban Slate Grey wraps adjoining spaces, and Light Concrete line tracks ceiling frameworks." },
+            { id: 93, name: "Creamy Honey", colors: ["#F9D77E", "#FEF9E7", "#4A235A"], hexes: ["#F9D77E", "#FEF9E7", "#4A235A"], tags: ["interior", "bright"], mood: "Playful, premium, and unique.", room: "Children fashion boutiques and concept stores", desc: "Soft Honey Yellow tracks primary retail hangers. Creamy Milk optimizes general light levels, while Deep Purple Velvet accents cash counters." },
+            { id: 94, name: "Copper Sunset", colors: ["#BA4A00", "#E5E8E8", "#1C2833"], hexes: ["#BA4A00", "#E5E8E8", "#1C2833"], tags: ["exterior", "modern"], mood: "Architectural, raw, and balanced.", room: "Commercial plazas and modern residential blocks", desc: "Rich Metallic Copper Orange wraps central elevator or stair cores. Cool Platinum handles wide exterior spans, while Dark Charcoal defines fascia grids." },
+            { id: 95, name: "Champagne Luxury", colors: ["#F7DC6F", "#FDFEFE", "#17202A"], hexes: ["#F7DC6F", "#FDFEFE", "#17202A"], tags: ["interior", "modern", "bright"], mood: "Gleaming, premium, and celebratory.", room: "Bridal dress boutiques and high-end salons", desc: "Soft Champagne Gold treats main ornamental structures. Reflective Pure White ensures perfect makeup lighting, and Satin Black tracks modern glass grids." },
+
+            // Pastel Group
+            { id: 11, name: "Blush Minimalist", colors: ["FADBD8", "#EAEDED", "#95A5A6"], hexes: ["#FADBD8", "#EAEDED", "#95A5A6"], tags: ["interior", "modern"], mood: "Delicate, clean, and peaceful.", room: "Walk-in closets and modern studios", desc: "A fresh take on neutrals. Blush Pink adds soft warmth, Linen Fabric covers main wall space, and Pebble Grey handles door frame borders." },
+            { id: 12, name: "Mint Breeze", colors: ["#D4EFDF", "#EBF5FB", "#FFFFFF"], hexes: ["#D4EFDF", "#EBF5FB", "#FFFFFF"], tags: ["interior", "bright"], mood: "Hygienic, cool, and highly refreshing.", room: "Kids rooms and compact bathrooms", desc: "Mint Fresh pairs naturally with Baby Blue to cool down hot-facing windows. Keep ceilings crisp Pure White to maximize room height perception." },
+            { id: 96, name: "Blush Serenity", colors: ["#FADBD8", "#D6EAF8", "#FFFFFF"], hexes: ["#FADBD8", "#D6EAF8", "#FFFFFF"], tags: ["interior", "bright", "modern"], mood: "Delicate, balanced, and dreamy.", room: "Kids creative bedrooms and modern clinics", desc: "Soft Blush Pink handles main wall tracks. Pale Powder Blue cools down intersecting panels, and Pure White maximizes general light bounce." },
+            { id: 97, name: "Minted Linen", colors: ["#D4EFDF", "#EAEDED", "#7F8C8D"], hexes: ["#D4EFDF", "#EAEDED", "#7F8C8D"], tags: ["interior", "modern"], mood: "Hygienic, peaceful, and clean.", room: "Therapy consultation rooms and minimalist baths", desc: "Soft Mint Mist keeps environments looking dust-free and fresh. Linen Grey runs across perimeter spans, and Muted Taupe details door framing grids." },
+            { id: 98, name: "Lavender Fog", colors: ["#E8DAEF", "#ECEFF1", "#2C3E50"], hexes: ["#E8DAEF", "#ECEFF1", "#2C3E50"], tags: ["interior", "modern"], mood: "Calm, spiritual, and artistic.", room: "Meditation halls and high-end vanity closets", desc: "Whispering Lavender sets up an artistic, stress-reducing color canvas. Soft Fog Grey stabilizes secondary spans, and Midnight Blue lines handles." },
+            { id: 99, name: "Powder Denim", colors: ["#D6EAF8", "#AEB6BF", "#FFFFFF"], hexes: ["#D6EAF8", "#AEB6BF", "#FFFFFF"], tags: ["interior", "bright"], mood: "Cool, classic, and weightless.", room: "Nursery spaces and laundry rooms", desc: "Soft Powder Blue provides an open, airy feeling in compact layouts. Heather Grey adds subtle weight to low zones, and Pure White crowns the ceiling." },
+            { id: 100, name: "Apricot Silk", colors: ["#FEDBB9", "#F4F6F6", "#212F3D"], hexes: ["#FEDBB9", "#F4F6F6", "#212F3D"], tags: ["interior", "modern", "bright"], mood: "Flattering, warm, and neat.", room: "Skincare clinics and modern cosmetic counters", desc: "Silky Pale Apricot creates a glowing skin-tone backdrop behind vanity mirrors. Light Platinum Grey treats outer walls, and Charcoal handles hardware grids." },
+            { id: 101, name: "Pistachio Mist", colors: ["#D5F5E3", "#EBF5FB", "#FFFFFF"], hexes: ["#D5F5E3", "#EBF5FB", "#FFFFFF"], tags: ["interior", "bright"], mood: "Refreshing, icy, and sweet.", room: "Confectionery stores and small kitchens", desc: "Pistachio Mist adds an organic freshness to cooking spaces. Ice Blue covers light-catching layouts, and Pure White lines the storage framework." },
+            { id: 102, name: "Linen Greige", colors: ["#E5E8E8", "#F5EEF8", "#7F8C8D"], hexes: ["#E5E8E8", "#F5EEF8", "#7F8C8D"], tags: ["interior", "modern"], mood: "Quiet, organic, and highly tailored.", room: "Minimalist flats and upscale hotel corridors", desc: "Soft Greige functions as a universal modern background. Pale Lavender-Grey adds a hint of high-fashion flavor to alcoves, and Slate Grey handles base tracks." },
+            { id: 103, name: "Peach Blossom", colors: ["#FADBD8", "#FEF9E7", "#FFFFFF"], hexes: ["#FADBD8", "#FEF9E7", "#FFFFFF"], tags: ["interior", "bright"], mood: "Cheerfully bright, sweet, and soft.", room: "Children activity rooms and home bakeries", desc: "Soft Pink Blossom coats conversational zones. Creamy Custard Yellow handles surrounding service paths, and Pure White keeps ceilings airy." },
+            { id: 104, name: "Lilac Sanctuary", colors: ["#EBDEF0", "#E5E8E8", "#1C2833"], hexes: ["#EBDEF0", "#E5E8E8", "#1C2833"], tags: ["interior", "modern"], mood: "Intellectual, creative, and quiet.", room: "Reading rooms and boutique office lounges", desc: "Muted Lilac drives deep, quiet creative thought. Matte Studio Grey keeps surrounding spans free of distractions, and Black lines frame structural tracks." },
+            { id: 105, name: "Pale Celadon", colors: ["#A3E4D7", "#F2F4F4", "#34495E"], hexes: ["#A3E4D7", "#F2F4F4", "#34495E"], tags: ["interior", "modern", "bright"], mood: "Surgical, clean, and clinical.", room: "Medical labs and high-tech cleanrooms", desc: "Pale Celadon Green minimizes optical fatigue. Ultra-clean Silver-Grey washes long perimeter walls, and Deep Slate Blue outlines emergency entry tracks." },
+            { id: 106, name: "Banana Cream", colors: ["#FCF3CF", "#FBEEE6", "#7E5109"], hexes: ["#FCF3CF", "#FBEEE6", "#7E5109"], tags: ["interior", "bright", "classic"], mood: "Softly sunny, vintage, and warm.", room: "Traditional breakfast areas and early learning centers", desc: "Soft Banana Yellow brightens dark, south-facing entries. Biscuit Cream treats intermediate wall paths, and Deep Walnut Brown handles timber moldings." },
+            { id: 107, name: "Orchid Dream", colors: ["#D7BDE2", "#F4F6F6", "#641E16"], hexes: ["#D7BDE2", "#F4F6F6", "#641E16"], tags: ["interior", "modern"], mood: "Expressive, fashionable, and artistic.", room: "High-end floral boutiques and dressing studios", desc: "Soft Orchid Purple commands visual attention across display backdrops. Pearl White keeps the layout feeling spacious, while Deep Crimson adds luxury definition." },
+            { id: 108, name: "Cloud Mist", colors: ["#E5E8E8", "#D6EAF8", "#FFFFFF"], hexes: ["#E5E8E8", "#D6EAF8", "#FFFFFF"], tags: ["interior", "bright", "modern"], mood: "Weightless, atmospheric, and open.", room: "Studio apartments and compact workspaces", desc: "Soft Grey Mist pushes walls outward visually. Glacial Blue treats window-recessed accent tracks, and Pure White maximizes ceiling altitude perception." },
+            { id: 109, name: "Desert Coral", colors: ["#EDBB99", "#E5E8E8", "#FFFFFF"], hexes: ["#EDBB99", "#E5E8E8", "#FFFFFF"], tags: ["interior", "modern"], mood: "Earthy yet modern, cozy, and light.", room: "Modern coffee shops and apartment living areas", desc: "Muted Coral Pink infuses human warmth into structural spaces. Raw Concrete Grey balances adjacent industrial sections, and Pure White cleans the ceiling grid." },
+            { id: 110, name: "Mint Sorbet", colors: ["#A2D9CE", "#FDEDEC", "#FFFFFF"], hexes: ["#A2D9CE", "#FDEDEC", "#FFFFFF"], tags: ["interior", "bright"], mood: "Sweet, playful, and refreshing.", room: "Ice cream parlors and youthful creative zones", desc: "Fresh Mint Green anchors main service counters. Soft Pastel Peach blankets surrounding seating rows, and Crisp White optimizes general illumination levels." },
+
+            // Remaining Matrix Items for Variety Expansion
+            { id: 13, name: "Slate Industrial", colors: ["#34495E", "#BDC3C7", "#FFFFFF"], hexes: ["#34495E", "#BDC3C7", "#FFFFFF"], tags: ["exterior", "modern", "dark"], mood: "Clean, professional, and reliable.", room: "Main gates, garages, and commercial facades", desc: "Slate Iron blue-grey offers heavy-duty protection. Pair with Urban Slate sides and clean White details." },
+            { id: 14, name: "Urban Greige", colors: ["#D5DBDB", "#7F8C8D", "#F8F9FA"], hexes: ["#D5DBDB", "#7F8C8D", "#F8F9FA"], tags: ["interior", "modern"], mood: "Adaptable, cozy, and highly modern.", room: "Open-plan main flats and apartments", desc: "Warm Greige acts as a universal wall backdrop, Soft Taupe adds focus to alcoves, and Off-White lines sections." },
+            { id: 15, name: "Deep Forest", colors: ["#145A32", "#F4F6F6", "#707B7C"], hexes: ["#145A32", "#F4F6F6", "#707B7C"], tags: ["interior", "dark", "classic"], mood: "Prestigious, natural, and deep.", room: "Executive libraries and study zones", desc: "Emerald Green frames fireplace backdrops beautifully. Use cold Almond Milk white on primary paths to keep spaces crisp." },
+            { id: 16, name: "Desert Dusk", colors: ["#E59866", "#FBEEE6", "#422A1E"], hexes: ["#E59866", "#FBEEE6", "#422A1E"], tags: ["exterior", "bright"], mood: "Earthy, warm, and natural.", room: "Boundary setups and porch lines", desc: "Ginger Root earth orange offers excellent dirt resistance. Use Vanilla Cream for underhangs and Espresso brown for trims." },
+            { id: 17, name: "Nordic Smoke", colors: ["#ECEFF1", "#7F8C8D", "#1C2833"], hexes: ["#ECEFF1", "#7F8C8D", "#1C2833"], tags: ["interior", "modern"], mood: "Futuristic, calm, and spacious.", room: "Tech workspaces and small apartments", desc: "Smoke Tint white opens up narrow rooms. Soft Taupe adds subtle warmth, and Midnight Onyx shapes furniture edges." },
+            { id: 18, name: "Coral Coast", colors: ["#E67E22", "#FDEDEC", "#34495E"], hexes: ["#E67E22", "#FDEDEC", "#34495E"], tags: ["interior", "bright"], mood: "Vibrant, friendly, and energetic.", room: "Kitchen backsplashes and dynamic dining walls", desc: "Coral Sunset adds a fun pop of color to social spaces. Balance with Pale Peach sides and Slate Iron frames." },
+            { id: 19, name: "Burgundy Velvet", colors: ["#641E16", "#F5CBA7", "#FFFFFF"], hexes: ["#641E16", "#F5CBA7", "#FFFFFF"], tags: ["interior", "classic", "dark"], mood: "Mature, elegant, and historic.", room: "Master bedrooms and formal drawing walls", desc: "Burgundy Wine creates an intimate feel. Pair with soft Desert Sand walls and crisp White trims to finish." },
+            { id: 20, name: "Mushroom Haven", colors: ["#E5E8E8", "#707B7C", "#FFFFFF"], hexes: ["#E5E8E8", "#707B7C", "#FFFFFF"], tags: ["interior", "modern"], mood: "Quiet, simple, and organic.", room: "Main corridors and open living spaces", desc: "Mushroom Beige blends seamlessly with stone tile work, Charcoal Light highlights doors, and White keeps ceilings airy." },
+            { id: 111, name: "Premium Greige", colors: ["#D5DBDB", "#7F8C8D", "#11161B"], hexes: ["#D5DBDB", "#7F8C8D", "#11161B"], tags: ["interior", "modern"], mood: "Universally adaptive, premium, and clean.", room: "Open-plan commercial complexes and luxury flats", desc: "Warm Architectural Greige treats general walls. Deep Taupe highlights focal structural columns, while Midnight Black isolates hardware profiles." },
+            { id: 112, name: "Platinum Studio", colors: ["#E5E8E8", "#34495E", "#FFFFFF"], hexes: ["#E5E8E8", "#34495E", "#FFFFFF"], tags: ["interior", "modern"], mood: "Futuristic, balanced, and sharp.", room: "Software agency workspaces and conference halls", desc: "Sleek Platinum Grey ensures uniform light distribution. Deep Steel Blue commands focus on presentation backdrops, and Pure White surfaces framing tracks." },
+            { id: 113, name: "Warm Alabaster", colors: ["#FBEEE6", "#78281F", "#1C2833"], hexes: ["#FBEEE6", "#78281F", "#1C2833"], tags: ["interior", "classic"], mood: "Museum-grade, stately, and highly premium.", room: "Art galleries, historic drawing halls, and staircases", desc: "Rich Alabaster Cream acts as a premium canvas for classical artwork. Deep Burgundy treats accent niches, and Slate Black shapes structural baseboards." },
+            { id: 114, name: "Urban Concrete", colors: ["#95A5A6", "#EAEDED", "#2C3E50"], hexes: ["#95A5A6", "#EAEDED", "#2C3E50"], tags: ["exterior", "modern"], mood: "Brutalist, resilient, and professional.", room: "Modern villa facades and corporate parking structures", desc: "Weather-proof Concrete Grey covers vast exterior expanses. Pale Gray-White handles recessed porch segments, and Deep Navy outlines window tracks." },
+            { id: 115, name: "Titanium Matrix", colors: ["#7F8C8D", "#1C2833", "#FFFFFF"], hexes: ["#7F8C8D", "#1C2833", "#FFFFFF"], tags: ["exterior", "modern", "dark"], mood: "Heavy-duty, secure, and clean.", room: "Commercial storefronts, main gates, and garages", desc: "Titanium Slate shields ground-level high-wear foundations. Midnight Black covers main rolling gates or metal assets, balanced by sharp White pillars." },
+            { id: 116, name: "Sandstone Manor", colors: ["#F5CBA7", "#7E5109", "#FFFFFF"], hexes: ["#F5CBA7", "#7E5109", "#FFFFFF"], tags: ["exterior", "classic"], mood: "Prestigious, sunny, and historic.", room: "Traditional estate entries and facade pillars", desc: "Warm Sandstone Plaster matches organic outdoor environments perfectly. Deep Roasted Espresso tracks timber frames, while Brilliant White borders rooflines." },
+            { id: 117, name: "Smoke & Onyx", colors: ["#ECEFF1", "#11161B", "#7F8C8D"], hexes: ["#ECEFF1", "#11161B", "#7F8C8D"], tags: ["interior", "modern", "dark"], mood: "High-contrast, sleek, and premium.", room: "Luxury watch displays and executive offices", desc: "Light Smoke White maximizes room openness across secondary layouts. Matte Onyx Black creates high-end focus arrays, and Steel Grey finishes doors." },
+            { id: 118, name: "Corporate Slate", colors: ["#34495E", "#AEB6BF", "#FFFFFF"], hexes: ["#34495E", "#AEB6BF", "#FFFFFF"], tags: ["interior", "modern"], mood: "Trustworthy, structured, and polished.", room: "Financial institution offices and tech lobbies", desc: "Deep Corporate Slate blue-grey commands trust on core branding walls. Silver-Grey runs across interconnecting paths, and Pure White ensures high-end brightness." },
+            { id: 119, name: "Warm Biscuit", colors: ["#F5CBA7", "#FBEEE6", "#6E2C00"], hexes: ["#F5CBA7", "#FBEEE6", "#6E2C00"], tags: ["interior", "classic"], mood: "Comforting, domestic, and peaceful.", room: "Family living rooms and warm dining areas", desc: "Warm Biscuit treats conversational spaces for an inviting mood. Soft Almond Milk handles side partitions, and Deep Walnut Brown outlines structural openings." },
+            { id: 120, name: "Raw Industrial", colors: ["#7F8C8D", "#11161B", "#EAEDED"], hexes: ["#7F8C8D", "#11161B", "#EAEDED"], tags: ["interior", "modern", "dark"], mood: "Unfinished, mechanical, and heavy.", room: "Modern lofts, photo studios, and gyms", desc: "Muted Iron Grey creates a uniform industrial background. Deep Black masks ceiling conduit paths and utility grids, while Concrete White lines structural pillars." },
+            { id: 121, name: "Bone Minimalist", colors: ["#F2F4F4", "#707B7C", "#FFFFFF"], hexes: ["#F2F4F4", "#707B7C", "#FFFFFF"], tags: ["interior", "modern"], mood: "Ultra-clean, architectural, and serene.", room: "High-end art galleries and modern minimal villas", desc: "Bone White coats primary walls to ensure an expensive, shadow-free look. Muted Charcoal outlines architectural cutouts, and Pure White maximizes ceiling bounce." },
+            { id: 122, name: "Taupe Luxury", colors: ["#7F8C8D", "#F8F9FA", "#1C2833"], hexes: ["#7F8C8D", "#F8F9FA", "#1C2833"], tags: ["interior", "modern"], mood: "Polished, quiet, and contemporary.", room: "Main corridors, master bedrooms, and hotel rooms", desc: "Soft Taupe provides a reliable neutral focus with high-end aesthetic weight. Off-White washes wide spaces cleanly, and Midnight Onyx tracks structural borders." }
+        ];
+
+        // 2. DOM Elements Cache Registry
+        const combosCardsGrid = document.getElementById("combosCardsGrid");
+        const combosFilterBar = document.getElementById("combosFilterBar");
+        const comboModalView = document.getElementById("comboModalView");
+        const comboModalOverlay = document.getElementById("comboModalOverlay");
+        const comboModalCloseBtn = document.getElementById("comboModalCloseBtn");
+
+        // Modal fields
+        const modalPaletteDisplayStrip = document.getElementById("modalPaletteDisplayStrip");
+        const modalComboTitle = document.getElementById("modalComboTitle");
+        const modalComboBadge = document.getElementById("modalComboBadge");
+        const modalComboMood = document.getElementById("modalComboMood");
+        const modalComboUse = document.getElementById("modalComboUse");
+        const modalComboDesc = document.getElementById("modalComboDesc");
+
+        // 3. Grid Renderer Engine
+        function renderCombinations(filterKey = "all") {
+            combosCardsGrid.innerHTML = "";
+
+            const filteredData = filterKey === "all"
+                ? combinationsDatabase
+                : combinationsDatabase.filter(item => item.tags.includes(filterKey));
+
+            filteredData.forEach(combo => {
+                const cardNode = document.createElement("article");
+                cardNode.className = "combo-card";
+
+                // Build up color strip bars code block templates
+                let stripHtml = `<div class="combo-palette-strip">`;
+                combo.colors.forEach(clr => {
+                    stripHtml += `<div class="palette-swatch-block" style="background-color: ${clr};"></div>`;
+                });
+                stripHtml += `</div>`;
+
+                // Build hex display label lists
+                let hexLabelsHtml = `<div class="combo-hex-labels-row">`;
+                combo.hexes.slice(0, 3).forEach(hx => {
+                    hexLabelsHtml += `<span>${hx}</span>`;
+                });
+                hexLabelsHtml += `</div>`;
+
+                // Determine appropriate primary display location marker badge string text
+                const locationText = combo.tags.includes("exterior") ? "Exterior Friendly" : "Interior Recommended";
+
+                cardNode.innerHTML = `
+                <h3 class="combo-card-title">${combo.name}</h3>
+                <span class="combo-card-tag">${locationText}</span>
+                ${stripHtml}
+                ${hexLabelsHtml}
+            `;
+
+                // Interaction Event Hook: Open Popup Modal
+                cardNode.addEventListener("click", () => revealComboModal(combo));
+                combosCardsGrid.appendChild(cardNode);
+            });
+        }
+
+        // 4. Modal Controller Actions
+        function revealComboModal(combo) {
+            modalPaletteDisplayStrip.innerHTML = "";
+
+            combo.colors.forEach((clr, index) => {
+                const block = document.createElement("div");
+                block.className = "modal-swatch-block";
+                block.style.backgroundColor = clr;
+                block.innerHTML = `<span class="modal-swatch-hex-label">${combo.hexes[index]}</span>`;
+                modalPaletteDisplayStrip.appendChild(block);
+            });
+
+            modalComboTitle.textContent = combo.name;
+            modalComboBadge.textContent = combo.tags.includes("exterior") ? "Exterior Friendly" : "Interior Recommended";
+            modalComboMood.textContent = combo.mood;
+            modalComboUse.textContent = combo.room;
+            modalComboDesc.textContent = combo.desc;
+
+            comboModalView.classList.add("modal-open");
+            document.body.style.overflow = "hidden"; // Prevent background page scroll bleed
+        }
+
+        function hideComboModal() {
+            comboModalView.classList.remove("modal-open");
+            document.body.style.overflow = ""; // Restore background page scroll position
+        }
+
+        // 5. Interaction Filters Click Listeners Wireup
+        combosFilterBar.addEventListener("click", (e) => {
+            const clickedFilterBtn = e.target.closest(".combo-filter-btn");
+            if (!clickedFilterBtn) return;
+
+            document.querySelectorAll(".combo-filter-btn").forEach(btn => btn.classList.remove("active-filter"));
+            clickedFilterBtn.classList.add("active-filter");
+
+            const selectedFilterValue = clickedFilterBtn.getAttribute("data-filter");
+            renderCombinations(selectedFilterValue);
+        });
+
+        comboModalCloseBtn.addEventListener("click", hideComboModal);
+        comboModalOverlay.addEventListener("click", hideComboModal);
+
+        // Escape Key Listener to dismiss modal
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") hideComboModal();
+        });
+
+        // Run core setup loading procedure initialization loop
+        renderCombinations("all");
+
+    });
+</script>
+
+</html>

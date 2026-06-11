@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Paints || Paint Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- First sectionn -->
+    <header class="header-wrapper" id="header">
+        <div class="main-navbar">
+
+            <a href="../index.html" class="brand-space">
+                <span class="text-logo"><span class="brand-highlight">Dove</span> Paints</span>
+            </a>
+
+            <div class="nav-and-actions-group">
+                <nav class="nav-navigation" id="navMenu">
+                    <a href="./about.html" class="nav-item">Company Overview</a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">
+                            Products <i class="fa-solid fa-chevron-down drop-icon"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="./product.html?type=interior" class="dropdown-link">Interior Paints</a>
+                            <a href="./product.html?type=exterior" class="dropdown-link">Exterior Paints</a>
+                            <a href="./product.html?type=wood" class="dropdown-link">Wood Coatings</a>
+                            <a href="./product.html?type=metal" class="dropdown-link">Metal Coatings</a>
+                            <a href="./product.html?type=waterproof" class="dropdown-link">Waterproofing</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./product.html?type=all" class="dropdown-link highlight-link">See All Products</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Color Tools <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./calculator.html" class="dropdown-link">Paint Calculator</a>
+                            <a href="./Tips.html" class="dropdown-link">Easy Painting Tips</a>
+                            <a href="./commonProblems.html" class="dropdown-link">Common Paint Problems</a>
+                            <a href="./colors.html" class="dropdown-link">Color overview</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Ideas <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./ideas.html?room=bedroom" class="dropdown-link">Bedroom Ideas</a>
+                            <a href="./ideas.html?room=living" class="dropdown-link">Living Room Ideas</a>
+                            <a href="./ideas.html?room=kitchen" class="dropdown-link">Kitchen Ideas</a>
+                            <a href="./ideas.html?room=bathroom" class="dropdown-link">Bathroom Ideas</a>
+                            <a href="./ideas.html?room=office" class="dropdown-link">Office Ideas</a>
+                            <a href="./ideas.html?room=exterior" class="dropdown-link">Exterior Home Ideas</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html" class="nav-item">Contact</a>
+                </nav>
+
+                <div class="utility-actions">
+                    <a href="#" class="action-pill" id="openConsultationBtn">Consultation</a>
+                    <button class="mobile-burger" id="burgerBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" id="menuOverlay"></div>
+
+
+    <!-- paint calculator -->
+    <div class="paint-calc-component">
+        <div class="calc-inner-box">
+
+            <div class="calc-header">
+                <h3 class="calc-main-title">Paint Requirement Estimator</h3>
+                <p class="calc-subtitle">Input your space dimensions below to compute a mathematically precise volume
+                    estimation of Dove Paints needed for your project.</p>
+            </div>
+
+            <form id="paintCalcForm">
+                <div class="calc-form-grid">
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcHeight">Wall Height (Feet)</label>
+                        <input type="number" id="calcHeight" class="calc-input-field" placeholder="e.g. 10" min="1"
+                            max="50" step="0.1" required>
+                    </div>
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcWidth">Wall Width / Perimeter (Feet)</label>
+                        <input type="number" id="calcWidth" class="calc-input-field" placeholder="e.g. 12" min="1"
+                            max="500" step="0.1" required>
+                    </div>
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcWalls">Number of Walls</label>
+                        <input type="number" id="calcWalls" class="calc-input-field" value="4" min="1" max="20" step="1"
+                            required>
+                    </div>
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcRoomType">Room Type</label>
+                        <select id="calcRoomType" class="calc-select-field">
+                            <option value="bedroom" selected>Bedroom</option>
+                            <option value="living">Living Room</option>
+                            <option value="kitchen">Kitchen</option>
+                            <option value="bathroom">Bathroom</option>
+                            <option value="office">Office</option>
+                            <option value="exterior">Exterior Wall / Outdoor Area</option>
+                        </select>
+                    </div>
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcPaintType">Paint Type</label>
+                        <select id="calcPaintType" class="calc-select-field">
+                            <option value="interior" selected>Interior Premium Finish</option>
+                            <option value="exterior">Exterior Shield Weatherproof</option>
+                        </select>
+                    </div>
+
+                    <div class="calc-form-group">
+                        <label class="calc-input-label" for="calcSurface">Surface Condition</label>
+                        <select id="calcSurface" class="calc-select-field">
+                            <option value="smooth" selected>Smooth (Standard Finished Plaster)</option>
+                            <option value="medium">Medium (Slightly Porous / Drywall Prima)</option>
+                            <option value="rough">Rough (Highly Absorbent Concrete / Raw Brick)</option>
+                        </select>
+                    </div>
+
+                    <div class="calc-form-group full-width-field">
+                        <label class="calc-input-label" for="calcCoats">Number of Coats</label>
+                        <select id="calcCoats" class="calc-select-field">
+                            <option value="1">1 Coat</option>
+                            <option value="2" selected>2 Coats (Recommended for Uniform Color)</option>
+                            <option value="3">3 Coats (Deep Color Transition)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="btnCalculatePaint" class="calc-submit-btn">Calculate Precise Paint
+                    Required</button>
+            </form>
+
+            <div id="calcResultDisplay" class="calc-result-panel">
+                <h4 class="result-panel-title">Calculation Summary</h4>
+                <div class="result-metrics-row">
+                    <div class="metric-card">
+                        <span class="metric-label">Total Surface Area</span>
+                        <strong id="resTotalArea" class="metric-value">0.00 <span class="metric-unit">sq.
+                                ft.</span></strong>
+                    </div>
+                    <div class="metric-card highlighted-metric">
+                        <span class="metric-label">Precise Volume Needed</span>
+                        <strong id="resTotalPaint" class="metric-value">0.00 <span
+                                class="metric-unit">Liters</span></strong>
+                    </div>
+                </div>
+                <div class="result-disclaimer-note">
+                    <strong>Industry Standard Calibration:</strong> This mathematical calculation automatically deducts
+                    a standard **10% allowance** for structural room openings (doors/windows) while maintaining an
+                    explicit **10% anti-waste buffer** to guarantee you never run out of paint mid-application.
+                </div>
+            </div>
+
+            <hr class="calc-divider">
+
+            <div class="calc-guide-section">
+                <h4 class="guide-main-title">How is this calculated?</h4>
+                <p class="guide-body-text">
+                    To isolate total paint volume requirements with structural integrity, our processor models
+                    mathematical boundaries using surface variants. The baseline architectural coverage rate for
+                    standard premium formulations is normalized at **110 square feet per single liter** of paint.
+                </p>
+                <p class="guide-body-text">
+                    When modifying surface criteria options to **Medium** or **Rough**, material friction scaling
+                    multipliers are introduced programmatically ($1.2\times$ and $1.4\times$ absorption indices
+                    respectively). This handles structural anomalies such as brick masonry absorption and porous
+                    concrete variations.
+                </p>
+            </div>
+
+        </div>
+    </div>
+    <!-- footer section -->
+    <footer class="dove-footer">
+
+        <div class="footer-upper-deck">
+            <div class="footer-deck-inner">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Paint Calculator</a></li>
+                        <li><a href="#">Painting Technique</a></li>
+                        <li><a href="#">Common Paint Problems</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Services</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col advisory-col">
+                    <h3>Expert Support</h3>
+                    <div class="advisory-box">
+                        <span class="advisory-title">For Free Advisory</span>
+                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-lower-deck">
+            <div class="footer-deck-inner middle-layout-split">
+                <div class="brand-branding-block">
+                    <div class="logo-area">
+                        <img src="../images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
+                    </div>
+                    <p class="brand-desc">
+                        Established two centuries ago, growing to become one of the world's largest paints
+                        manufacturers. The legacy of Dove Paints in Pakistan runs as deep as the history of the country
+                        itself.
+                    </p>
+                </div>
+
+                <div class="brand-connect-block">
+                    <span class="connect-title">Follow Our Studio</span>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+    <div class="consult-modal-system" id="consultModalSystem">
+        <div class="consult-modal-overlay" id="consultModalOverlay"></div>
+
+        <div class="consult-modal-box">
+            <button class="consult-modal-close" id="closeConsultationBtn">✕</button>
+
+            <div class="consult-modal-header">
+                <h3 class="consult-modal-title">Book a Consultation</h3>
+                <p class="consult-modal-subtitle">Fill the form and our team will contact you soon</p>
+            </div>
+
+            <div class="consult-status-msg" id="consultStatusMsg"></div>
+
+            <form class="consult-form-element" id="consultationForm" novalidate>
+
+                <div class="consult-field-row">
+                    <label for="consultName">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="consultName" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultPhone">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="consultPhone" placeholder="e.g. 0300 1234567">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultEmail">Email Address <span class="optional-label">(Optional)</span></label>
+                        <input type="email" id="consultEmail" placeholder="e.g. name@example.com">
+                    </div>
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultCity">City <span class="required-star">*</span></label>
+                        <input type="text" id="consultCity" placeholder="e.g. Islamabad">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultService">Service Type <span class="required-star">*</span></label>
+                        <select id="consultService">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="interior">Interior Painting</option>
+                            <option value="exterior">Exterior Painting</option>
+                            <option value="waterproofing">Waterproofing</option>
+                            <option value="wood">Wood Coating</option>
+                            <option value="metal">Metal Coating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consult-field-row">
+                    <label for="consultMessage">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="consultMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                </div>
+
+                <button type="submit" class="consult-submit-btn">Send Request</button>
+            </form>
+
+            <div class="consult-modal-footer">
+                <p class="response-note">🕒 We usually respond within 24 hours</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script src="../consultForm.js"></script>
+<script src="./product.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const calcForm = document.getElementById("paintCalcForm");
+        const resultPanel = document.getElementById("calcResultDisplay");
+
+        const BASE_COVERAGE_PER_LITER = 110; // sq ft per liter
+        const OPENING_DEDUCTION_INDEX = 0.10; // 10%
+        const SAFETY_BUFFER_MULTIPLIER = 1.10; // 10% buffer
+
+        const surfaceMultipliers = {
+            smooth: 1.0,
+            medium: 1.2,
+            rough: 1.4
+        };
+
+        if (calcForm) {
+            calcForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const height = parseFloat(document.getElementById("calcHeight").value) || 0;
+                const width = parseFloat(document.getElementById("calcWidth").value) || 0;
+                const wallsCount = parseInt(document.getElementById("calcWalls").value, 10) || 1;
+                const coatsCount = parseInt(document.getElementById("calcCoats").value, 10) || 1;
+                const surfaceCondition = document.getElementById("calcSurface").value;
+
+                if (height <= 0 || width <= 0 || wallsCount <= 0) {
+                    alert("Invalid input values");
+                    return;
+                }
+
+                // STEP 1: Gross area
+                const grossArea = height * width * wallsCount;
+
+                // STEP 2: Deduct openings ONCE
+                const netArea = grossArea * (1 - OPENING_DEDUCTION_INDEX);
+
+                // STEP 3: Apply coats
+                const coatedArea = netArea * coatsCount;
+
+                // STEP 4: Surface absorption
+                const absorptionFactor = surfaceMultipliers[surfaceCondition] || 1.0;
+
+                // STEP 5: Convert to liters
+                const baseLiters = (coatedArea * absorptionFactor) / BASE_COVERAGE_PER_LITER;
+
+                // STEP 6: FINAL safety buffer (ONLY ONCE AT END)
+                const finalLiters = baseLiters * SAFETY_BUFFER_MULTIPLIER;
+
+                // OUTPUT (IMPORTANT: area should NOT include coats)
+                document.getElementById("resTotalArea").innerHTML =
+                    `${netArea.toFixed(2)} <span class="metric-unit">sq. ft.</span>`;
+
+                document.getElementById("resTotalPaint").innerHTML =
+                    `${finalLiters.toFixed(2)} <span class="metric-unit">Liters</span>`;
+
+                resultPanel.classList.add("panel-active");
+
+                if (window.innerWidth <= 576) {
+                    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        }
+    });
+</script>
+
+</html>

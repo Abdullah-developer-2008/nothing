@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Paints || Ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- First sectionn -->
+     <header class="header-wrapper" id="header">
+        <div class="main-navbar">
+
+            <a href="../index.html" class="brand-space">
+                <span class="text-logo"><span class="brand-highlight">Dove</span> Paints</span>
+            </a>
+
+            <div class="nav-and-actions-group">
+                <nav class="nav-navigation" id="navMenu">
+                    <a href="./about.html" class="nav-item">Company Overview</a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">
+                            Products <i class="fa-solid fa-chevron-down drop-icon"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="./product.html?type=interior" class="dropdown-link">Interior Paints</a>
+                            <a href="./product.html?type=exterior" class="dropdown-link">Exterior Paints</a>
+                            <a href="./product.html?type=wood" class="dropdown-link">Wood Coatings</a>
+                            <a href="./product.html?type=metal" class="dropdown-link">Metal Coatings</a>
+                            <a href="./product.html?type=waterproof" class="dropdown-link">Waterproofing</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./product.html?type=all" class="dropdown-link highlight-link">See All Products</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Color Tools <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./calculator.html" class="dropdown-link">Paint Calculator</a>
+                            <a href="./Tips.html" class="dropdown-link">Easy Painting Tips</a>
+                            <a href="./commonProblems.html" class="dropdown-link">Common Paint Problems</a>
+                            <a href="./colors.html" class="dropdown-link">Color overview</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Ideas <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./ideas.html?room=bedroom" class="dropdown-link">Bedroom Ideas</a>
+                            <a href="./ideas.html?room=living" class="dropdown-link">Living Room Ideas</a>
+                            <a href="./ideas.html?room=kitchen" class="dropdown-link">Kitchen Ideas</a>
+                            <a href="./ideas.html?room=bathroom" class="dropdown-link">Bathroom Ideas</a>
+                            <a href="./ideas.html?room=office" class="dropdown-link">Office Ideas</a>
+                            <a href="./ideas.html?room=exterior" class="dropdown-link">Exterior Home Ideas</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html" class="nav-item">Contact</a>
+                </nav>
+
+                <div class="utility-actions">
+                    <a href="#" class="action-pill" id="openConsultationBtn">Consultation</a>
+                    <button class="mobile-burger" id="burgerBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-overlay" id="menuOverlay"></div>
+
+
+    <section class="room-ideas-section" id="colors-room-ideas">
+        <div class="ideas-container">
+
+            <div class="ideas-section-header">
+                <h2 class="ideas-main-heading">Room Painting Ideas</h2>
+                <p class="ideas-sub-description">Explore beautiful and inspiring paint ideas for every room</p>
+            </div>
+
+            <div class="ideas-tabs-row" id="ideasTabsRow">
+                <button class="idea-tab-btn active-idea-tab" data-category="all">All Ideas</button>
+                <button class="idea-tab-btn" data-category="bedroom">Bedroom Ideas</button>
+                <button class="idea-tab-btn" data-category="living">Living Room Ideas</button>
+                <button class="idea-tab-btn" data-category="drawing">Drawing Room Ideas</button>
+                <button class="idea-tab-btn" data-category="kitchen">Kitchen Ideas</button>
+                <button class="idea-tab-btn" data-category="bathroom">Bathroom Ideas</button>
+                <button class="idea-tab-btn" data-category="office">Office Ideas</button>
+                <button class="idea-tab-btn" data-category="exterior">Exterior Ideas</button>
+            </div>
+
+            <div class="ideas-display-showroom">
+                <div class="ideas-cards-grid" id="ideasCardsGrid">
+                </div>
+            </div>
+
+            <div class="ideas-section-watermark">Dove Paints</div>
+
+        </div>
+
+        <div class="idea-detail-modal" id="ideaDetailModal">
+            <div class="idea-modal-overlay" id="ideaModalOverlay"></div>
+            <div class="idea-modal-container">
+                <button class="idea-modal-close" id="ideaModalCloseBtn" aria-label="Close modal">✕</button>
+
+                <div class="idea-modal-img-frame">
+                    <img src="" id="modalIdeaImg" alt="Room Setup Large Preview">
+                </div>
+
+                <div class="idea-modal-content">
+                    <div class="idea-modal-header-line">
+                        <h3 class="idea-modal-title" id="modalIdeaTitle">Room Scheme Name</h3>
+                        <span class="idea-modal-mood-badge" id="modalIdeaMood">Mood Type</span>
+                    </div>
+
+                    <hr class="idea-modal-divider">
+
+                    <div class="idea-modal-info-item">
+                        <h4>Suggested Paint Colors</h4>
+                        <p id="modalIdeaColors" class="modal-highlighted-colors">Color + Pair</p>
+                    </div>
+
+                    <div class="idea-modal-info-item">
+                        <h4>About This Design</h4>
+                        <p id="modalIdeaDesc">Simple explanation text block goes here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- footer section -->
+    <footer class="dove-footer">
+
+        <div class="footer-upper-deck">
+            <div class="footer-deck-inner">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Paint Calculator</a></li>
+                        <li><a href="#">Painting Technique</a></li>
+                        <li><a href="#">Common Paint Problems</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Services</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col advisory-col">
+                    <h3>Expert Support</h3>
+                    <div class="advisory-box">
+                        <span class="advisory-title">For Free Advisory</span>
+                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-lower-deck">
+            <div class="footer-deck-inner middle-layout-split">
+                <div class="brand-branding-block">
+                    <div class="logo-area">
+                        <img src="../images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
+                    </div>
+                    <p class="brand-desc">
+                        Established two centuries ago, growing to become one of the world's largest paints
+                        manufacturers. The legacy of Dove Paints in Pakistan runs as deep as the history of the country
+                        itself.
+                    </p>
+                </div>
+
+                <div class="brand-connect-block">
+                    <span class="connect-title">Follow Our Studio</span>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <div class="consult-modal-system" id="consultModalSystem">
+        <div class="consult-modal-overlay" id="consultModalOverlay"></div>
+
+        <div class="consult-modal-box">
+            <button class="consult-modal-close" id="closeConsultationBtn">✕</button>
+
+            <div class="consult-modal-header">
+                <h3 class="consult-modal-title">Book a Consultation</h3>
+                <p class="consult-modal-subtitle">Fill the form and our team will contact you soon</p>
+            </div>
+
+            <div class="consult-status-msg" id="consultStatusMsg"></div>
+
+            <form class="consult-form-element" id="consultationForm" novalidate>
+
+                <div class="consult-field-row">
+                    <label for="consultName">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="consultName" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultPhone">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="consultPhone" placeholder="e.g. 0300 1234567">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultEmail">Email Address <span class="optional-label">(Optional)</span></label>
+                        <input type="email" id="consultEmail" placeholder="e.g. name@example.com">
+                    </div>
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultCity">City <span class="required-star">*</span></label>
+                        <input type="text" id="consultCity" placeholder="e.g. Islamabad">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultService">Service Type <span class="required-star">*</span></label>
+                        <select id="consultService">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="interior">Interior Painting</option>
+                            <option value="exterior">Exterior Painting</option>
+                            <option value="waterproofing">Waterproofing</option>
+                            <option value="wood">Wood Coating</option>
+                            <option value="metal">Metal Coating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consult-field-row">
+                    <label for="consultMessage">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="consultMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                </div>
+
+                <button type="submit" class="consult-submit-btn">Send Request</button>
+            </form>
+
+            <div class="consult-modal-footer">
+                <p class="response-note">🕒 We usually respond within 24 hours</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script src="../consultForm.js"></script>
+<script src="./ideas.js"></script>
+<script src="./product.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // 1. Curated Room Ideas Structural Database Matrix
+        const ideasDatabase = [
+
+            {
+                title: "Soft Beige Bedroom",
+                category: "all",
+                roomType: "bedroom",
+                tag: "Calm",
+                combo: "Soft Beige + Linen White",
+                mood: "Relaxing",
+                img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=600",
+                desc: "A cozy and warm setting using soft earthy shades. Perfect for rooms that get plenty of evening sunlight."
+            },
+            {
+                title: "Modern Blue Bedroom",
+                category: "all",
+                roomType: "bedroom",
+                tag: "Modern",
+                combo: "Classic Navy + Ice White",
+                mood: "Fresh",
+                img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=600",
+                desc: "A deep blue feature wall positioned directly behind the bed frame to add depth and style to the space."
+            },
+            {
+                title: "Sage Sanctuary Sleep",
+                category: "all",
+                roomType: "bedroom",
+                tag: "Trending",
+                combo: "Sage Green + Warm Cream",
+                mood: "Calm",
+                img: "https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=600",
+                desc: "Brings a peaceful touch of nature indoors. Helps make small sleeping spaces feel restful and quiet."
+            },
+            {
+                title: "Minimalist Light Grey",
+                category: "all",
+                roomType: "bedroom",
+                tag: "Elegant",
+                combo: "Pebble Grey + Pure White",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&q=80&w=600",
+                desc: "A clean, simple design that reflects natural morning light beautifully throughout the room."
+            },
+
+            // ====== LIVING ROOM INTERIORS ======
+            {
+                title: "Warm Cozy Living Space",
+                category: "all",
+                roomType: "living",
+                tag: "Trending",
+                combo: "Almond Greige + Soft Brown",
+                mood: "Warm",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=600",
+                desc: "An inviting design built around family common walls. Works beautifully with linen sofas and wood decorations."
+            },
+            {
+                title: "Slate Minimalist Lounge",
+                category: "all",
+                roomType: "living",
+                tag: "Modern",
+                combo: "Slate Grey + Pure White",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=600",
+                desc: "A sophisticated high-contrast design layout. Ideal for highlighting large windows and open views."
+            },
+            {
+                title: "Olive Heritage Room",
+                category: "all",
+                roomType: "living",
+                tag: "Elegant",
+                combo: "Olive Green + Cream Honey",
+                mood: "Classic",
+                img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=600",
+                desc: "A rich historic shade theme that gives family rooms a cozy, high-quality look."
+            },
+            {
+                title: "Muted Ochre Accent",
+                category: "all",
+                roomType: "living",
+                tag: "Calm",
+                combo: "Soft Mustard + Off-White",
+                mood: "Bright",
+                img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=80&w=600",
+                desc: "Adds a soft, cheerful touch of color without overwhelming the quiet atmosphere of the room."
+            },
+
+            // ====== DRAWING ROOM INTERIORS ======
+            {
+                title: "Royal Velvet Arch",
+                category: "all",
+                roomType: "drawing",
+                tag: "Elegant",
+                combo: "Deep Burgundy + Ivory Silk",
+                mood: "Luxury",
+                img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=600",
+                desc: "An upscale design style tailored for hosting guests. Pairs beautifully with gold accent lighting and trim pieces."
+            },
+            {
+                title: "Classic Forest Panel",
+                category: "all",
+                roomType: "drawing",
+                tag: "Trending",
+                combo: "Hunter Green + Off-White",
+                mood: "Classic",
+                img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=600",
+                desc: "Gives a rich, traditional look to decorative trim frames and main walls."
+            },
+            {
+                title: "Urban Taupe Salon",
+                category: "all",
+                roomType: "drawing",
+                tag: "Modern",
+                combo: "Soft Taupe + Almond Milk",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=600",
+                desc: "A clean, professional design that makes formal drawing rooms feel open and spacious."
+            },
+            {
+                title: "Champagne Glow",
+                category: "all",
+                roomType: "drawing",
+                tag: "Calm",
+                combo: "Pale Peach + Classic White",
+                mood: "Warm",
+                img: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=600",
+                desc: "A light, welcoming color choice that stays bright under both daytime sun and indoor lamps."
+            },
+
+            // ====== KITCHEN INTERIORS ======
+            {
+                title: "Clean Crisp Cookery",
+                category: "all",
+                roomType: "kitchen",
+                tag: "Modern",
+                combo: "Pure White + Slate Industrial",
+                mood: "Fresh",
+                img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600",
+                desc: "A bright, clean layout built for family cooking spaces. Keeps surfaces looking sharp and tidy."
+            },
+            {
+                title: "Mint Counter Accent",
+                category: "all",
+                roomType: "kitchen",
+                tag: "Trending",
+                combo: "Mint Foam + Classic Off-White",
+                mood: "Calm",
+                img: "https://images.unsplash.com/photo-1565183997392-2f6f122e5912?auto=format&fit=crop&q=80&w=600",
+                desc: "A refreshing look for kitchen spaces that brings a clean, airy feel to cabinet backdrops."
+            },
+            {
+                title: "Charcoal Bistro",
+                category: "all",
+                roomType: "kitchen",
+                tag: "Elegant",
+                combo: "Midnight Onyx + Warm Wood Tone",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&q=80&w=600",
+                desc: "A stylish dark theme that emphasizes open metal shelving and modern concrete floors."
+            },
+            {
+                title: "Sunny Morning Bistro",
+                category: "all",
+                roomType: "kitchen",
+                tag: "Calm",
+                combo: "Banana Cream + Linen White",
+                mood: "Bright",
+                img: "https://images.unsplash.com/photo-1539922980492-38b66729f988?auto=format&fit=crop&q=80&w=600",
+                desc: "A soft yellow theme designed to make morning dining corners feel bright and sunny."
+            },
+
+            // ====== BATHROOM INTERIORS ======
+            {
+                title: "Spa Seafoam Escape",
+                category: "all",
+                roomType: "bathroom",
+                tag: "Calm",
+                combo: "Soft Turquoise + Ice Tint",
+                mood: "Fresh",
+                img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=600",
+                desc: "A cool, watery color choice that transforms simple household bathrooms into a relaxing, spa-like escape."
+            },
+            {
+                title: "Terrazzo Grey Wash",
+                category: "all",
+                roomType: "bathroom",
+                tag: "Modern",
+                combo: "Urban Slate + Pure White",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600",
+                desc: "A clean, modern design that balances beautifully with silver chrome bathroom fittings."
+            },
+            {
+                title: "Blush Powder Room",
+                category: "all",
+                roomType: "bathroom",
+                tag: "Trending",
+                combo: "Rose Whisper + Classic White",
+                mood: "Warm",
+                img: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=600",
+                desc: "A soft, flattering pastel tone that works best around mirrors and secondary lighting areas."
+            },
+            {
+                title: "Deep Ink Wetroom",
+                category: "all",
+                roomType: "bathroom",
+                tag: "Elegant",
+                combo: "Abyss Blue + Marble White",
+                mood: "Luxury",
+                img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&q=80&w=600",
+                desc: "A deep navy-black color scheme that matches seamlessly with modern white porcelain fixtures."
+            },
+
+            // ====== OFFICE INTERIORS ======
+            {
+                title: "Deep Focus Workspace",
+                category: "all",
+                roomType: "office",
+                tag: "Elegant",
+                combo: "Classic Navy + Pebble Grey",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600",
+                desc: "A structured, business-ready look designed to keep you focused during long video calls and work sessions."
+            },
+            {
+                title: "Creative Sage Studio",
+                category: "all",
+                roomType: "office",
+                tag: "Trending",
+                combo: "Sage Tint + Linen Fabric",
+                mood: "Calm",
+                img: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=600",
+                desc: "A gentle, anti-stress workspace design that helps reduce eye strain during screen work."
+            },
+            {
+                title: "Bright Minimal Desk",
+                category: "all",
+                roomType: "office",
+                tag: "Modern",
+                combo: "Classic Off-White + Black Rails",
+                mood: "Fresh",
+                img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=600",
+                desc: "A spacious, open white-tint design template suited for small tech startups and writing setups."
+            },
+            {
+                title: "Earthy Amber Studio",
+                category: "all",
+                roomType: "office",
+                tag: "Calm",
+                combo: "Autumn Amber + Dark Brown",
+                mood: "Warm",
+                img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=600",
+                desc: "A rich golden background style tailored for architects and creative design offices."
+            },
+
+            // ====== EXTERIOR SURFACES ======
+            {
+                title: "Modern Nordic Villa",
+                category: "all",
+                roomType: "exterior",
+                tag: "Modern",
+                combo: "Graphite Core + Cedar Wood",
+                mood: "Modern",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600",
+                desc: "A premium weatherproof charcoal option that pairs beautifully with wood-plank decorative elements."
+            },
+            {
+                title: "Tuscan Sun Facade",
+                category: "all",
+                roomType: "all", // Fallback variant
+                roomType: "exterior",
+                tag: "Classic",
+                combo: "Terracotta Clay + Cream Honey",
+                mood: "Warm",
+                img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600",
+                desc: "A warm earthy look that handles dust exceptionally well, perfect for large sunny lawns and brick porches."
+            },
+            {
+                title: "Coastal Gray Estate",
+                category: "all",
+                roomType: "exterior",
+                tag: "Elegant",
+                combo: "Pebble Grey + Pure White Trims",
+                mood: "Fresh",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600",
+                desc: "A timeless light gray scheme with bright white window borders that instantly boosts your home's curb appeal."
+            }, {
+                title: "Suburban Olive Cottage",
+                category: "all",
+                roomType: "exterior",
+                tag: "Trending",
+                combo: "Olive Grove + Warm Sand Tint",
+                mood: "Calm",
+                img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&q=80&w=600",
+                desc: "An organic green design layout that blends your home's exterior walls seamlessly into gardens and trees."
+            },
+            // ====== BEDROOM CATEGORY ======
+            { title: "Soft Beige Bedroom", category: "bedroom", tag: "Calm", combo: "Soft Beige + Linen White", mood: "Relaxing", img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=600", desc: "A cozy and warm setting using soft earthy shades. Perfect for rooms that get plenty of evening sunlight." },
+            { title: "Modern Blue Bedroom", category: "bedroom", tag: "Modern", combo: "Classic Navy + Ice White", mood: "Fresh", img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=600", desc: "A deep blue feature wall positioned directly behind the bed frame to add depth and style to the space." },
+            { title: "Sage Sanctuary Sleep", category: "bedroom", tag: "Trending", combo: "Sage Green + Warm Cream", mood: "Calm", img: "https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=600", desc: "Brings a peaceful touch of nature indoors. Helps make small sleeping spaces feel restful and quiet." },
+            { title: "Minimalist Light Grey", category: "bedroom", tag: "Elegant", combo: "Pebble Grey + Pure White", mood: "Modern", img: "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&q=80&w=600", desc: "A clean, simple design that reflects natural morning light beautifully throughout the room." },
+
+            // ====== LIVING ROOM CATEGORY ======
+            { title: "Warm Cozy Living Space", category: "living", tag: "Trending", combo: "Almond Greige + Soft Brown", mood: "Warm", img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=600", desc: "An inviting design built around family common walls. Works beautifully with linen sofas and wood decorations." },
+            { title: "Slate Minimalist Lounge", category: "living", tag: "Modern", combo: "Slate Grey + Pure White", mood: "Modern", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=600", desc: "A sophisticated high-contrast design layout. Ideal for highlighting large windows and open views." },
+            { title: "Olive Heritage Room", category: "living", tag: "Elegant", combo: "Olive Green + Cream Honey", mood: "Classic", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=600", desc: "A rich historic shade theme that gives family rooms a cozy, high-quality look." },
+            { title: "Muted Ochre Accent", category: "living", tag: "Calm", combo: "Soft Mustard + Off-White", mood: "Bright", img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=80&w=600", desc: "Adds a soft, cheerful touch of color without overwhelming the quiet atmosphere of the room." },
+
+            // ====== DRAWING ROOM CATEGORY ======
+            { title: "Royal Velvet Arch", category: "drawing", tag: "Elegant", combo: "Deep Burgundy + Ivory Silk", mood: "Luxury", img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=600", desc: "An upscale design style tailored for hosting guests. Pairs beautifully with gold accent lighting and trim pieces." },
+            { title: "Classic Forest Panel", category: "drawing", tag: "Trending", combo: "Hunter Green + Off-White", mood: "Classic", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=600", desc: "Gives a rich, traditional look to decorative trim frames and main walls." },
+            { title: "Urban Taupe Salon", category: "drawing", tag: "Modern", combo: "Soft Taupe + Almond Milk", mood: "Modern", img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=600", desc: "A clean, professional design that makes formal drawing rooms feel open and spacious." },
+            { title: "Champagne Glow", category: "drawing", tag: "Calm", combo: "Pale Peach + Classic White", mood: "Warm", img: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=600", desc: "A light, welcoming color choice that stays bright under both daytime sun and indoor lamps." },
+
+            // ====== KITCHEN CATEGORY ======
+            { title: "Clean Crisp Cookery", category: "kitchen", tag: "Modern", combo: "Pure White + Slate Industrial", mood: "Fresh", img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600", desc: "A bright, clean layout built for family cooking spaces. Keeps surfaces looking sharp and tidy." },
+            { title: "Mint Counter Accent", category: "kitchen", tag: "Trending", combo: "Mint Foam + Classic Off-White", mood: "Calm", img: "https://images.unsplash.com/photo-1565183997392-2f6f122e5912?auto=format&fit=crop&q=80&w=600", desc: "A refreshing look for kitchen spaces that brings a clean, airy feel to cabinet backdrops." },
+            { title: "Charcoal Bistro", category: "kitchen", tag: "Elegant", combo: "Midnight Onyx + Warm Wood Tone", mood: "Modern", img: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&q=80&w=600", desc: "A stylish dark theme that emphasizes open metal shelving and modern concrete floors." },
+            { title: "Sunny Morning Bistro", category: "kitchen", tag: "Calm", combo: "Banana Cream + Linen White", mood: "Bright", img: "https://images.unsplash.com/photo-1539922980492-38b66729f988?auto=format&fit=crop&q=80&w=600", desc: "A soft yellow theme designed to make morning dining corners feel bright and sunny." },
+
+            // ====== BATHROOM CATEGORY ======
+            { title: "Spa Seafoam Escape", category: "bathroom", tag: "Calm", combo: "Soft Turquoise + Ice Tint", mood: "Fresh", img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=600", desc: "A cool, watery color choice that transforms simple household bathrooms into a relaxing, spa-like escape." },
+            { title: "Terrazzo Grey Wash", category: "bathroom", tag: "Modern", combo: "Urban Slate + Pure White", mood: "Modern", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600", desc: "A clean, modern design that balances beautifully with silver chrome bathroom fittings." },
+            { title: "Blush Powder Room", category: "bathroom", tag: "Trending", combo: "Rose Whisper + Classic White", mood: "Warm", img: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=600", desc: "A soft, flattering pastel tone that works best around mirrors and secondary lighting areas." },
+            { title: "Deep Ink Wetroom", category: "bathroom", tag: "Elegant", combo: "Abyss Blue + Marble White", mood: "Luxury", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&q=80&w=600", desc: "A deep navy-black color scheme that matches seamlessly with modern white porcelain fixtures." },
+
+            // ====== OFFICE CATEGORY ======
+            { title: "Deep Focus Workspace", category: "office", tag: "Elegant", combo: "Classic Navy + Pebble Grey", mood: "Modern", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600", desc: "A structured, business-ready look designed to keep you focused during long video calls and work sessions." },
+            { title: "Creative Sage Studio", category: "office", tag: "Trending", combo: "Sage Tint + Linen Fabric", mood: "Calm", img: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=600", desc: "A gentle, anti-stress workspace design that helps reduce eye strain during screen work." },
+            { title: "Bright Minimal Desk", category: "office", tag: "Modern", combo: "Classic Off-White + Black Rails", mood: "Fresh", img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=600", desc: "A spacious, open white-tint design template suited for small tech startups and writing setups." },
+            { title: "Earthy Amber Studio", category: "office", tag: "Calm", combo: "Autumn Amber + Dark Brown", mood: "Warm", img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=600", desc: "A rich golden background style tailored for architects and creative design offices." },
+
+            // ====== EXTERIOR CATEGORY ======
+            { title: "Modern Nordic Villa", category: "exterior", tag: "Modern", combo: "Graphite Core + Cedar Wood", mood: "Modern", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600", desc: "A premium weatherproof charcoal option that pairs beautifully with wood-plank decorative elements." },
+            { title: "Tuscan Sun Facade", category: "exterior", tag: "Classic", combo: "Terracotta Clay + Cream Honey", mood: "Warm", img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600", desc: "A warm earthy look that handles dust exceptionally well, perfect for large sunny lawns and brick porches." },
+            { title: "Coastal Gray Estate", category: "exterior", tag: "Elegant", combo: "Pebble Grey + Pure White Trims", mood: "Fresh", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600", desc: "A timeless light gray scheme with bright white window borders that instantly boosts your home's curb appeal." },
+            { title: "Suburban Olive Cottage", category: "exterior", tag: "Trending", combo: "Olive Grove + Warm Sand Tint", mood: "Calm", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&q=80&w=600", desc: "An organic green design layout that blends your home's exterior walls seamlessly into gardens and trees." }
+        ];
+
+        // 2. DOM Elements Cache Registry
+        const ideasCardsGrid = document.getElementById("ideasCardsGrid");
+        const ideasTabsRow = document.getElementById("ideasTabsRow");
+        const ideaTabButtons = document.querySelectorAll(".idea-tab-btn");
+
+        // Modal view elements
+        const ideaDetailModal = document.getElementById("ideaDetailModal");
+        const ideaModalOverlay = document.getElementById("ideaModalOverlay");
+        const ideaModalCloseBtn = document.getElementById("ideaModalCloseBtn");
+
+        const modalIdeaImg = document.getElementById("modalIdeaImg");
+        const modalIdeaTitle = document.getElementById("modalIdeaTitle");
+        const modalIdeaMood = document.getElementById("modalIdeaMood");
+        const modalIdeaColors = document.getElementById("modalIdeaColors");
+        const modalIdeaDesc = document.getElementById("modalIdeaDesc");
+
+        // 3. Render Engine Loop
+        function renderCategory(categoryKey) {
+            // Fade out grid slightly for a smooth transition phase effect
+            ideasCardsGrid.style.opacity = "0.3";
+
+            setTimeout(() => {
+                ideasCardsGrid.innerHTML = "";
+
+                const selectedItems = ideasDatabase.filter(idea => idea.category === categoryKey);
+
+                selectedItems.forEach(item => {
+                    const cardNode = document.createElement("article");
+                    cardNode.className = "idea-card";
+                    cardNode.innerHTML = `
+                    <div class="idea-img-frame">
+                        <img src="${item.img}" alt="${item.title}" class="idea-actual-img" loading="lazy">
+                        <span class="idea-card-tag">${item.tag}</span>
+                    </div>
+                    <div class="idea-meta-box">
+                        <h3 class="idea-room-title">${item.title}</h3>
+                        <p class="idea-room-desc">${item.desc}</p>
+                        <div class="idea-colors-footer">
+                            <span class="idea-colors-label">Suggested Paint</span>
+                            <span class="idea-colors-value">${item.combo}</span>
+                        </div>
+                    </div>
+                `;
+
+                    // Attach individual popup item reveal listeners
+                    cardNode.addEventListener("click", () => showIdeaModal(item));
+                    ideasCardsGrid.appendChild(cardNode);
+                });
+
+                ideasCardsGrid.style.opacity = "1";
+            }, 150);
+        }
+
+        // 4. Modal Window Controller
+        function showIdeaModal(item) {
+            modalIdeaImg.src = item.img;
+            modalIdeaImg.alt = item.title;
+            modalIdeaTitle.textContent = item.title;
+            modalIdeaMood.textContent = `${item.mood} Mood Profile`;
+            modalIdeaColors.textContent = item.combo;
+            modalIdeaDesc.textContent = item.desc;
+
+            ideaDetailModal.classList.add("modal-visible");
+            document.body.style.overflow = "hidden"; // Prevent page scroll bleed-through
+        }
+
+        function dismissIdeaModal() {
+            ideaDetailModal.classList.remove("modal-visible");
+            document.body.style.overflow = ""; // Restore scrolling behavior
+        }
+
+        // 5. Click Tab Actions Wireup
+        ideasTabsRow.addEventListener("click", (e) => {
+            const clickedTab = e.target.closest(".idea-tab-btn");
+            if (!clickedTab) return;
+
+            // Switch highlight statuses
+            ideaTabButtons.forEach(btn => btn.classList.remove("active-idea-tab"));
+            clickedTab.classList.add("active-idea-tab");
+
+            const categoryValue = clickedTab.getAttribute("data-category");
+            renderCategory(categoryValue);
+        });
+
+        // Close buttons configurations 
+        ideaModalCloseBtn.addEventListener("click", dismissIdeaModal);
+        ideaModalOverlay.addEventListener("click", dismissIdeaModal);
+
+        // Escape Key Modal Dismissal
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") dismissIdeaModal();
+        });
+
+        // Run baseline initial render loop setup tracking "Bedroom" on entry
+        renderCategory("bedroom");
+    });
+</script>
+
+</html>

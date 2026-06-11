@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+frontend/node_modules/ # Just in case you initialize npm in the frontend later
+
+# Environment variables / Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Operating System Logs
+.DS_Store
+Thumbs.db

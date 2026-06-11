@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Paints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="header-wrapper" id="header">
+        <div class="main-navbar">
+
+            <a href="../index.html" class="brand-space">
+                <span class="text-logo"><span class="brand-highlight">Dove</span> Paints</span>
+            </a>
+
+            <div class="nav-and-actions-group">
+                <nav class="nav-navigation" id="navMenu">
+                    <a href="./pages/about.html" class="nav-item">Company Overview</a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">
+                            Products <i class="fa-solid fa-chevron-down drop-icon"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="./pages/product.html?type=interior" class="dropdown-link">Interior Paints</a>
+                            <a href="./pages/product.html?type=exterior" class="dropdown-link">Exterior Paints</a>
+                            <a href="./pages/product.html?type=wood" class="dropdown-link">Wood Coatings</a>
+                            <a href="./pages/product.html?type=metal" class="dropdown-link">Metal Coatings</a>
+                            <a href="./pages/product.html?type=waterproof" class="dropdown-link">Waterproofing</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./pages/product.html?type=all" class="dropdown-link highlight-link">See All
+                                Products</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Color Tools <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./pages/calculator.html" class="dropdown-link">Paint Calculator</a>
+                            <a href="./pages/Tips.html" class="dropdown-link">Easy Painting Tips</a>
+                            <a href="./pages/commonProblems.html" class="dropdown-link">Common Paint Problems</a>
+                            <a href="./pages/colors.html" class="dropdown-link">Color overview</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Ideas <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./pages/ideas.html?room=bedroom" class="dropdown-link">Bedroom Ideas</a>
+                            <a href="./pages/ideas.html?room=living" class="dropdown-link">Living Room Ideas</a>
+                            <a href="./pages/ideas.html?room=kitchen" class="dropdown-link">Kitchen Ideas</a>
+                            <a href="./pages/ideas.html?room=bathroom" class="dropdown-link">Bathroom Ideas</a>
+                            <a href="./pages/ideas.html?room=office" class="dropdown-link">Office Ideas</a>
+                            <a href="./pages/ideas.html?room=exterior" class="dropdown-link">Exterior Home Ideas</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html" class="nav-item">Contact</a>
+                </nav>
+
+                <div class="utility-actions">
+                    <a href="#" class="action-pill" id="openConsultationBtn">Consultation</a>
+                    <button class="mobile-burger" id="burgerBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-overlay" id="menuOverlay"></div>
+
+    <!-- second section -->
+    <main class="immersive-canvas">
+        <div id="paintOverlay" class="paint-overlay"></div>
+
+        <div class="mesh-glow-field">
+            <div class="aurora-blur aurora-1"></div>
+            <div class="aurora-blur aurora-2"></div>
+        </div>
+
+        <div class="showcase-grid">
+            <div class="narrative-block">
+                <div id="loopIndicator" class="editorial-badge">
+                    <span></span> Active Collection
+                </div>
+
+                <h2 class="hero-title">
+                    Architectural Depth
+                    <br>
+                    <em>For High-End Spaces</em>
+                </h2>
+
+                <p class="hero-description">
+                    Immerse your environment in luxury coatings designed to refract light dynamically.
+                    Experience structural matte and texture scaling tailored for modern masterworks.
+                </p>
+
+                <div class="capsule-wrapper">
+                    <span class="capsule-title">Active Light Profile</span>
+                    <div class="capsule-container">
+                        <button class="capsule-btn active" data-profile="obsidian">
+                            <span style="background:#E29578;"></span>
+                            <label>Obsidian Amber</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="emerald">
+                            <span style="background:#52796F;"></span>
+                            <label>Nordic Sage</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="monaco">
+                            <span style="background:#4A5759;"></span>
+                            <label>Monaco Slate</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="yellow">
+                            <span style="background:#EEFF00;"></span>
+                            <label>Yellow Gold</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="red">
+                            <span style="background:#940000;"></span>
+                            <label>Crimson Red</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="pink">
+                            <span style="background:#ff34dd;"></span>
+                            <label>Royal Pink</label>
+                        </button>
+                        <button class="capsule-btn" data-profile="blue">
+                            <span style="background:#002975;"></span>
+                            <label>Royal Blue</label>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <!-- third section -->
+    <!-- Architectural Mediums Formulations Section -->
+    <section class="formulations-section">
+        <div class="section-header">
+            <div class="editorial-badge"><span></span>Studio Systems</div>
+            <h3>Architectural Mediums</h3>
+            <p>Explore our carefully segmented chemical configurations engineered specifically for premium applications,
+                protective depth, and light refraction control.</p>
+        </div>
+
+        <div class="formulations-grid">
+            <!-- Card 1 -->
+            <a href="#" class="formulation-card">
+                <div class="card-image-lens">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80"
+                        alt="Premium Living Space Application">
+                    <div class="lens-overlay"></div>
+                </div>
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="card-title">Decorative Formulations</div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">Matte & Satin</span>
+                    <div class="card-action-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="#" class="formulation-card">
+                <div class="card-image-lens">
+                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"
+                        alt="Specular Automotive Refraction">
+                    <div class="lens-overlay"></div>
+                </div>
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <div class="card-title">Specular Automotive</div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">Gloss & Carbon</span>
+                    <div class="card-action-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="#" class="formulation-card">
+                <div class="card-image-lens">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80"
+                        alt="Industrial Shield Application">
+                    <div class="lens-overlay"></div>
+                </div>
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <div class="card-title">Industrial Shields</div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">Protective Core</span>
+                    <div class="card-action-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="#" class="formulation-card">
+                <div class="card-image-lens">
+                    <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=600&q=80"
+                        alt="Atmosphere Map System">
+                    <div class="lens-overlay"></div>
+                </div>
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </div>
+                    <div class="card-title">Atmosphere Labs</div>
+                </div>
+                <div class="card-footer">
+                    <span class="card-meta">Find Studio</span>
+                    <div class="card-action-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+        </div>
+    </section>
+    <!-- fourth section -->
+    <section class="paint-color-explorer">
+        <div class="explorer-container">
+
+            <div class="explorer-header">
+                <span class="explorer-tagline">Explore Our World</span>
+                <h2 class="explorer-title">Find Your Perfect Color</h2>
+                <p class="explorer-subtitle">
+                    Choosing a color should be fun and easy! Pick a mood below to explore our favorite, hand-picked
+                    shades that make any room feel like home.
+                </p>
+
+                <div class="color-tabs">
+                    <button class="tab-btn active" data-target-category="all">All Colors</button>
+                    <button class="tab-btn" data-target-category="cozy">Cozy & Calm</button>
+                    <button class="tab-btn" data-target-category="bright">Bright & Happy</button>
+                    <button class="tab-btn" data-target-category="nature">Fresh Nature</button>
+                </div>
+            </div>
+
+            <div class="color-grid" id="explorerColorGrid">
+
+                <!-- Card 1 -->
+                <div class="color-card" data-category="cozy">
+                    <div class="color-preview-box" style="background-color: #eae6df;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Soft Warm Sand</h3>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="color-card" data-category="cozy">
+                    <div class="color-preview-box" style="background-color: #d2c8c4;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Sleepy Lavender</h3>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="color-card" data-category="bright">
+                    <div class="color-preview-box" style="background-color: #fbe3b5;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Morning Sunshine</h3>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="color-card" data-category="bright">
+                    <div class="color-preview-box" style="background-color: #aed9e0;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Clear Blue Sky</h3>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="color-card" data-category="nature">
+                    <div class="color-preview-box" style="background-color: #b8c7b7;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Soft Forest Leaf</h3>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="color-card" data-category="nature">
+                    <div class="color-preview-box" style="background-color: #e3d5ca;">
+                        <span class="price-pill">Rs. 1,310</span>
+                    </div>
+                    <div class="color-card-info">
+                        <h3>Warm River Stone</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- fifth section -->
+    <section class="brand-features-section">
+        <div class="features-container">
+
+            <div class="feature-row">
+                <div class="feature-image-side">
+                    <div class="img-frame frame-left">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+                            alt="Bright and airy blue tone living room">
+                        <div class="color-swatch-accent accent-blue"></div>
+                    </div>
+                </div>
+                <div class="feature-text-side">
+                    <span class="feature-badge">Color Trends</span>
+                    <h2 class="feature-title">The Rhythm of Blues</h2>
+                    <p class="feature-body">
+                        Every year, our color experts pick one special color that matches how the world feels. This
+                        year, it’s all about peaceful blues! From bright, happy shades that make you smile, to deep,
+                        quiet tones that help you relax after a long day. It’s the perfect way to bring fresh energy
+                        right into your favorite rooms.
+                    </p>
+                    <a href="#" class="btn-discover">
+                        <span>Explore Colors</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                            stroke="currentColor" class="btn-arrow">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-row row-reverse">
+                <div class="feature-image-side">
+                    <div class="img-frame frame-right">
+                        <img src="./images/paint img.jpeg" alt="Splashing paint clean quality preview">
+                        <div class="color-swatch-accent accent-orange"></div>
+                    </div>
+                </div>
+                <div class="feature-text-side">
+                    <span class="feature-badge">Our Promise</span>
+                    <h2 class="feature-title">Wall Protection Made Simple</h2>
+                    <p class="feature-body">
+                        When you pick our paint, you are picking walls that stay beautiful for years. We promise your
+                        paint won't easily fade, crack, or peel off. Plus, it blocks water and stops annoying mold from
+                        growing. If anything goes wrong, we've got you covered and will replace your paint—no stressful
+                        questions asked.
+                    </p>
+                    <a href="#" class="btn-discover">
+                        <span>See Our Warranty</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                            stroke="currentColor" class="btn-arrow">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-image-side">
+                    <div class="img-frame frame-left">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                            alt="Cozy modern living room with green accents">
+                        <div class="color-swatch-accent accent-green"></div>
+                    </div>
+                </div>
+                <div class="feature-text-side">
+                    <span class="feature-badge">Happy Homes</span>
+                    <h2 class="feature-title">Paint Your Home with Love</h2>
+                    <p class="feature-body">
+                        Your home is where your family shares smiles, tells stories, and makes memories every single
+                        day. We designed our paints to be safe, long-lasting, and beautiful so your living spaces look
+                        bright and feel welcoming. Let’s build a cozy backdrop for all the happy moments yet to come.
+                    </p>
+                    <a href="#" class="btn-discover">
+                        <span>Find Your Shade</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                            stroke="currentColor" class="btn-arrow">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- sixth section -->
+    <section class="paint-about-section">
+        <div class="paint-about-container">
+
+            <div class="paint-content-card">
+                <span class="section-tagline">Our Legacy</span>
+                <h2 class="section-heading">We Help To Get Solutions</h2>
+                <p class="section-description">
+                    Berger was established two centuries ago and has grown to become one of the world’s largest paint
+                    manufacturers. The history of Berger Paints in Pakistan is as old as the country itself. Berger
+                    started its operations in Pakistan in 1950 and was the first organized paint company to offer
+                    premium products through imports from the United Kingdom. Today, we are recognized for delivering
+                    some of the best paints in Pakistan, trusted for their quality and performance.
+                </p>
+
+                <div class="vision-mission-grid">
+                    <div class="vm-block">
+                        <div class="vm-header">
+                            <div class="vm-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.63 8.41m5.96 5.96a14.96 14.96 0 0 1-10.58 4.39L3 21l.88-3.01a14.96 14.96 0 0 1 4.39-10.58m5.96 5.96A14.96 14.96 0 0 0 9.63 8.41m0 0A14.96 14.96 0 0 1 20.21 4c.06.66.09 1.32.09 1.99a14.96 14.96 0 0 1-10.67 14.42" />
+                                </svg>
+                            </div>
+                            <h3>Our Vision</h3>
+                        </div>
+                        <p>“We will become the leading paints and associated products manufacturing and marketing
+                            company in Pakistan ensuring best returns to our investors & highest customer satisfaction.”
+                        </p>
+                    </div>
+
+                    <div class="vm-block">
+                        <div class="vm-header">
+                            <div class="vm-icon-wrapper">
+                                <svg xmlns="" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 18v-5.25m0 0a3.75 3.75 0 1 0-3.75-3.75M12 12.75a3.75 3.75 0 0 0 3.75-3.75M12 18.75h.008v.008H12v-.008ZM12 21h.008v.008H12V21Zm-6-5.25h.008v.008H6v-.008Zm12 0h.008v.008H18v-.008Z" />
+                                </svg>
+                            </div>
+                            <h3>Our Mission</h3>
+                        </div>
+                        <p>We will lead by innovative ideas and technological development in the paints and associated
+                            products in Pakistan ensuring efficient utilization of resources yielding high returns.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paint-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                    alt="Luxury Architectural Interior" class="paint-main-img">
+                <div class="color-badge">
+                    <span class="dot vanilla"></span>
+                    <span class="dot terracotta"></span>
+                    <span class="dot slate"></span>
+                    <span class="badge-text">Curated Palette 2026</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- sevent section -->
+    <section class="paint-tips-section">
+        <div class="tips-container">
+
+            <!-- Centered Header Text Group -->
+            <div class="tips-header">
+                <span class="tips-tagline">Pro Advice</span>
+                <h2 class="tips-title">Easy Painting Tips</h2>
+                <p class="tips-subtitle">
+                    Follow these three simple steps to make your walls look beautiful, smooth, and perfectly colored.
+                </p>
+            </div>
+
+            <!-- 3-Column Grid Layout -->
+            <div class="tips-row">
+
+                <!-- Card 1 -->
+                <div class="tip-card">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9.813 15.904 9 21l-.813-5.096L3 15l5.187-.813L9 9l.813 5.187L15 15l-5.187.813ZM18.25 5.25 17.5 9l-.75-3.75L13 4.5l3.75-.75L17.5 0l.75 3.75L22 4.5l-3.75.75Z" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-card-title">Clean Your Walls</h3>
+                    <p class="tip-card-desc">
+                        Make sure your wall is clean, dry, and dust-free before starting. Use sandpaper to smooth out
+                        any rough bumps so the paint sticks perfectly.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="tip-card">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-card-title">Pick the Right Tools</h3>
+                    <p class="tip-card-desc">
+                        Use a wide roller for big open walls to save time, and a small brush for corners and edges. Good
+                        tools make your paint job look neat and tidy.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="tip-card">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M17.72 17.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M17.72 5.28l1.06-1.06m-4.24 6.72a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-card-title">Watch the Weather</h3>
+                    <p class="tip-card-desc">
+                        Don't paint when it's super hot or raining outside. Paint dries best on calm, dry days so it
+                        sets completely smooth without wrinkling.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- eight section -->
+    <section class="contact-section" id="contactSection">
+        <div class="contact-container">
+
+            <!-- Form Interface Block -->
+            <div class="contact-form-box">
+                <span class="contact-tagline">Get In Touch</span>
+                <h2>Connect with Us</h2>
+                <p>Send us a message and we’ll respond quickly.</p>
+
+                <form id="directContactForm" novalidate>
+                    <!-- Form Validation / Server Status Target Container -->
+                    <div class="contact-status-msg" id="directContactStatus" style="display: none;"></div>
+
+                    <!-- Balanced Inputs Grid Row -->
+                    <div class="contact-form-row">
+                        <div class="contact-input-wrapper">
+                            <input type="text" id="directName" placeholder="Your Name *" required>
+                        </div>
+                        <div class="contact-input-wrapper">
+                            <input type="email" id="directEmail" placeholder="Email Address *" required>
+                        </div>
+                    </div>
+
+                    <!-- Message Box Wrapper -->
+                    <div class="contact-input-wrapper">
+                        <textarea id="directMessage" placeholder="Your Message *" required></textarea>
+                    </div>
+
+                    <!-- Submit Trigger -->
+                    <button type="submit" class="contact-submit-btn">
+                        <span>Submit Message</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="btn-arrow-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Graphic / Branding Panel -->
+            <div class="contact-image-panel">
+                <img src="./images/man.png" alt="Support agent illustration ready to assist client">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- footer section -->
+    <footer class="dove-footer">
+
+        <div class="footer-upper-deck">
+            <div class="footer-deck-inner upper-grid-layout">
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Paint Calculator</a></li>
+                        <li><a href="#">Painting Technique</a></li>
+                        <li><a href="#">Common Paint Problems</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Services</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col advisory-col">
+                    <h3>Expert Support</h3>
+                    <div class="advisory-box">
+                        <span class="advisory-title">For Free Advisory</span>
+                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-lower-deck">
+            <div class="footer-deck-inner middle-layout-split">
+
+                <div class="brand-branding-block">
+                    <div class="logo-area">
+                        <img src="./images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
+                    </div>
+                    <p class="brand-desc">
+                        Established two centuries ago, growing to become one of the world's largest paints
+                        manufacturers. The legacy of Dove Paints in Pakistan runs as deep as the history of the country
+                        itself.
+                    </p>
+                </div>
+
+                <div class="brand-connect-block">
+                    <span class="connect-title">Follow Our Studio</span>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+    <a href="https://wa.me/923028341234?text=Hello%20Dove%20Paints!%20I%27d%20like%20to%20inquire%20about%20your%20premium%20coatings."
+        class="whatsapp-sticky-trigger" target="_blank" rel="noopener noreferrer" id="whatsappWidget"
+        aria-label="Contact Studio via WhatsApp">
+
+        <div class="pulse-wave-ring"></div>
+        <div class="pulse-wave-ring ring-delayed"></div>
+
+        <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+        <span class="whatsapp-tooltip">Chat with Studio</span>
+    </a>
+
+    <div class="consult-modal-system" id="consultModalSystem">
+        <div class="consult-modal-overlay" id="consultModalOverlay"></div>
+
+        <div class="consult-modal-box">
+            <button class="consult-modal-close" id="closeConsultationBtn"
+                aria-label="Dismiss consultation overlay window">✕</button>
+
+            <div class="consult-modal-header">
+                <h3 class="consult-modal-title">Book a Consultation</h3>
+                <p class="consult-modal-subtitle">Fill the form and our team will contact you soon</p>
+            </div>
+
+            <div class="consult-status-msg" id="consultStatusMsg"></div>
+
+            <form class="consult-form-element" id="consultationForm" novalidate>
+
+                <div class="consult-field-row">
+                    <label for="consultName">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="consultName" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultPhone">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="consultPhone" placeholder="e.g. 0300 1234567">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultEmail">Email Address <span class="optional-label">(Optional)</span></label>
+                        <input type="email" id="consultEmail" placeholder="e.g. name@example.com">
+                    </div>
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultCity">City <span class="required-star">*</span></label>
+                        <input type="text" id="consultCity" placeholder="e.g. Islamabad">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultService">Service Type <span class="required-star">*</span></label>
+                        <select id="consultService">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="interior">Interior Painting</option>
+                            <option value="exterior">Exterior Painting</option>
+                            <option value="waterproofing">Waterproofing</option>
+                            <option value="wood">Wood Coating</option>
+                            <option value="metal">Metal Coating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consult-field-row">
+                    <label for="consultMessage">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="consultMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                </div>
+
+                <button type="submit" class="consult-submit-btn">Send Request</button>
+            </form>
+
+            <div class="consult-modal-footer">
+                <p class="response-note">🕒 We usually respond within 24 hours</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script src="./script.js"></script>
+<script src="./consultForm.js"></script>
+
+</html>

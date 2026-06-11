@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Paints || Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+   <!-- First sectionn -->
+    <header class="header-wrapper" id="header">
+        <div class="main-navbar">
+
+            <a href="../index.html" class="brand-space">
+                <span class="text-logo"><span class="brand-highlight">Dove</span> Paints</span>
+            </a>
+
+            <div class="nav-and-actions-group">
+                <nav class="nav-navigation" id="navMenu">
+                    <a href="./about.html" class="nav-item">Company Overview</a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">
+                            Products <i class="fa-solid fa-chevron-down drop-icon"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="./product.html?type=interior" class="dropdown-link">Interior Paints</a>
+                            <a href="./product.html?type=exterior" class="dropdown-link">Exterior Paints</a>
+                            <a href="./product.html?type=wood" class="dropdown-link">Wood Coatings</a>
+                            <a href="./product.html?type=metal" class="dropdown-link">Metal Coatings</a>
+                            <a href="./product.html?type=waterproof" class="dropdown-link">Waterproofing</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="./product.html?type=all" class="dropdown-link highlight-link">See All Products</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Color Tools <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./calculator.html" class="dropdown-link">Paint Calculator</a>
+                            <a href="./Tips.html" class="dropdown-link">Easy Painting Tips</a>
+                            <a href="./commonProblems.html" class="dropdown-link">Common Paint Problems</a>
+                            <a href="./colors.html" class="dropdown-link">Color overview</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a class="nav-item dropdown-trigger">Ideas <i
+                                class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="./ideas.html?room=bedroom" class="dropdown-link">Bedroom Ideas</a>
+                            <a href="./ideas.html?room=living" class="dropdown-link">Living Room Ideas</a>
+                            <a href="./ideas.html?room=kitchen" class="dropdown-link">Kitchen Ideas</a>
+                            <a href="./ideas.html?room=bathroom" class="dropdown-link">Bathroom Ideas</a>
+                            <a href="./ideas.html?room=office" class="dropdown-link">Office Ideas</a>
+                            <a href="./ideas.html?room=exterior" class="dropdown-link">Exterior Home Ideas</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html" class="nav-item">Contact</a>
+                </nav>
+
+                <div class="utility-actions">
+                    <a href="#" class="action-pill" id="openConsultationBtn">Consultation</a>
+                    <button class="mobile-burger" id="burgerBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" id="menuOverlay"></div>
+
+
+    <!-- Core Product Marketplace Workspace -->
+    <section class="marketplace-section" id="products">
+        <div class="market-container">
+
+            <div class="catalog-section-header">
+                <span class="section-badge">Dove Paints Cash Price List</span>
+                <h2 class="section-main-heading">Explore Our Architectural Coatings</h2>
+                <p class="section-sub-description">Find the ideal formulation for your project. Select from our premium
+                    interior emulsions, weather-shields, and high-performance industrial coatings.</p>
+            </div>
+
+            <button class="mobile-filter-toggle" id="mobileFilterToggle">
+                <span class="toggle-icon">☰</span> Filter Products
+            </button>
+
+            <div class="marketplace-layout-grid">
+
+                <aside class="filter-sidebar" id="filterSidebar">
+                    <div class="sidebar-header-row">
+                        <h3 class="filter-main-title">Filters</h3>
+                        <button class="close-sidebar-btn" id="closeSidebarBtn">×</button>
+                    </div>
+
+                    <div class="filter-group-block">
+                        <h4 class="filter-group-title">Application Position</h4>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="position" value="interior"
+                                id="chk-interior">
+                            <span class="custom-indicator"></span> Interior
+                        </label>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="position" value="exterior"
+                                id="chk-exterior">
+                            <span class="custom-indicator"></span> Exterior
+                        </label>
+                    </div>
+
+                    <div class="filter-group-block">
+                        <h4 class="filter-group-title">Product Type</h4>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="type" value="paints"
+                                id="chk-paints">
+                            <span class="custom-indicator"></span> Paints
+                        </label>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="type" value="wood"
+                                id="chk-wood">
+                            <span class="custom-indicator"></span> Wood Coating
+                        </label>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="type" value="metal"
+                                id="chk-metal">
+                            <span class="custom-indicator"></span> Metal Coating
+                        </label>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="type" value="waterproofing"
+                                id="chk-waterproof">
+                            <span class="custom-indicator"></span> Waterproofing
+                        </label>
+                    </div>
+
+                    <div class="filter-group-block">
+                        <h4 class="filter-group-title">Product Range</h4>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="range" value="economy">
+                            <span class="custom-indicator"></span> Economy Range
+                        </label>
+                        <label class="filter-control-label">
+                            <input type="checkbox" class="filter-checkbox" data-category="range" value="premium">
+                            <span class="custom-indicator"></span> Premium Range
+                        </label>
+                    </div>
+
+                    <button class="clear-filters-btn" id="clearFiltersBtn">Clear All Filters</button>
+                </aside>
+
+                <main class="catalog-showroom-area">
+                    <div class="showroom-results-meta">
+                        <p id="resultCountDisplay">Analyzing available options...</p>
+                    </div>
+
+                    <div class="empty-state-fallback" id="emptyStateFallback">
+                        <span class="empty-icon">✕</span>
+                        <h4>No Products Found</h4>
+                        <p>Try adjusting your filtering selections to explore our catalog alternatives.</p>
+                    </div>
+
+                    <div class="product-catalog-grid" id="productCatalogGrid"></div>
+
+                    <div class="pagination-container" id="paginationContainer">
+                        <button class="view-more-action-btn" id="viewMoreActionBtn">View All Products</button>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- footer section -->
+    <footer class="dove-footer">
+
+        <div class="footer-upper-deck">
+            <div class="footer-deck-inner">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Paint Calculator</a></li>
+                        <li><a href="#">Painting Technique</a></li>
+                        <li><a href="#">Common Paint Problems</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Services</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col advisory-col">
+                    <h3>Expert Support</h3>
+                    <div class="advisory-box">
+                        <span class="advisory-title">For Free Advisory</span>
+                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-lower-deck">
+            <div class="footer-deck-inner middle-layout-split">
+                <div class="brand-branding-block">
+                    <div class="logo-area">
+                        <img src="../images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
+                    </div>
+                    <p class="brand-desc">
+                        Established two centuries ago, growing to become one of the world's largest paints
+                        manufacturers. The legacy of Dove Paints in Pakistan runs as deep as the history of the country
+                        itself.
+                    </p>
+                </div>
+
+                <div class="brand-connect-block">
+                    <span class="connect-title">Follow Our Studio</span>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <div class="consult-modal-system" id="consultModalSystem">
+        <div class="consult-modal-overlay" id="consultModalOverlay"></div>
+
+        <div class="consult-modal-box">
+            <button class="consult-modal-close" id="closeConsultationBtn">✕</button>
+
+            <div class="consult-modal-header">
+                <h3 class="consult-modal-title">Book a Consultation</h3>
+                <p class="consult-modal-subtitle">Fill the form and our team will contact you soon</p>
+            </div>
+
+            <div class="consult-status-msg" id="consultStatusMsg"></div>
+
+            <form class="consult-form-element" id="consultationForm" novalidate>
+
+                <div class="consult-field-row">
+                    <label for="consultName">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="consultName" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultPhone">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="consultPhone" placeholder="e.g. 0300 1234567">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultEmail">Email Address <span class="optional-label">(Optional)</span></label>
+                        <input type="email" id="consultEmail" placeholder="e.g. name@example.com">
+                    </div>
+                </div>
+
+                <div class="consult-field-grid">
+                    <div class="consult-field-row">
+                        <label for="consultCity">City <span class="required-star">*</span></label>
+                        <input type="text" id="consultCity" placeholder="e.g. Islamabad">
+                    </div>
+                    <div class="consult-field-row">
+                        <label for="consultService">Service Type <span class="required-star">*</span></label>
+                        <select id="consultService">
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="interior">Interior Painting</option>
+                            <option value="exterior">Exterior Painting</option>
+                            <option value="waterproofing">Waterproofing</option>
+                            <option value="wood">Wood Coating</option>
+                            <option value="metal">Metal Coating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consult-field-row">
+                    <label for="consultMessage">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="consultMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                </div>
+
+                <button type="submit" class="consult-submit-btn">Send Request</button>
+            </form>
+
+            <div class="consult-modal-footer">
+                <p class="response-note">🕒 We usually respond within 24 hours</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script src="./product.js"></script>
+<script src="../consultForm.js"></script>
+</html>
