@@ -398,4 +398,52 @@ document.addEventListener('DOMContentLoaded', () => {
             toggleMobileMenu();
         }
     });
+
+    const cards = document.querySelectorAll('.dp-cat-card');
+
+    cards.forEach(card => {
+        // Elegant tracking interaction for mouse movement
+        card.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return; // Only process on premium desktop viewports
+
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - (rect.width / 2);
+            const y = e.clientY - rect.top - (rect.height / 2);
+
+            // Super fine rotational tilt for a complex structural feel
+            card.style.transform = `scale(1.015) rotateX(${y * -0.01}deg) rotateY(${x * 0.01}deg) translateY(-5px)`;
+        });
+
+        // Reset smooth placement on mouse leave
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+
+        // Semantic Click Handling
+        card.addEventListener('click', () => {
+            const category = card.querySelector('.dp-card-title').textContent.trim();
+            console.log(`Navigating gracefully to Dove Paints curated collection: ${category}`);
+            // Custom implementation window.location.href = `/collections/${encodeURIComponent(category.toLowerCase())}`;
+        });
+    });
+
+    const targetSection = document.querySelector('.dp-about-section');
+  
+  if (targetSection) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Add active animation layout triggers
+          targetSection.classList.add('dp-animate-active');
+          // Disconnect loop once processed to lock operational states
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.15 // Triggers smoothly when 15% visible on viewport frame
+    });
+
+    sectionObserver.observe(targetSection);
+  }
 });

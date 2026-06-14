@@ -63,7 +63,7 @@ Message: ${message || 'No additional project description details written.'}
         // 3. Mail Envelope Package Options Setup Parameters
         const mailOptions = {
             from: `"Website Consultation Engine" <${process.env.EMAIL_USER}>`,
-            to: 'abdullah7qow@gmail.com', // Explicit Destination Route Request Goal address
+            to: 'dovepaintsofficial@gmail.com', // Explicit Destination Route Request Goal address
             replyTo: email || undefined,   // Allows you to click "Reply" directly to respond to the customer if email was provided
             subject: 'New Consultation Request from Website',
             text: emailContentText
@@ -80,7 +80,7 @@ Message: ${message || 'No additional project description details written.'}
 
     } catch (error) {
         console.error('⚠️ Processing failure caught during email distribution execution:', error);
-        
+
         return res.status(500).json({
             success: false,
             message: "An internal system error occurred while attempting to submit your request. Please try again later."

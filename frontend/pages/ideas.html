@@ -15,7 +15,7 @@
 
 <body>
     <!-- First sectionn -->
-     <header class="header-wrapper" id="header">
+    <header class="header-wrapper" id="header">
         <div class="main-navbar">
 
             <a href="../index.html" class="brand-space">
@@ -103,6 +103,7 @@
 
             <div class="ideas-display-showroom">
                 <div class="ideas-cards-grid" id="ideasCardsGrid">
+                    <!-- Dynamic cards map here -->
                 </div>
             </div>
 
@@ -110,6 +111,7 @@
 
         </div>
 
+        <!-- Popup Detail Modal Box -->
         <div class="idea-detail-modal" id="ideaDetailModal">
             <div class="idea-modal-overlay" id="ideaModalOverlay"></div>
             <div class="idea-modal-container">
@@ -141,10 +143,10 @@
         </div>
     </section>
     <!-- footer section -->
-    <footer class="dove-footer">
-
+  <footer class="dove-footer">
         <div class="footer-upper-deck">
-            <div class="footer-deck-inner">
+            <div class="footer-deck-inner upper-grid-layout">
+
                 <div class="footer-col">
                     <h3>Quick Links</h3>
                     <ul class="footer-links-list">
@@ -171,14 +173,19 @@
                     <h3>Expert Support</h3>
                     <div class="advisory-box">
                         <span class="advisory-title">For Free Advisory</span>
-                        <a href="tel:923028341234" class="advisory-num">923028341234</a>
+                        <a href="tel:+923028341234" class="advisory-link-btn" aria-label="Call Free Advisory">
+                            <i class="fa-solid fa-phone-flip advisory-phone-icon"></i>
+                            <span class="advisory-btn-text">Call Us</span>
+                        </a>
                     </div>
                 </div>
+
             </div>
         </div>
 
         <div class="footer-lower-deck">
             <div class="footer-deck-inner middle-layout-split">
+
                 <div class="brand-branding-block">
                     <div class="logo-area">
                         <img src="../images/logo3.png" alt="Dove Paints Logo" class="footer-logo">
@@ -193,23 +200,27 @@
                 <div class="brand-connect-block">
                     <span class="connect-title">Follow Our Studio</span>
                     <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <!-- Brand-specific classes added for targeting exact corporate colors -->
+                        <a href="#" class="ico-facebook" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="ico-youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="ico-twitter" aria-label="X (Twitter)"><i
+                                class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="ico-linkedin" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="ico-instagram" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="ico-tiktok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>Designed & Developed by: <strong>MeemSoft</strong> | ©2026 Dove Paints Private Limited. All Rights
+                <p>Designed & Developed by: <strong>DovePaints</strong> | ©2026 Dove Paints Private Limited. All Rights
                     Reserved.</p>
             </div>
         </div>
-
     </footer>
-
     <div class="consult-modal-system" id="consultModalSystem">
         <div class="consult-modal-overlay" id="consultModalOverlay"></div>
 
@@ -310,7 +321,7 @@
                 tag: "Trending",
                 combo: "Sage Green + Warm Cream",
                 mood: "Calm",
-                img: "https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=600",
+                img: "../images/catogries/segBedroom.png",
                 desc: "Brings a peaceful touch of nature indoors. Helps make small sleeping spaces feel restful and quiet."
             },
             {
@@ -320,7 +331,7 @@
                 tag: "Elegant",
                 combo: "Pebble Grey + Pure White",
                 mood: "Modern",
-                img: "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&q=80&w=600",
+                img: "../images/catogries/badroom!.png",
                 desc: "A clean, simple design that reflects natural morning light beautifully throughout the room."
             },
 
@@ -488,7 +499,7 @@
                 tag: "Elegant",
                 combo: "Abyss Blue + Marble White",
                 mood: "Luxury",
-                img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&q=80&w=600",
+                img: "../images/catogries/bathroom.png",
                 desc: "A deep navy-black color scheme that matches seamlessly with modern white porcelain fixtures."
             },
 
@@ -578,8 +589,8 @@
             // ====== BEDROOM CATEGORY ======
             { title: "Soft Beige Bedroom", category: "bedroom", tag: "Calm", combo: "Soft Beige + Linen White", mood: "Relaxing", img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=600", desc: "A cozy and warm setting using soft earthy shades. Perfect for rooms that get plenty of evening sunlight." },
             { title: "Modern Blue Bedroom", category: "bedroom", tag: "Modern", combo: "Classic Navy + Ice White", mood: "Fresh", img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=600", desc: "A deep blue feature wall positioned directly behind the bed frame to add depth and style to the space." },
-            { title: "Sage Sanctuary Sleep", category: "bedroom", tag: "Trending", combo: "Sage Green + Warm Cream", mood: "Calm", img: "https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=600", desc: "Brings a peaceful touch of nature indoors. Helps make small sleeping spaces feel restful and quiet." },
-            { title: "Minimalist Light Grey", category: "bedroom", tag: "Elegant", combo: "Pebble Grey + Pure White", mood: "Modern", img: "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&q=80&w=600", desc: "A clean, simple design that reflects natural morning light beautifully throughout the room." },
+            { title: "Sage Sanctuary Sleep", category: "bedroom", tag: "Trending", combo: "Sage Green + Warm Cream", mood: "Calm", img: "../images/catogries/segBedroom.png", desc: "Brings a peaceful touch of nature indoors. Helps make small sleeping spaces feel restful and quiet." },
+            { title: "Minimalist Light Grey", category: "bedroom", tag: "Elegant", combo: "Pebble Grey + Pure White", mood: "Modern", img: "../images/catogries/badroom!.png", desc: "A clean, simple design that reflects natural morning light beautifully throughout the room." },
 
             // ====== LIVING ROOM CATEGORY ======
             { title: "Warm Cozy Living Space", category: "living", tag: "Trending", combo: "Almond Greige + Soft Brown", mood: "Warm", img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=600", desc: "An inviting design built around family common walls. Works beautifully with linen sofas and wood decorations." },
@@ -597,13 +608,13 @@
             { title: "Clean Crisp Cookery", category: "kitchen", tag: "Modern", combo: "Pure White + Slate Industrial", mood: "Fresh", img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600", desc: "A bright, clean layout built for family cooking spaces. Keeps surfaces looking sharp and tidy." },
             { title: "Mint Counter Accent", category: "kitchen", tag: "Trending", combo: "Mint Foam + Classic Off-White", mood: "Calm", img: "https://images.unsplash.com/photo-1565183997392-2f6f122e5912?auto=format&fit=crop&q=80&w=600", desc: "A refreshing look for kitchen spaces that brings a clean, airy feel to cabinet backdrops." },
             { title: "Charcoal Bistro", category: "kitchen", tag: "Elegant", combo: "Midnight Onyx + Warm Wood Tone", mood: "Modern", img: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&q=80&w=600", desc: "A stylish dark theme that emphasizes open metal shelving and modern concrete floors." },
-            { title: "Sunny Morning Bistro", category: "kitchen", tag: "Calm", combo: "Banana Cream + Linen White", mood: "Bright", img: "https://images.unsplash.com/photo-1539922980492-38b66729f988?auto=format&fit=crop&q=80&w=600", desc: "A soft yellow theme designed to make morning dining corners feel bright and sunny." },
+            { title: "Sunny Morning Bistro", category: "kitchen", tag: "Calm", combo: "Banana Cream + Linen White", mood: "Bright", img: "../images/catogries/sun.png", desc: "A soft yellow theme designed to make morning dining corners feel bright and sunny." },
 
             // ====== BATHROOM CATEGORY ======
             { title: "Spa Seafoam Escape", category: "bathroom", tag: "Calm", combo: "Soft Turquoise + Ice Tint", mood: "Fresh", img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=600", desc: "A cool, watery color choice that transforms simple household bathrooms into a relaxing, spa-like escape." },
             { title: "Terrazzo Grey Wash", category: "bathroom", tag: "Modern", combo: "Urban Slate + Pure White", mood: "Modern", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600", desc: "A clean, modern design that balances beautifully with silver chrome bathroom fittings." },
             { title: "Blush Powder Room", category: "bathroom", tag: "Trending", combo: "Rose Whisper + Classic White", mood: "Warm", img: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=600", desc: "A soft, flattering pastel tone that works best around mirrors and secondary lighting areas." },
-            { title: "Deep Ink Wetroom", category: "bathroom", tag: "Elegant", combo: "Abyss Blue + Marble White", mood: "Luxury", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&q=80&w=600", desc: "A deep navy-black color scheme that matches seamlessly with modern white porcelain fixtures." },
+            { title: "Deep Ink Wetroom", category: "bathroom", tag: "Elegant", combo: "Abyss Blue + Marble White", mood: "Luxury", img: "../images/catogries/bathroom.png", desc: "A deep navy-black color scheme that matches seamlessly with modern white porcelain fixtures." },
 
             // ====== OFFICE CATEGORY ======
             { title: "Deep Focus Workspace", category: "office", tag: "Elegant", combo: "Classic Navy + Pebble Grey", mood: "Modern", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600", desc: "A structured, business-ready look designed to keep you focused during long video calls and work sessions." },

@@ -1,23 +1,199 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // 1. Immutable Zarnish Price List Dataset Catalog Matrix
+    // 1. Updated Database Matrix with Packaging Sizes
     const originalCatalogDatabase = [
-        { id: 1, name: "Dove Premium Emulsion", position: "interior", type: "paints", range: "premium", price: "Rs. 925", color: "#FAF9F6", desc: "Premium interior wall emulsion with high coverage. Price based on 1 Gallon pack." },
-        { id: 2, name: "Dove Weather Shield", position: "exterior", type: "paints", range: "premium", price: "Rs. 1,725", color: "#EAE6DF", desc: "Maximum outdoor protection against harsh UV rays and rain weather conditions." },
-        { id: 3, name: "Dove Wall Filling", position: "interior", type: "paints", range: "premium", price: "Rs. 650", color: "#F3F4F6", desc: "Smooth foundational putty for repairing structural wall cracks and imperfections." },
-        { id: 4, name: "Dove Interior Primer", position: "interior", type: "paints", range: "premium", price: "Rs. 850", color: "#FFFFFF", desc: "High-adhesion undercoat engineered to optimize paint mileage on raw masonry." },
-        { id: 5, name: "Dove Exterior Primer", position: "exterior", type: "paints", range: "premium", price: "Rs. 1,350", color: "#F8F9FA", desc: "Heavy-duty outdoor foundational primer shield resisting alkaline damp attacks." },
-        { id: 6, name: "Dove Synthetic Enamel", position: "interior", type: "metal", range: "premium", price: "Rs. 2,190", color: "#D1D5DB", desc: "High-gloss protective coating layer perfectly tailored for wood and metal surfaces." },
-        { id: 7, name: "Dove Silver Enamel", position: "exterior", type: "metal", range: "premium", price: "Rs. 2,400", color: "#E5E7EB", desc: "Specialty metallic paint layer providing brilliant specular reflectance to grilles." },
-        { id: 8, name: "Dove Golden Enamel", position: "interior", type: "metal", range: "premium", price: "Rs. 2,890", color: "#FCD34D", desc: "Luxury liquid gold protective sheen coat resistant to organic atmospheric weathering." },
-        { id: 9, name: "Dove Red Oxide Primer", position: "exterior", type: "metal", range: "premium", price: "Rs. 1,350", color: "#991B1B", desc: "Anti-corrosive traditional industrial gate primer layer stopping oxidation." },
-        { id: 10, name: "Dove Undercoat White", position: "interior", type: "paints", range: "premium", price: "Rs. 1,550", color: "#F9FAFB", desc: "An opaque preparatory flat coating optimal for flawless topcoat transitions." },
-        { id: 11, name: "Dove Wall Sealer", position: "interior", type: "waterproofing", range: "premium", price: "Rs. 1,750", color: "#EFF6FF", desc: "Deeply penetrating chemical sealer that locks plaster substrates down against saltpetre." },
-        { id: 12, name: "Dove Clear Varnish", position: "interior", type: "wood", range: "premium", price: "Rs. 1,800", color: "#D97706", desc: "Transparent protective wood coating emphasizing natural timber grain line styles." },
-        { id: 13, name: "A-6 Economy Emulsion", position: "interior", type: "paints", range: "economy", price: "Rs. 1,800", color: "#FAF5FF", desc: "Budget-friendly decorative wall finish. Excellent choice for rental assets." },
-        { id: 14, name: "Regular Wall Filling", position: "interior", type: "paints", range: "economy", price: "Rs. 1,500", color: "#F3F4F6", desc: "Standard operational plaster smoothing putty designed for bulk interior setups." },
-        { id: 15, name: "Economy Exterior Primer", position: "exterior", type: "paints", range: "economy", price: "Rs. 2,800", color: "#F9FAFB", desc: "Cost-effective external priming solution ensuring proper top-coat adherence." },
-        { id: 16, name: "Economy Weather Shield", position: "exterior", type: "paints", range: "economy", price: "Rs. 5,000", color: "#EBF8FF", desc: "Affordable weather coating ensuring standard protection across boundary zones." }
+        {
+            id: 1,
+            name: "Dove Red Oxide Primer",
+            position: ["interior", "exterior"],
+            type: ["paints", "metal"],
+            range: "premium",
+            price: "Rs. 925",
+            img: "../images/exterior/premium/dovePrimerEi.jpeg",
+            color: "#ffffff",
+            desc: "Premium interior wall emulsion with high coverage and exceptional adhesion.",
+            prices: { gallon: "Rs. 925", quarter: "Rs. 290", drum: "Rs. 3,500", dabbi: "Rs. 110" }
+        },
+        {
+            id: 2,
+            name: "Dove Weather Shield",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 1,725",
+            img: "../images/interior/premium/dovePremiumI.jpeg",
+            color: "#ffffff",
+            desc: "Maximum outdoor protection against harsh UV rays and rain weather conditions.",
+            prices: { gallon: "Rs. 1,725", quarter: "Rs. 490", drum: "Rs. 6,500", dabbi: "Rs. 190" }
+        },
+        {
+            id: 3,
+            name: "Dove Golden Enamel",
+            position: ["interior", "exterior"],
+            type: ["paints", "wood", "metal"],
+            range: "premium",
+            price: "Rs. 2890",
+            img: "../images/exterior/premium/dovePremiumEi.jpeg",
+            color: "#ffffff",
+            desc: "Smooth foundational putty for repairing structural wall cracks and imperfections.",
+            prices: { gallon: "Rs. 2890", quarter: "Rs. 760", drum: "Rs. N/A", dabbi: "3000" }
+        },
+        {
+            id: 4,
+            name: "Dove Silver Enamel",
+            position: ["interior", "exterior"],
+            type: ["paints", "wood", "metal"],
+            range: "premium",
+            price: "Rs. 2400",
+            img: "../images/exterior/premium/dovePremiumEi2.jpeg",
+            color: "#ffffff",
+            desc: "High-adhesion undercoat engineered to optimize paint mileage on raw masonry.",
+            prices: { gallon: "Rs. 2400", quarter: "Rs. 640", drum: "Rs. N/A", dabbi: "Rs. 2400" }
+        },
+        {
+            id: 5,
+            name: "Dove Primer Exterior ",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 1,350",
+            img: "../images/interior/economy/DoveEconomyI.jpeg",
+            color: "#ffffff",
+            desc: "Heavy-duty outdoor foundational primer shield resisting alkaline damp attacks.",
+            prices: { gallon: "Rs. 1,350", quarter: "Rs. 400", drum: "Rs. 5,100", dabbi: "Rs. 150" }
+        },
+        {
+            id: 6,
+            name: "Dove Synthetic Enamel",
+            position: "exterior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 2,190",
+            img: "../images/exterior/economy/doveEconomyEx.jpeg",
+            color: "#ffffff",
+            desc: "High-gloss protective coating layer perfectly tailored for wood and metal surfaces.",
+            prices: { gallon: "Rs. 2,190", quarter: "Rs. 620", drum: "Rs. 8,200", dabbi: "Rs. 240" }
+        },
+        {
+            id: 7,
+            name: "Dove Silver Enamel",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 2,400",
+            img: "../images/interior/economy/doveInteriorEconomy.jpeg",
+            color: "#ffffff",
+            desc: "Specialty metallic paint layer providing brilliant specular reflectance to grilles.",
+            prices: { gallon: "Rs. 2,400", quarter: "Rs. 680", drum: "Rs. 9,000", dabbi: "Rs. 260" }
+        },
+        {
+            id: 8,
+            name: "Dove Golden Enamel",
+            position: "exterior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 2,890",
+            img: "../images/exterior/economy/doveExeconomy.jpeg",
+            color: "#ffffff",
+            desc: "Luxury liquid gold protective sheen coat resistant to organic atmospheric weathering.",
+            prices: { gallon: "Rs. 2,890", quarter: "Rs. 800", drum: "Rs. 11,000", dabbi: "Rs. 300" }
+        },
+        {
+            id: 9,
+            name: "Dove Red Oxide Primer (Eco)",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 1,350",
+            img: "../images/interior/economy/doveInterioreconomy3.jpeg",
+            color: "#ffffff",
+            desc: "Anti-corrosive traditional industrial gate primer layer stopping oxidation.",
+            prices: { gallon: "Rs. 1,350", quarter: "Rs. 390", drum: "Rs. 5,000", dabbi: "Rs. 140" }
+        },
+        {
+            id: 10,
+            name: "Dove Undercoat White",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "economy",
+            price: "Rs. 1,550",
+            img: "../images/interior/economy/doveEconomyinterior.jpeg",
+            color: "#ffffff",
+            desc: "An opaque preparatory flat coating optimal for flawless topcoat transitions.",
+            prices: { gallon: "Rs. 1,550", quarter: "Rs. 450", drum: "Rs. 5,800", dabbi: "Rs. 160" }
+        },
+        {
+            id: 11,
+            name: "Dove Wall Sealer",
+            position: ["interior", "exterior"],
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 1,750",
+            img: "../images/exterior/premium/doveInExPremium.jpeg",
+            color: "#ffffff",
+            desc: "Deeply penetrating chemical sealer that locks plaster substrates down against saltpetre.",
+            prices: { gallon: "Rs. 1,750", quarter: "Rs. 500", drum: "Rs. 6,600", dabbi: "N/A" }
+        },
+        {
+            id: 12,
+            name: "Dove Clear Varnish",
+            position: ["interior", "exterior"],
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 1,800",
+            img: "../images/exterior/premium/doveInEX.jpeg",
+            color: "#ffffff",
+            desc: "Transparent protective wood coating emphasizing natural timber grain line styles.",
+            prices: { gallon: "Rs. 1,800", quarter: "Rs. 520", drum: "Rs. 6,800", dabbi: "Rs. 190" }
+        },
+        {
+            id: 13,
+            name: "A-6 Economy Emulsion",
+            position: ["interior", "exterior"],
+            type: ["paints", "waterproofing", "metal", "wood"],
+            range: "premium",
+            price: "Rs. 1,800",
+            img: "../images/exterior/premium/doveInExPre.jpeg",
+            color: "#ffffff",
+            desc: "Budget-friendly decorative wall finish. Excellent choice for rental assets.",
+            prices: { gallon: "Rs. 1,800", quarter: "Rs. 520", drum: "Rs. 6,800", dabbi: "Rs. 190" }
+        },
+        {
+            id: 14,
+            name: "Regular Wall Filling",
+            position: "exterior",
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 1,500",
+            img: "../images/exterior/premium/doveExPre.jpeg",
+            color: "#ffffff",
+            desc: "Standard operational plaster smoothing putty designed for bulk setups.",
+            prices: { gallon: "Rs. 1,500", quarter: "Rs. 450", drum: "Rs. 5,600", dabbi: "N/A" }
+        },
+        {
+            id: 15,
+            name: "Economy Exterior Primer",
+            position: "exterior",
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 2,800",
+            img: "../images/exterior/premium/doveExPremium.jpeg",
+            color: "#ffffff",
+            desc: "Cost-effective external priming solution ensuring proper top-coat adherence.",
+            prices: { gallon: "Rs. 2,800", quarter: "Rs. 800", drum: "Rs. 10,500", dabbi: "Rs. 290" }
+        },
+        {
+            id: 16,
+            name: "Economy Weather Shield",
+            position: "interior",
+            type: ["paints", "waterproofing"],
+            range: "premium",
+            price: "Rs. 5,000",
+            img: "../images/interior/premium/doveInPremium4.jpeg",
+            color: "#ffffff",
+            desc: "Affordable weather coating ensuring standard protection across boundary zones.",
+            prices: { gallon: "Rs. 5,000", quarter: "Rs. 1,450", drum: "Rs. 18,500", dabbi: "Rs. 520" }
+        }
     ];
 
     // 2. Element Cache Bindings Register
@@ -35,34 +211,36 @@ document.addEventListener("DOMContentLoaded", () => {
     let isViewAllActive = false;
     const initialViewThresholdLimit = 10;
 
-    // ==========================================================================
+    // Build micro-modal elements dynamically to clean up HTML
+    const overlayElement = document.createElement("div");
+    overlayElement.className = "product-details-overlay";
+    overlayElement.id = "productDetailsOverlay";
+    document.body.appendChild(overlayElement);
+
     // 3. Dynamic Inbound Deep-Link URL Router Interceptor Engine
-    // ==========================================================================
     function processIncomingRouteParameters() {
         const urlParams = new URLSearchParams(window.location.search);
         const routeType = urlParams.get('type');
 
-        if (!routeType || routeType === 'all') {
-            return;
-        }
+        if (!routeType || routeType === 'all') return;
 
-        // Add safety checks `&& document.getElementById(...)` to avoid routing crashes
-        if (routeType === 'interior' && document.getElementById('chk-interior')) {
-            document.getElementById('chk-interior').checked = true;
-        } else if (routeType === 'exterior' && document.getElementById('chk-exterior')) {
-            document.getElementById('chk-exterior').checked = true;
-        } else if (routeType === 'wood' && document.getElementById('chk-wood')) {
-            document.getElementById('chk-wood').checked = true;
-        } else if (routeType === 'metal' && document.getElementById('chk-metal')) {
-            document.getElementById('chk-metal').checked = true;
-        } else if (routeType === 'waterproof' && document.getElementById('chk-waterproof')) {
-            document.getElementById('chk-waterproof').checked = true;
+        const targetCheckboxMap = {
+            'interior': 'chk-interior',
+            'exterior': 'chk-exterior',
+            'wood': 'chk-wood',
+            'metal': 'chk-metal',
+            'waterproof': 'chk-waterproof'
+        };
+
+        const targetId = targetCheckboxMap[routeType];
+        if (targetId && document.getElementById(targetId)) {
+            document.getElementById(targetId).checked = true;
         }
     }
 
     // 4. Filtering Compound Engine Pipeline
     function processCatalogPipeline() {
-        if (!productCatalogGrid) return; // Exit if not on catalog page
+        if (!productCatalogGrid) return;
 
         const selectedGroupCriteria = { position: [], type: [], range: [] };
         let activeFiltersCount = 0;
@@ -77,8 +255,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const computedFilteredOutput = originalCatalogDatabase.filter(product => {
             for (const [categoryKey, selectionValueValuesArray] of Object.entries(selectedGroupCriteria)) {
-                if (selectionValueValuesArray.length > 0 && !selectionValueValuesArray.includes(product[categoryKey])) {
-                    return false;
+                if (selectionValueValuesArray.length > 0) {
+                    if (Array.isArray(product[categoryKey])) {
+                        const hasMatch = product[categoryKey].some(item => selectionValueValuesArray.includes(item));
+                        if (!hasMatch) return false;
+                    } else {
+                        // Match normalized lowercase comparisons to prevent accidental casing mismatch bugs
+                        const targetValue = product[categoryKey].toLowerCase();
+                        const trackingArray = selectionValueValuesArray.map(v => v.toLowerCase());
+                        if (!trackingArray.includes(targetValue)) return false;
+                    }
                 }
             }
             return true;
@@ -98,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderShowroomInterfaceView(visibleSliceSubset, computedFilteredOutput.length, activeFiltersCount);
     }
 
-    // 5. Interface DOM Card Renderer
+    // 5. Interface DOM Card Renderer 
     function renderShowroomInterfaceView(visibleDatasetItems, grossFilteredTotalCount, activeFiltersCount) {
         if (!productCatalogGrid) return;
         productCatalogGrid.innerHTML = "";
@@ -122,34 +308,83 @@ document.addEventListener("DOMContentLoaded", () => {
         visibleDatasetItems.forEach(product => {
             const cardMarkupNode = document.createElement("article");
             cardMarkupNode.className = "product-show-card";
-
-            const messageTemplate = `Hello, I am interested in this product.\nProduct Name: ${product.name}\nPrice: ${product.price}\n\nPlease give me more details.`;
-            const encodedText = encodeURIComponent(messageTemplate);
-            const targetPhoneNumber = "923028341234"; 
-            const whatsappUrl = `https://wa.me/${targetPhoneNumber}?text=${encodedText}`;
+            cardMarkupNode.setAttribute("data-id", product.id);
 
             cardMarkupNode.innerHTML = `
                 <div class="card-visual-media-box">
-                    <div class="visual-swatch-blob" style="background-color: ${product.color};"></div>
+                    <img 
+                        src="${product.img}" 
+                        alt="${product.name}" 
+                        class="product-card-img"
+                        style="background-color: ${product.color || '#f3f4f6'};"
+                        onerror="this.onerror=null; this.src='images/placeholder.jpg';"
+                    />
                 </div>
                 <div class="card-textual-details">
                     <h4 class="card-product-title">${product.name}</h4>
                     <p class="card-product-desc">${product.desc}</p>
                     <div class="card-footer-pricing-row">
                         <span class="card-price-value">${product.price}</span>
-                        <a href="${whatsappUrl}" target="_blank" rel="noopener" class="card-cta-whatsapp-btn">
-                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                        </a>
+                        <span class="card-view-details-indicator"><i class="fa-solid fa-expand"></i> View Tiers</span>
                     </div>
                 </div>
             `;
+
+            // Open overlay when clicking anywhere on the card
+            cardMarkupNode.addEventListener("click", () => openQuickViewModal(product));
             productCatalogGrid.appendChild(cardMarkupNode);
         });
     }
 
-    // ==========================================================================
-    // 6. Safe Native Workspace Layout Control Listeners
-    // ==========================================================================
+    // 6. Micro-Modal Core Controller Engine
+    function openQuickViewModal(product) {
+        const messageTemplate = `Hello, I am interested in this product.\nProduct Name: ${product.name}\nBase Price: ${product.price}\n\nPlease verify structural tier availability.`;
+        const whatsappUrl = `https://wa.me/923028341234?text=${encodeURIComponent(messageTemplate)}`;
+
+        overlayElement.innerHTML = `
+            <div class="modal-surface-container">
+                <button class="modal-dismiss-btn" id="modalDismissBtn">×</button>
+                
+                <div class="modal-split-layout">
+                    <div class="modal-media-wrapper">
+                        <img src="${product.img}" alt="${product.name}" onerror="this.onerror=null; this.src='images/placeholder.jpg';">
+                    </div>
+                    
+                    <div class="modal-content-wrapper">
+                        <h3 class="modal-product-title">${product.name}</h3>
+                        <p class="modal-product-desc">${product.desc}</p>
+                        
+                        <div class="pricing-matrix-matrix">
+                            <div class="matrix-tier-row"><span><i class="fa-solid fa-bucket"></i> Quarter (1/4 Gallon)</span><strong class="price-highlight">${product.prices.quarter}</strong></div>
+                            <div class="matrix-tier-row"><span><i class="fa-solid fa-paint-roller"></i> Gallon Pack</span><strong class="price-highlight">${product.prices.gallon}</strong></div>
+                            <div class="matrix-tier-row"><span><i class="fa-solid fa-box-open"></i> Dabbi Small Size</span><strong class="price-highlight">${product.prices.dabbi}</strong></div>
+                            <div class="matrix-tier-row border-highlight"><span><i class="fa-solid fa-warehouse"></i> Industrial Drum</span><strong class="price-highlight">${product.prices.drum}</strong></div>
+                        </div>
+                        
+                        <a href="${whatsappUrl}" target="_blank" rel="noopener" class="modal-action-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        overlayElement.classList.add("modal-visible-state");
+        document.body.style.overflow = "hidden"; // Stifle root window scrolling actions
+
+        // Event hooks layout
+        overlayElement.querySelector("#modalDismissBtn").addEventListener("click", closeQuickViewModal);
+        overlayElement.addEventListener("click", (e) => {
+            if (e.target === overlayElement) closeQuickViewModal();
+        });
+    }
+
+    function closeQuickViewModal() {
+        overlayElement.classList.remove("modal-visible-state");
+        document.body.style.overflow = "";
+    }
+
+    // 7. Safe Native Workspace Layout Control Listeners
     if (filterCheckboxes.length > 0) {
         filterCheckboxes.forEach(checkbox => {
             checkbox.addEventListener("change", () => processCatalogPipeline());
@@ -171,7 +406,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- CRITICAL FIXED LINE: Safeguarded Sidebar Actions ---
     if (mobileFilterToggle && filterSidebar) {
         mobileFilterToggle.addEventListener("click", () => filterSidebar.classList.add("drawer-open-state"));
     }
@@ -179,9 +413,13 @@ document.addEventListener("DOMContentLoaded", () => {
         closeSidebarBtn.addEventListener("click", () => filterSidebar.classList.remove("drawer-open-state"));
     }
 
-    // --- Boot Engine Operations Sequence ---
-    processIncomingRouteParameters(); 
-    processCatalogPipeline();        
+    // Global Key Listening Engine (ESC key handler closure)
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeQuickViewModal();
+    });
+
+    processIncomingRouteParameters();
+    processCatalogPipeline();
 });
 
 // ==========================================================================
@@ -205,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function toggleMobileMenu() {
-        if (!navMenu || !menuOverlay || !burgerBtn) return; 
+        if (!navMenu || !menuOverlay || !burgerBtn) return;
 
         const isOpen = navMenu.classList.toggle('active');
         menuOverlay.classList.toggle('active', isOpen);
